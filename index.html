@@ -421,6 +421,179 @@ section[id^="p-"]:not([hidden]){animation:fade .22s ease-out}
 .bk summary{padding:15px 0;cursor:pointer;list-style:none;font:600 15px var(--text);color:var(--v-hi)}
 .bk summary::-webkit-details-marker{display:none}
 
+
+/* coach: rule-based tips from your own log */
+.coach{margin-top:10px;padding:16px 16px 4px;border-radius:24px;border:1px solid rgba(139,92,255,.28);
+  background:radial-gradient(90% 140% at 0% 0%,rgba(139,92,255,.17),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--coal-2)}
+.ch{display:flex;align-items:center;gap:9px}
+.cspark{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:9px;background:var(--v-grad);box-shadow:0 6px 14px -6px rgba(139,92,255,.9)}
+.cspark svg{width:14px;height:14px}
+.cl{list-style:none;margin:12px 0 0;padding:0}
+.ci{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--hair)}
+.ci>i{width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--v-hi)}
+.ci.gold>i{background:var(--gold)}
+.ci.warn>i{background:var(--g-legs)}
+.ci.good>i{background:var(--up)}
+.ci p{margin:0;font:400 14.5px/1.45 var(--text);color:var(--ink-2)}
+.ci p b{color:var(--ink);font-weight:600}
+.ci button{align-self:center;height:34px;padding:0 15px;border:0;border-radius:99px;background:var(--v-grad);color:#fff;font:650 13px var(--text);white-space:nowrap;box-shadow:0 8px 18px -8px rgba(139,92,255,.9)}
+.sug{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:10px 10px 10px 12px;border:1px solid rgba(139,92,255,.3);border-radius:18px;background:var(--v-wash);text-align:left}
+.sug span{flex:1;min-width:0;font:500 13.5px/1.35 var(--text);color:var(--ink-2)}
+.sug b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.sug small{display:block;font-size:12px;color:var(--mute)}
+.sug em{padding:8px 14px;border-radius:99px;background:var(--v-grad);color:#fff;font:650 13px var(--text);font-style:normal}
+.sug:active{transform:scale(.985)}
+.sug+.entry{margin-top:10px}
+
+/* ---- Chalk animations: transforms only, paused when hidden ---- */
+.cat{display:block;width:100%;height:100%;overflow:visible}
+.cat *{transform-box:view-box}
+.cat .all{animation:c-float 3.6s ease-in-out infinite}
+.cat .torso{transform-origin:100px 182px;animation:c-breathe 3.6s ease-in-out infinite}
+.cat .head{animation:c-nod 3.6s ease-in-out infinite}
+.cat .tail{transform-origin:128px 184px;animation:c-tail 4.4s ease-in-out infinite}
+.cat .earL{transform-origin:72px 58px;animation:c-earl 7.3s ease-in-out infinite}
+.cat .earR{transform-origin:128px 58px;animation:c-earr 9.1s ease-in-out infinite 1.7s}
+.cat .eye{animation:c-blink 5.2s infinite}
+.cat .pup{animation:c-look 8s ease-in-out infinite}
+.cat .armR{transform-origin:150px 126px}
+.cat.m-happy .armR,.cat.wave .armR{animation:c-wave .7s ease-in-out infinite}
+.cat .eyeh,.cat .eyez,.cat .mo-o{display:none}
+.cat.m-happy .eyes,.cat.m-sleep .eyes{display:none}
+.cat.m-happy .eyeh,.cat.m-sleep .eyez{display:block}
+.cat.m-happy .mo-c,.cat.m-wow .mo-c,.cat.talk .mo-c{display:none}
+.cat.m-happy .mo-o,.cat.m-wow .mo-o,.cat.talk .mo-o{display:block}
+.cat .mo-o{transform-origin:100px 106px}
+.cat.talk .mo-o{animation:c-talk .34s ease-in-out infinite}
+.cat.m-wow .mo-o{transform:scale(.7)}
+.cat.m-wow .lid,.cat.m-happy .lid{display:none}
+.cat.m-wow .pup{animation:none;transform:scale(1.25)}
+.cat.m-wow .brows{transform:translateY(-4px)}
+.cat.m-sleep .all{animation-duration:5.2s}
+.cat.no-hp .hp,.cat.no-hp .cups{display:none}
+.cat:not(.gl-on) .glv{display:none}
+.cat.hurry .all{animation:none}
+@keyframes c-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes c-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.03)}}
+@keyframes c-nod{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes c-tail{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+@keyframes c-earl{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-9deg)}92%{transform:rotate(3deg)}95%{transform:rotate(-4deg)}}
+@keyframes c-earr{0%,82%,100%{transform:rotate(0)}85%{transform:rotate(8deg)}88%{transform:rotate(-3deg)}91%{transform:rotate(3deg)}}
+@keyframes c-blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}97%{transform:scaleY(1)}}
+@keyframes c-look{0%,34%,100%{transform:translateX(0)}42%,60%{transform:translateX(-2.4px)}68%,86%{transform:translateX(2.4px)}}
+@keyframes c-wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-34deg)}}
+@keyframes c-talk{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.pet-idle-off .cat *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.cat *{animation:none!important}}
+
+/* ---- Iron Companion ---- */
+.pet{position:fixed;left:0;top:0;z-index:18;width:64px;height:64px;opacity:0;transform:translate3d(var(--x,0px),var(--y,0px),0);transition:transform .4s var(--ease),opacity .3s;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pet.sd-r{--d:1}.pet.sd-l{--d:-1}
+.pet.ready{opacity:1}
+.pet.scr{opacity:.42;pointer-events:none}
+.pet.drag{transition:opacity .3s}
+body.pet-chat .pet,body.pet-kb .pet{opacity:0;pointer-events:none}
+.pf{position:absolute;inset:0;padding:0;border-radius:50%;border:1.5px solid rgba(160,124,255,.72);background:radial-gradient(circle at 50% 26%,#33246B 0%,#161032 58%,#0B0818 100%);box-shadow:0 12px 26px -10px rgba(139,92,255,.9),0 0 0 4px rgba(5,5,7,.6);cursor:pointer;overflow:visible;--tx:0px;--sc:1;transform:translateX(var(--tx)) scale(var(--sc));transition:transform .4s var(--ease)}
+.pf:active{--sc:.93}
+.pet.peek .pf{--tx:calc(var(--d,1)*24px)}
+.pet.drag .pf{--sc:1.08}
+.pf .bust{position:absolute;left:-8px;right:-8px;bottom:0;height:80px;pointer-events:none;clip-path:inset(-30px 8px 0 8px round 0 0 32px 32px)}
+.pf .bust svg{width:100%;height:100%}
+.pf:focus-visible{outline-offset:4px}
+
+.petb{position:fixed;left:0;top:0;z-index:19;pointer-events:none}
+.petb .bx{pointer-events:auto;display:block;position:relative;padding:11px 38px 12px 14px;border-radius:20px;border:1px solid rgba(160,124,255,.5);background:linear-gradient(180deg,rgba(38,28,78,.98),rgba(18,13,38,.99));box-shadow:0 16px 34px -14px #000,0 0 32px -10px var(--v-glow);color:var(--ink);font:500 14px/1.42 var(--text);cursor:pointer;text-align:left;opacity:0;transform:translateY(8px) scale(.96);transform-origin:var(--ox,100%) var(--oy,100%);transition:opacity .22s,transform .32s var(--ease)}
+.petb.on .bx{opacity:1;transform:none}
+.petb.abv{--oy:100%}.petb.blw{--oy:0%}.petb.sd-r{--ox:100%}.petb.sd-l{--ox:0%}
+.petb .nm{display:block;margin-bottom:2px;font:650 12px var(--text);color:var(--v-hi)}
+.petb .tx{display:block}
+.petb .bx::after{content:"";position:absolute;width:13px;height:13px;background:#140F2A;border:1px solid rgba(160,124,255,.5);border-top:0;border-left:0}
+.petb.abv .bx::after{bottom:-7px;transform:rotate(45deg)}
+.petb.blw .bx::after{top:-7px;transform:rotate(225deg)}
+.petb.sd-r .bx::after{right:25px}.petb.sd-l .bx::after{left:25px}
+.petb .pbx{position:absolute;right:5px;top:5px;pointer-events:auto;width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute)}
+.petb .pbx svg{width:14px;height:14px}
+
+.petc{position:fixed;inset:0;z-index:40;opacity:0;transition:opacity .25s}
+.petc.on{opacity:1}
+.pcs{position:absolute;inset:0;width:100%;padding:0;border:0;background:rgba(3,2,8,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pcp{position:absolute;left:50%;bottom:calc(var(--pcb,10px) + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 20px));height:var(--pch,min(620px,calc(100dvh - 24px)));display:flex;flex-direction:column;overflow:hidden;border-radius:28px;border:1px solid rgba(160,124,255,.4);background:radial-gradient(120% 60% at 50% -10%,rgba(139,92,255,.22),transparent 60%),rgba(14,11,28,.97);box-shadow:0 30px 80px -20px #000,0 0 60px -22px var(--v-glow);transform:translate(-50%,26px) scale(.98);transition:transform .4s var(--ease)}
+.petc.on .pcp{transform:translate(-50%,0) scale(1)}
+.pcp:focus{outline:none}
+.pch{display:flex;align-items:center;gap:12px;padding:14px 12px 12px 16px;border-bottom:1px solid var(--hair)}
+.pav{position:relative;flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(160,124,255,.6);background:radial-gradient(circle at 50% 26%,#33246B,#120D28)}
+.pav svg{position:absolute;left:-6px;bottom:0;width:60px;height:60px;clip-path:inset(-24px 6px 0 6px round 0 0 24px 24px)}
+.pct{flex:1;min-width:0}
+.pct h2{font:800 19px/1.1 var(--disp);font-stretch:112%;letter-spacing:-.01em}
+.pct p{margin:3px 0 0;font:500 12.5px var(--text);color:var(--mute)}
+.pci{flex:none;width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--hair-2);background:rgba(255,255,255,.05);color:var(--ink-2)}
+.pci svg{width:19px;height:19px}
+.pci[aria-pressed=true]{background:var(--v-wash);border-color:rgba(160,124,255,.5);color:var(--v-hi)}
+.pcb{flex:1;min-height:0;display:flex;flex-direction:column}
+.pcl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px}
+.pm{max-width:86%;padding:10px 13px;border-radius:18px;font:400 15px/1.45 var(--text);overflow-wrap:anywhere;animation:pm-in .32s var(--ease)}
+.pm.c{align-self:flex-start;border-bottom-left-radius:6px;background:var(--coal-3);border:1px solid var(--hair);color:var(--ink)}
+.pm.u{align-self:flex-end;border-bottom-right-radius:6px;background:var(--v-grad);color:#fff;font-weight:500}
+.pm b{font-weight:650}
+.pm.typ{display:flex;gap:5px;padding:14px 16px}
+.typ i{width:7px;height:7px;border-radius:50%;background:var(--v-hi);animation:typ 1s ease-in-out infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes pm-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes typ{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.pcc{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pcc::-webkit-scrollbar{display:none}
+.pchip{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(160,124,255,.4);background:var(--v-wash);color:var(--v-hi);font:550 13.5px var(--text);white-space:nowrap}
+.pchip:active{background:rgba(139,92,255,.3)}
+.pcf{display:flex;gap:8px;padding:4px 12px 8px}
+.pcf input{flex:1;min-width:0;height:46px;padding:0 17px;border-radius:23px;border:1px solid var(--hair-2);background:#0A0816;color:var(--ink);font:400 16px var(--text)}
+.pcf input::placeholder{color:var(--mute)}
+.pcf input:focus{outline:none;border-color:rgba(160,124,255,.7)}
+.pcf button{flex:none;width:46px;height:46px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--v-grad);color:#fff;box-shadow:0 8px 18px -8px rgba(139,92,255,.9)}
+.pcf button svg{width:20px;height:20px}
+.pcn{margin:0;padding:0 16px 12px;text-align:center;font:400 11.5px var(--text);color:var(--mute)}
+.pcset{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 18px}
+.pprev{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:0 4px}
+.pbig{flex:none;width:96px;height:112px}
+.pq{margin:0;font:italic 500 15px/1.4 var(--text);color:var(--ink-2)}
+.pss{margin:0 0 12px;padding:14px;border-radius:20px;border:1px solid var(--hair);background:rgba(255,255,255,.025)}
+.pss h3{margin:0 0 6px;font:650 13px var(--text);color:var(--v-hi)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.prow.stk{display:block}
+.prow span b{display:block;font:550 15px var(--text)}
+.prow small{display:block;margin-top:2px;font:400 12.5px/1.35 var(--text);color:var(--mute)}
+.sw{flex:none;position:relative;width:52px;height:32px;padding:0;border-radius:99px;border:1px solid var(--hair-2);background:var(--coal-4);transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .28s var(--ease)}
+.sw[aria-checked=true]{background:var(--v-grad);border-color:transparent}
+.sw[aria-checked=true] i{transform:translateX(20px)}
+.pseg{display:flex;gap:4px;margin-top:8px;padding:4px;border-radius:16px;background:rgba(255,255,255,.05)}
+.pseg button{flex:1;height:38px;padding:0 6px;border:0;border-radius:12px;background:transparent;color:var(--ink-2);font:550 13.5px var(--text)}
+.pseg button[aria-checked=true]{background:var(--v-grad);color:#fff}
+.swcs{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.swc{width:38px;height:38px;padding:0;border-radius:50%;border:2px solid transparent;background:linear-gradient(135deg,var(--c2),var(--c));box-shadow:inset 0 0 0 1px var(--hair-2)}
+.swc[aria-checked=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(139,92,255,.55)}
+.plab{display:block;margin-top:10px;font:550 13px var(--text);color:var(--ink-2)}
+.pin{width:100%;height:44px;margin:4px 0 4px;padding:0 14px;border-radius:14px;border:1px solid var(--hair-2);background:#0A0816;color:var(--ink);font:400 16px var(--text)}
+.pdesc{margin:8px 0 0;font:400 12.5px/1.45 var(--text);color:var(--mute)}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pbt{height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--hair-2);background:rgba(255,255,255,.06);font:600 14px var(--text)}
+.pbt.psolid{background:var(--v-grad);border-color:transparent;color:#fff}
+.pnote{display:flex;gap:12px;align-items:center;margin-top:10px;padding:12px 14px;border-radius:24px;border:1px solid rgba(139,92,255,.3);background:radial-gradient(90% 140% at 0% 0%,rgba(139,92,255,.16),transparent 60%),var(--coal-2)}
+.pnav{position:relative;flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(160,124,255,.6);background:radial-gradient(circle at 50% 26%,#33246B,#120D28)}
+.pnav svg{position:absolute;left:-7px;bottom:0;width:66px;height:66px;clip-path:inset(-26px 7px 0 7px round 0 0 26px 26px)}
+.pnote b{font:650 12px var(--text);color:var(--v-hi)}
+.pnote p{margin:2px 0 0;font:500 15px/1.4 var(--text)}
+.pcard{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;border-radius:24px;border:1px solid rgba(139,92,255,.3);background:radial-gradient(90% 140% at 0% 0%,rgba(139,92,255,.16),transparent 60%),var(--coal-2)}
+.pcard .pav{width:52px;height:52px}
+.pcard .pav svg{left:-7px;width:66px;height:66px;clip-path:inset(-26px 7px 0 7px round 0 0 26px 26px)}
+.pcard .pcb2{flex:1;min-width:0}
+.pcard b{display:block;font:650 15px var(--text)}
+.pcard small{display:block;margin-top:2px;font:400 12.5px var(--text);color:var(--mute)}
+.pcard .pcbt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pcard .pcbt button{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--hair-2);background:rgba(255,255,255,.06);font:600 13px var(--text)}
+.pcard .pcbt button.pgo{background:var(--v-grad);border-color:transparent;color:#fff}
+@media (max-width:359px){.pm{max-width:92%}.pbig{width:80px;height:94px}}
+@media (prefers-reduced-motion:reduce){.pet,.pf,.petb .bx,.pcp,.petc,.pm{transition:none!important;animation:none!important}.typ i{animation:none;opacity:.7}}
+
 /* splash: the launch sequence */
 #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;
   background:radial-gradient(75% 46% at 50% 40%,#26165A 0,rgba(38,22,90,0) 72%),var(--void);
@@ -523,6 +696,7 @@ section[id^="p-"]:not([hidden]){animation:fade .22s ease-out}
     <p id="tnm" class="tnm" hidden></p>
     <div id="strip" class="panel"></div>
     <div id="tiles" class="tiles" hidden></div>
+    <div id="coach" class="coach" hidden></div>
     <div class="rset"><span>Rest between sets</span><div id="rp" class="seg" role="group" aria-label="Rest between sets"></div></div>
     <div id="rquick" class="rq" hidden><p class="kick">Start a routine</p><div id="rqc" class="rcards"></div></div>
     <button class="btn line cta" onclick="openSheet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add exercise</button>
@@ -561,6 +735,12 @@ section[id^="p-"]:not([hidden]){animation:fade .22s ease-out}
   <section id="p-hist" hidden>
     <div id="hsum" class="panel"></div>
     <div id="hist" class="hist"></div>
+    <section id="petcard" class="pcard" aria-label="Iron Companion">
+      <div class="pav" aria-hidden="true"></div>
+      <div class="pcb2"><b class="pcs-t">Chalk is on duty</b><small class="pcs-s"></small>
+        <div class="pcbt"><button type="button" class="pgo" onclick="PET.open()">Chat</button><button type="button" onclick="PET.settings()">Settings</button><button type="button" id="pc-show" onclick="PET.toggle()">Hide Chalk</button></div>
+      </div>
+    </section>
     <details id="bk" class="bk">
       <summary>Backup and restore</summary>
       <p class="hint">Your log lives only in this browser. Copy a backup and keep it somewhere safe, or paste one here to restore it.</p>
@@ -812,7 +992,7 @@ function cstats(ex){
 function card(ex,i){
   const p=past(ex.name);let best=0;p.forEach(s=>best=Math.max(best,e1(s)));
   const ref=Math.max(1,best,...ex.sets.map(s=>e1(s)));
-  const ls=lastSession(ex.name);
+  const ls=lastSession(ex.name),sg=suggest(ex);
   const lt=ex.sets[ex.sets.length-1]||(ls?ls[ls.length-1]:null)||{w:'',r:''};
   const rows=ex.sets.map((s,j)=>{
     const pr=p.length>0&&e1(s)>best;best=Math.max(best,e1(s));
@@ -826,6 +1006,7 @@ function card(ex,i){
     +'<button class="lk" onclick="edt('+i+')">'+(ed===i?'Done':(ex.m.length?'Edit muscles':'Choose muscles'))+'</button>'
     +(ed===i?'<div class="mgrid">'+Object.keys(MS).map(m=>'<button class="mg" aria-pressed="'+ex.m.includes(m)+'" onclick="tog('+i+',\''+m+'\')">'+MS[m]+'</button>').join('')+'</div>':'')
     +(rows?'<ol class="sets">'+rows+'</ol>':'')
+    +(sg?'<button class="sug" onclick="useSug('+i+','+sg.w+','+sg.r+')"><i class="cspark">'+SPARK+'</i><span>Coach suggests <b>'+(sg.w?fmt(sg.w)+' '+U+' \u00d7 '+sg.r:sg.r+' reps')+'</b><small>Last time '+(sg.from.w?fmt(sg.from.w)+' '+U+' \u00d7 ':'')+sg.from.r+(sg.from.w?'':' reps')+'</small></span><em>Use</em></button>':'')
     +'<div class="entry">'+stepper('w'+i,'Weight ('+U+')',lt.w,2.5,'weight')+stepper('r'+i,'Reps',lt.r,1,'reps')
     +'<button class="log" onclick="addSet('+i+')">Log set '+(ex.sets.length+1)+'</button></div>'
     +cstats(ex)+trend(ex)+'</section>';
@@ -861,6 +1042,96 @@ function renderStrip(){
   setTimeout(()=>{const m=$('strip').querySelector('.meter i');if(m)m.style.setProperty('--p',to+'%');},30);
   lastTv=tv;lastPct=pct;
   $('rp').innerHTML=[60,90,120,180].map(s=>'<button aria-pressed="'+(S.rest===s)+'" onclick="setRest('+s+')">'+s+' s</button>').join('');
+}
+/* coach: plain rules over your own log, no network */
+const SPARK='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" fill="#fff"/></svg>';
+function daysSince(t){const a=new Date(),b=new Date(t);a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.round((a-b)/864e5);}
+function lastHit(){
+  const o={};
+  S.history.forEach(h=>{const ago=daysSince(h.date);h.ex.forEach(e=>{if(!e.sets.length)return;mus(e).m.forEach(m=>{if(o[m]===undefined||ago<o[m])o[m]=ago;});});});
+  return o;
+}
+function pickRoutine(lh){
+  let best=null;
+  S.routines.forEach(r=>{
+    const ms=routineMuscles(r).m;if(!ms.length)return;
+    const sc=ms.reduce((a,m)=>a+(lh[m]===undefined?14:Math.min(14,lh[m])),0)/ms.length;
+    if(!best||sc>best.sc)best={r,sc};
+  });
+  return best&&best.sc>=2?best:null;
+}
+function suggest(ex){
+  if(ex.sets.length)return null;
+  const ls=lastSession(ex.name);if(!ls||!ls.length)return null;
+  const bw=ls.every(s=>s.w===0);
+  const b=ls.reduce((m,s)=>(bw?s.r>m.r:e1(s)>e1(m))?s:m,ls[0]);
+  if(bw)return{w:0,r:b.r+1,from:b};
+  if(b.r>=10)return{w:Math.round((b.w+(b.w<20?1:2.5))*100)/100,r:8,from:b};
+  return{w:b.w,r:b.r+1,from:b};
+}
+function useSug(i,w,r){$('w'+i).value=w;$('r'+i).value=r;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}}
+function weekDelta(){
+  const wk=weekData(),thisV=wk.reduce((a,x)=>a+x.v,0),t=new Date();t.setHours(0,0,0,0);
+  const lo=t.getTime()-13*864e5,hi=t.getTime()-6*864e5;
+  const prev=S.history.filter(h=>{const d=new Date(h.date);d.setHours(0,0,0,0);return d.getTime()>=lo&&d.getTime()<hi;}).reduce((a,h)=>a+vol(h.ex),0);
+  return{thisV,prev,dl:prev?Math.round(100*(thisV-prev)/prev):null};
+}
+function coachItems(){
+  const out=[],H=S.history,lh=lastHit(),started=S.today.some(e=>e.sets.length);
+  if(!H.length)return[{tone:'',t:'Finish your first workout and I’ll start spotting trends, rest days and stalled lifts.'}];
+  if(S.today.length){
+    const hot=[];S.today.forEach(e=>mus(e).m.forEach(m=>{if(lh[m]!==undefined&&lh[m]<=1&&!hot.includes(m))hot.push(m);}));
+    if(hot.length){const ago=Math.min(...hot.map(m=>lh[m]));out.push({tone:'warn',t:'<b>'+names(hot.slice(0,2)).join(' and ')+'</b> '+(hot.length>1?'were':'was')+(ago===0?' trained earlier today.':' trained yesterday.')+' Keep those sets lighter or swap an exercise.'});}
+  }else{
+    const pk=pickRoutine(lh);
+    if(pk)out.push({tone:'',t:'Best fit today: <b>'+esc(pk.r.name)+'</b>. Its muscles have rested '+Math.round(pk.sc)+' days.',a:['Start','startRoutine(\''+pk.r.id+'\')']});
+    else if(!S.routines.length){
+      const gr=GR.map(g=>{const ds=g[1].map(m=>lh[m]).filter(v=>v!==undefined);return{n:g[0],d:ds.length?Math.min(...ds):null};}).filter(x=>x.d!==null).sort((a,b)=>b.d-a.d)[0];
+      if(gr&&gr.d>=5)out.push({tone:'',t:'<b>'+gr.n+'</b> is your most rested group: '+gr.d+' days since you trained it.'});
+    }
+  }
+  const last=Math.min(...H.map(h=>daysSince(h.date)));
+  if(!started&&last>=3)out.push({tone:'warn',t:'<b>'+last+' days</b> since your last session. A short one still counts.'});
+  const prs=[];
+  exNames().forEach(x=>{const all=exSessions(x.n),bw=all.bw;all.filter(s=>!s.today).forEach(s=>{if(s.pr&&daysSince(s.t)<=7)prs.push({n:x.n,s,bw});});});
+  prs.sort((a,b)=>b.s.t-a.s.t);
+  if(prs.length){const p=prs[0],d=daysSince(p.s.t);out.push({tone:'gold',t:'New record on <b>'+esc(p.n)+'</b> '+(d===0?'today':d===1?'yesterday':d+' days ago')+': '+(p.bw?p.s.e+' reps':'est. 1RM '+fmt(p.s.e)+' '+U)+'.'});}
+  let stall=null;
+  exNames().forEach(x=>{const rs=exSessions(x.n).filter(s=>!s.today);if(rs.length<4)return;
+    const prior=Math.max(...rs.slice(0,-3).map(s=>s.e));
+    if(Math.max(...rs.slice(-3).map(s=>s.e))<=prior&&(!stall||rs[rs.length-1].t>stall.t))stall={n:x.n,t:rs[rs.length-1].t};});
+  if(stall)out.push({tone:'warn',t:'<b>'+esc(stall.n)+'</b> hasn’t beaten its best in 3 sessions. Try one more rep per set before adding weight.'});
+  const wd=weekDelta();
+  if(wd.dl!==null&&wd.thisV>0&&wd.dl>=30)out.push({tone:'warn',t:'Volume is up <b>'+wd.dl+'%</b> on the week before. Watch your recovery.'});
+  else if(wd.dl!==null&&wd.dl<=-35)out.push({tone:'',t:'Volume is down <b>'+Math.abs(wd.dl)+'%</b> on the week before. An easy week, or time to push?'});
+  const st=calBuild().streak;
+  if(st>=3)out.push({tone:'good',t:'<b>'+st+' weeks</b> in a row. Consistency is what builds muscle.'});
+  return out;
+}
+function coachList(it){return '<ul class="cl">'+it.map(x=>'<li class="ci '+x.tone+'"><i></i><p>'+x.t+'</p>'+(x.a?'<button onclick="'+x.a[1]+'">'+x.a[0]+'</button>':'')+'</li>').join('')+'</ul>';}
+function renderCoach(){
+  const el=$('coach'),it=coachItems().slice(0,3);
+  el.hidden=!it.length;
+  el.innerHTML=it.length?'<div class="ch"><i class="cspark">'+SPARK+'</i><span class="kick">Coach</span></div>'+coachList(it):'';
+}
+function coachCard(f){
+  const it=[],prev=S.history.filter(h=>h.date!==f.date),pv=f.name?(prev.filter(h=>h.name===f.name).pop()||null):null;
+  let cmp=null;
+  if(pv)cmp={a:vol(f.ex),b:vol(pv.ex),w:'your last '+esc(f.name)};
+  else{
+    const nm=f.ex.map(e=>e.name);
+    for(let k=prev.length-1;k>=0&&!cmp;k--){
+      const sh=prev[k].ex.filter(e=>nm.includes(e.name));
+      if(sh.length)cmp={a:vol(f.ex.filter(e=>sh.some(x=>x.name===e.name))),b:vol(sh),w:'the last time you did '+(sh.length===1?esc(sh[0].name):'these lifts')};
+    }
+  }
+  if(cmp&&cmp.b>0){const d=Math.round(100*(cmp.a-cmp.b)/cmp.b);it.push({tone:d>=0?'good':'',t:'Volume <b>'+(d>=0?'+':'\u2212')+Math.abs(d)+'%</b> vs '+cmp.w+' ('+num(cmp.b)+' '+U+').'});}
+  if(f.prs.length)it.push({tone:'gold',t:'<b>'+f.prs.length+' new '+(f.prs.length===1?'record':'records')+'</b>: '+esc(f.prs[0].name)+(f.prs.length>1?' and more':'')+'.'});
+  const gs=gsplit(heat(f.ex)),gt=gs.reduce((a,x)=>a+x[2],0);
+  if(gt){const top=gs.slice().sort((a,b)=>b[2]-a[2])[0];if(top[2]/gt>=.5)it.push({tone:'',t:'Mostly <b>'+top[0].toLowerCase()+'</b> today, '+Math.round(100*top[2]/gt)+'% of your sets.'});}
+  const pk=pickRoutine(lastHit());
+  if(pk)it.push({tone:'',t:'Next up: <b>'+esc(pk.r.name)+'</b> is your most rested routine.'});
+  return it.length?'<section class="card coach"><div class="ch"><i class="cspark">'+SPARK+'</i><span class="kick">Coach notes</span></div>'+coachList(it)+'</section>':'';
 }
 function renderTiles(){
   const el=$('tiles');
@@ -924,7 +1195,7 @@ function renderHist(){
 }
 function render(){
   $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
-  renderStrip();renderTiles();
+  renderStrip();renderTiles();renderCoach();
   $('list').innerHTML=S.today.length?S.today.map(card).join(''):'<div class="zero"><svg class="fig" viewBox="0 0 200 436" width="64" height="140" aria-hidden="true" focusable="false">'+figure(FRONT,0,{},{})+'</svg><div><b>Ready when you are</b><p>Add an exercise, or start a saved routine. Muscles light up as you log sets.</p></div></div>';
   $('finish').hidden=!S.today.some(e=>e.sets.length);
   renderBody();renderHsum();renderHist();renderRoutines();renderRquick();
@@ -1346,6 +1617,8 @@ function renderFinish(){
   const gs=gsplit(sc),gt=gs.reduce((a,x)=>a+x[2],0),on=gs.filter(x=>x[2]>0);
   $('fbody').innerHTML='<p class="kick">'+esc((f.name?f.name+' · ':'')+new Date(f.date).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</p>'
     +'<div class="panel fin"><div class="pst">'+cells([[sets,sets===1?'Set':'Sets'],[vfmt(vol(f.ex)),U+' lifted'],hasD?[f.dur,'Minutes']:[f.ex.length,f.ex.length===1?'Exercise':'Exercises']])+'</div></div>'
+    +PET.finishNote(f)
+    +coachCard(f)
     +'<section class="card"><p class="kick">Personal records</p>'
     +(f.prs.length?'<ul class="prl">'+f.prs.map(p=>'<li><span class="pr" aria-hidden="true">PR</span><span><b>'+esc(p.name)+'</b><small>'+(p.bw?p.from+' → '+p.to+' reps':'Est. 1RM '+fmt(p.from)+' → '+fmt(p.to)+' '+U)+'</small></span></li>').join('')+'</ul>':'<p class="hint">No new records this time.</p>')+'</section>'
     +'<section class="card"><p class="kick">Muscles worked</p><svg class="fig big" viewBox="0 0 400 466" role="img" aria-label="Body diagram of the muscles you trained">'+GUIDES+FIG(h,false)+'<text x="100" y="455">Front</text><text x="300" y="455">Back</text></svg>'
@@ -1393,7 +1666,903 @@ function stopRest(done){
   rT=setTimeout(()=>{$('rest').hidden=true;$('rest').classList.remove('done');},3000);
   try{navigator.vibrate&&navigator.vibrate([200,100,200]);const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.3);}catch(e){}
 }
+/* Chalk, the Iron Companion gym cat. Pure SVG, animated with CSS transforms only. */
+const FURS={
+  midnight:{n:'Midnight',f:'#2C2845',d:'#1B1830',l:'#6A5BA8',e:'#8A5CF0'},
+  silver:{n:'Silver',f:'#9C9AB2',d:'#6F6D88',l:'#D6D4E6',e:'#E08FB3'},
+  cream:{n:'Cream',f:'#EADBC4',d:'#C8B293',l:'#FFF6E6',e:'#F2A0BA'}
+};
+const HOODS={
+  violet:{n:'Violet',h:'#7B49FF',d:'#4A25C4',l:'#B39AFF',a:'#C9B6FF'},
+  stealth:{n:'Stealth',h:'#1F1B30',d:'#100D1B',l:'#4B4372',a:'#8B5CFF'},
+  ember:{n:'Ember',h:'#F0702B',d:'#B24A12',l:'#FFA46E',a:'#FFD2B0'},
+  ice:{n:'Ice',h:'#4A93F2',d:'#2A62B5',l:'#93C3FF',a:'#CFE4FF'},
+  mint:{n:'Mint',h:'#12B596',d:'#0A7E69',l:'#5FE3C8',a:'#BFF5E9'}
+};
+let CATN=0;
+function catSVG(o){
+  o=o||{};
+  const id='ct'+(++CATN),f=FURS[o.fur]||FURS.midnight,h=HOODS[o.hood]||HOODS.violet;
+  const st='--fur:'+f.f+';--fur-d:'+f.d+';--fur-l:'+f.l+';--ear-in:'+f.e+';--hd:'+h.h+';--hd-d:'+h.d+';--hd-l:'+h.l+';--acc:'+h.a;
+  const cls='cat m-'+(o.mood||'smug')+(o.hp===false?' no-hp':'')+(o.gl?' gl-on':'')+(o.cls?' '+o.cls:'');
+  const vb=o.bust?'32 8 136 136':'0 0 200 232';
+  const mir=s=>'<g transform="translate(200 0) scale(-1 1)">'+s+'</g>';
+  const leg='<rect x="79" y="204" width="14" height="16" rx="6" fill="var(--fur)"/><path d="M71 223c0-8 7-10 17-9l9 2c2 6 2 13-2 14H75c-3 0-4-3-4-7z" fill="#F3F1FA"/><path d="M72 226c4 2 20 2 26 0v3c0 1-1 2-3 2H75c-2 0-3-1-3-2z" fill="var(--acc)"/><path d="M86 217l4 5M91 218l3 4" stroke="#B9B3D1" stroke-width="1.4" stroke-linecap="round"/>';
+  const shortLeg='<path d="M66 172h34v24l-3 12H62z" fill="#17141F"/><path d="M64.6 180L62.5 205" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round"/><path d="M62 208h35" stroke="#2C2640" stroke-width="2" stroke-linecap="round"/>';
+  const arm='<path d="M63 122C47 121 33 135 30 158l-2 11c0 6 7 8 15 8h10c6 0 8-3 8-8l2-22c1-10 4-18 9-24z" fill="var(--hd)"/>'
+    +'<path d="M63 122C47 121 33 135 30 158l-2 11" fill="none" stroke="var(--hd-l)" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>'
+    +'<ellipse cx="46" cy="176" rx="15" ry="5.5" fill="var(--hd-d)"/><ellipse cx="46" cy="175" rx="15" ry="5" fill="none" stroke="var(--hd-l)" stroke-opacity=".4" stroke-width="1.2"/>'
+    +'<circle cx="46" cy="184" r="9.5" fill="var(--fur)"/><path d="M41.5 185v4M46 186.5v4M50.5 185v4" stroke="var(--fur-d)" stroke-width="1.5" stroke-linecap="round"/>'
+    +'<g class="glv"><path d="M35.5 181c0-9 21-9 21 0 0 11-21 11-21 0z" fill="#17141F"/><rect x="34" y="174" width="24" height="5" rx="2.5" fill="var(--acc)"/><path d="M41.5 183v5M46 184v5M50.5 183v5" stroke="#3A3350" stroke-width="1.4" stroke-linecap="round"/></g>';
+  const eye=(x,ly)=>'<g class="eye" style="transform-origin:'+x+'px 88px"><ellipse cx="'+x+'" cy="88" rx="11.5" ry="13" fill="url(#'+id+'e)"/><g class="pup" style="transform-origin:'+x+'px 88px"><ellipse cx="'+x+'" cy="88.5" rx="4.4" ry="10" fill="#14101F"/><circle cx="'+(x-3.6)+'" cy="82.5" r="3.3" fill="#fff" fill-opacity=".96"/><circle cx="'+(x+3.2)+'" cy="93.5" r="1.6" fill="#fff" fill-opacity=".8"/></g>'
+    +'<g class="lid" clip-path="url(#'+id+'c'+x+')"><rect x="'+(x-13)+'" y="73" width="26" height="'+(ly-73)+'" fill="var(--fur-d)"/><path d="M'+(x-12)+' '+ly+'H'+(x+12)+'" stroke="#0E0B16" stroke-width="2.4" stroke-linecap="round"/></g></g>';
+  return '<svg class="'+cls+'" style="'+st+'" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chalk the gym cat" focusable="false">'
+  +'<defs>'
+    +'<radialGradient id="'+id+'e" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".6" stop-color="#FFC857"/><stop offset="1" stop-color="#E8962C"/></radialGradient>'
+    +'<linearGradient id="'+id+'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hd-l)"/><stop offset=".25" style="stop-color:var(--hd)"/><stop offset="1" style="stop-color:var(--hd-d)"/></linearGradient>'
+    +'<clipPath id="'+id+'c78"><ellipse cx="78" cy="88" rx="11.5" ry="13"/></clipPath><clipPath id="'+id+'c122"><ellipse cx="122" cy="88" rx="11.5" ry="13"/></clipPath>'
+    +'<linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" style="stop-color:var(--fur-d)" stop-opacity=".4"/></linearGradient>'
+  +'</defs>'
+  +'<g class="all">'
+    +'<g class="tail"><path d="M128 186C170 192 192 164 184 134c-2-9-8-14-14-12" fill="none" stroke="var(--fur)" stroke-width="13" stroke-linecap="round"/><path d="M128 186C170 192 192 164 184 134c-2-9-8-14-14-12" fill="none" stroke="var(--fur-l)" stroke-opacity=".3" stroke-width="2.4" stroke-linecap="round" transform="translate(-3 -3)"/></g>'
+    +'<g class="legs">'+leg+mir(leg)+'</g>'
+    +'<g class="shorts">'+shortLeg+mir(shortLeg)+'<rect x="66" y="171" width="68" height="6" rx="3" fill="#262138"/></g>'
+    +'<g class="torso">'
+      +'<path d="M50 128C48 108 70 100 100 100s52 8 50 28z" fill="var(--hd-d)"/>'
+      +'<path d="M52 124C52 112 148 112 148 124L160 172c1 8-8 10-20 10H60c-12 0-21-2-20-10z" fill="url(#'+id+'h)"/>'
+      +'<path d="M41 174h118l1 4c0 3-4 4-10 4H50c-6 0-10-1-10-4z" fill="var(--hd-d)" fill-opacity=".75"/>'
+      +'<path d="M67 158q33 6 66 0l8 17H59z" fill="var(--hd-d)" fill-opacity=".34" stroke="var(--hd-l)" stroke-opacity=".38" stroke-width="1.2" stroke-linejoin="round"/>'
+      +'<g fill="#F6F5FB" fill-opacity=".92"><rect x="90" y="143.4" width="20" height="4" rx="2"/><rect x="86.5" y="138.5" width="4.6" height="13.6" rx="2"/><rect x="108.9" y="138.5" width="4.6" height="13.6" rx="2"/><rect x="82.6" y="141.4" width="3.6" height="7.6" rx="1.5"/><rect x="113.8" y="141.4" width="3.6" height="7.6" rx="1.5"/></g>'
+      +'<ellipse cx="100" cy="124" rx="35" ry="8" fill="var(--hd-d)"/>'
+      +'<path d="M89 130c-1 6-2 10-2 14M111 130c1 6 2 10 2 14" fill="none" stroke="#F0EEFA" stroke-width="2.2" stroke-linecap="round"/><circle cx="87" cy="146" r="2.3" fill="#FFC857"/><circle cx="113" cy="146" r="2.3" fill="#FFC857"/>'
+    +'</g>'
+    +'<g class="armL">'+arm+'</g>'
+    +'<g class="armR">'+mir(arm)+'</g>'
+    +'<g class="head">'
+      +'<g class="earL"><path d="M50 74C42 50 44 30 53 15c2-3 6-3 9-1 14 8 28 21 33 36z" fill="var(--fur)"/><path d="M57 58c-3-12-2-24 3-33 9 5 19 14 24 24z" fill="var(--ear-in)" fill-opacity=".82"/></g>'
+      +'<g class="earR">'+mir('<path d="M50 74C42 50 44 30 53 15c2-3 6-3 9-1 14 8 28 21 33 36z" fill="var(--fur)"/><path d="M57 58c-3-12-2-24 3-33 9 5 19 14 24 24z" fill="var(--ear-in)" fill-opacity=".82"/>')+'</g>'
+      +'<path d="M47 94L33 103l16 7z" fill="var(--fur)"/><path d="M153 94l14 9-16 7z" fill="var(--fur)"/>'
+      +'<path d="M100 40c40 0 58 22 56 48-2 24-24 40-56 40S46 112 44 88c-2-26 16-48 56-48z" fill="var(--fur)"/>'
+      +'<path d="M100 40c40 0 58 22 56 48-2 24-24 40-56 40S46 112 44 88c-2-26 16-48 56-48z" fill="url(#'+id+'s)"/>'
+      +'<ellipse cx="100" cy="106" rx="21" ry="13" fill="var(--fur-l)" fill-opacity=".2"/>'
+      +'<circle cx="63" cy="102" r="7" fill="#FF86B3" fill-opacity=".14"/><circle cx="137" cy="102" r="7" fill="#FF86B3" fill-opacity=".14"/>'
+      +'<g class="hp"><path d="M47 88C38 14 162 14 153 88" fill="none" stroke="#14111F" stroke-width="9" stroke-linecap="round"/><path d="M47 88C38 14 162 14 153 88" fill="none" stroke="var(--acc)" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -2.6)"/></g>'
+      +'<g class="eyes">'+eye(78,84)+eye(122,80)+'</g>'
+      +'<path class="eyeh" d="M68 91Q78 78 88 91M112 91Q122 78 132 91" fill="none" stroke="#FFC857" stroke-width="3.6" stroke-linecap="round"/>'
+      +'<path class="eyez" d="M68 89Q78 97 88 89M112 89Q122 97 132 89" fill="none" stroke="#FFC857" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".8"/>'
+      +'<g class="brows" fill="none" stroke="var(--fur-l)" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"><path class="bL" d="M68 71Q78 67 88 70"/><path class="bR" d="M112 66Q122 60 132 66"/></g>'
+      +'<path d="M94.5 98c0-2.4 11-2.4 11 0 0 3.4-4 6.6-5.5 6.6S94.5 101.4 94.5 98z" fill="#FF86B3"/>'
+      +'<path class="mo-c" d="M100 105c-1 5-7 7-12 3M100 105c1 5 8 7 14 0" fill="none" stroke="#14101F" stroke-width="2" stroke-linecap="round"/>'
+      +'<g class="mo-o"><path d="M92 106c0 12 16 12 16 0z" fill="#14101F"/><path d="M95.5 112.5c2.2-2 6.8-2 9 0-1.4 3-7.6 3-9 0z" fill="#FF7A9E"/></g>'
+      +'<g stroke="#EDEAF8" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M63 104L35 98M63 108L33 109M64 112L38 120"/><path d="M137 104l28-6M137 108l30 1M136 112l26 8"/></g>'
+      +'<g class="cups"><g><ellipse cx="45" cy="92" rx="10.5" ry="17" fill="#14111F"/><ellipse cx="45" cy="92" rx="6.4" ry="12" fill="none" stroke="var(--acc)" stroke-width="2.4"/></g><g><ellipse cx="155" cy="92" rx="10.5" ry="17" fill="#14111F"/><ellipse cx="155" cy="92" rx="6.4" ry="12" fill="none" stroke="var(--acc)" stroke-width="2.4"/></g></g>'
+    +'</g>'
+  +'</g></svg>';
+}
+
+/* Iron Companion knowledge: every line is general, widely accepted fitness info. No invented studies, no doses. */
+const PETKB={
+/* t: anat | sci | rec | nut | tip | fun */
+facts:[
+{t:'anat',x:"Your gluteus maximus is the largest muscle in the human body."},
+{t:'anat',x:"Your quads are four muscles, not one: the rectus femoris plus three vastus muscles."},
+{t:'anat',x:"Triceps means three-headed. The triceps takes up more of your upper arm than the biceps does."},
+{t:'anat',x:"Your biceps do more than bend the elbow. They also turn your palm to face up."},
+{t:'anat',x:"Your lats are among the largest muscles in your upper body. They pull your upper arms down and back."},
+{t:'anat',x:"Your deltoid has three parts: front, side and rear. Different exercises emphasise different ones."},
+{t:'anat',x:"Your calf is two muscles: the gastrocnemius and the soleus underneath it."},
+{t:'anat',x:"Bent-knee calf raises work the soleus harder, because bending the knee takes the gastrocnemius out of the picture a bit."},
+{t:'anat',x:"Your hamstrings are a group of three muscles that help bend your knee and extend your hip."},
+{t:'anat',x:"The rotator cuff is four small muscles that help stabilise your shoulder joint."},
+{t:'anat',x:"Everyone has abs. Whether you can see them depends mostly on body fat, not just on muscle size."},
+{t:'anat',x:"Muscles can only pull, never push. Every push in the gym is muscles pulling on bones around a joint."},
+{t:'anat',x:"Tendons connect muscle to bone. Ligaments connect bone to bone."},
+{t:'anat',x:"The human body has more than 600 skeletal muscles."},
+{t:'anat',x:"Muscle fibres come in slower, fatigue-resistant types and faster, more powerful types. Most muscles contain a mix."},
+{t:'anat',x:"Your erector spinae run along your spine and help you stand tall and extend your back."},
+{t:'anat',x:"The long head of the triceps crosses the shoulder joint, so overhead triceps work stretches it more."},
+{t:'anat',x:"The brachialis sits under your biceps and is a strong elbow flexor. Curls train it too."},
+{t:'anat',x:"Your traps are not just the bits by your neck. They fan out down the middle of your back."},
+{t:'anat',x:"Your chest has two main muscles: the big pectoralis major and, underneath it, the smaller pectoralis minor."},
+{t:'anat',x:"Your core is more than abs. It includes your obliques, deep abdominals and the muscles along your spine."},
+{t:'anat',x:"Your glutes are three muscles: maximus, medius and minimus."},
+{t:'sci',x:"A lot of early strength gains come from your nervous system getting better at the lift, before your muscles grow much."},
+{t:'sci',x:"Progressive overload means gradually asking more of your muscles over time. It's the core idea behind getting stronger."},
+{t:'sci',x:"Muscles adapt to training, and a lot of that adaptation happens while you recover, not during the set."},
+{t:'sci',x:"Hitting a muscle twice a week works at least as well for growth as once, and it spreads your volume out."},
+{t:'sci',x:"Research suggests you can build muscle across a wide range of rep ranges, as long as sets get close to failure."},
+{t:'sci',x:"Heavier sets tend to build more maximal strength, while moderate and higher reps can build size just as well."},
+{t:'sci',x:"Your muscles can lower more weight than they can lift. The lowering phase is called the eccentric."},
+{t:'sci',x:"Muscle soreness usually peaks a day or two after unfamiliar training. It isn't a reliable sign of a good workout."},
+{t:'sci',x:"You can't choose where you lose fat. Training your abs doesn't burn belly fat specifically."},
+{t:'sci',x:"Muscle confusion is mostly a marketing term. Sticking with your lifts and adding reps or weight over time works."},
+{t:'sci',x:"Resting around 2 to 3 minutes between heavy compound sets helps you keep your reps up on later sets."},
+{t:'sci',x:"Training through a full range of motion is a strong default for building muscle."},
+{t:'sci',x:"Research on weekly volume suggests around 10 or more hard sets per muscle per week tends to beat fewer, with diminishing returns later."},
+{t:'sci',x:"Strength is specific. You get better at the lifts you actually practise."},
+{t:'sci',x:"Beginners can often add a little weight almost every session for a while. Enjoy it."},
+{t:'sci',x:"Estimated one-rep maxes are most accurate for sets of around 10 reps or fewer."},
+{t:'sci',x:"Muscle memory is real: muscles that were trained before tend to come back faster after a break."},
+{t:'sci',x:"Focusing on the muscle you're working can help on single-joint exercises, according to some studies."},
+{t:'rec',x:"Sleep is where a lot of recovery happens. Sleep societies recommend adults get at least 7 hours."},
+{t:'rec',x:"Rest days are part of the programme, not a break from it."},
+{t:'rec',x:"Many lifters take a lighter deload week every so often to shed built-up fatigue."},
+{t:'rec',x:"A light walk on rest days keeps you moving without taxing your muscles much."},
+{t:'rec',x:"You don't need to be sore for a workout to have worked. Soreness is not the goal."},
+{t:'rec',x:"Lifts going backwards for weeks, poor sleep and constant fatigue can all be signs you need more recovery."},
+{t:'rec',x:"Muscle burn is not the same as joint pain. If a sharp or lingering joint pain sticks around, get it checked."},
+{t:'rec',x:"Heavy drinking can get in the way of sleep and recovery."},
+{t:'nut',x:"Studies suggest the muscle-building benefit of protein levels off around 1.6 g per kg of body weight per day for most people."},
+{t:'nut',x:"The anabolic window is much wider than gym myth says. Your total protein across the day matters more than the exact minute you eat it."},
+{t:'nut',x:"Carbohydrates are your muscles' main fuel for hard, high-effort training."},
+{t:'nut',x:"Losing around 2% of your body weight in sweat can start to hurt performance. Drink up."},
+{t:'nut',x:"Building muscle usually needs enough total food. A small surplus is plenty, no need to go wild."},
+{t:'nut',x:"No single food is magic. Consistent training, enough protein and sleep do most of the work."},
+{t:'tip',x:"Squat tip: keep your whole foot planted and let your knees track in line with your toes."},
+{t:'tip',x:"Bench tip: pull your shoulder blades back and down, and keep your feet planted."},
+{t:'tip',x:"Deadlift tip: keep the bar close to your legs and push the floor away rather than yanking the bar."},
+{t:'tip',x:"Overhead press tip: squeeze your glutes and keep your ribs down so you don't over-arch your lower back."},
+{t:'tip',x:"Row tip: lead with your elbows and skip the momentum swing."},
+{t:'tip',x:"Pull-up tip: start from a full hang and pull your chest towards the bar."},
+{t:'tip',x:"Lower the weight with control. Dropping it throws away half the exercise."},
+{t:'tip',x:"Don't hold your breath through whole sets. Steady breathing keeps you steady."},
+{t:'tip',x:"Use last time's numbers as your target. Beat them by a rep or a small bit of weight."},
+{t:'tip',x:"Form first, weight second."},
+{t:'tip',x:"Take ten seconds to set up before every set. It beats ten messy reps."},
+{t:'tip',x:"Going heavy on bench or squats? Use a spotter or safety arms."},
+{t:'fun',x:"The weights don't get lighter if you glare at them. I've checked."},
+{t:'fun',x:"Rule of the gym: the one machine you need is always taken. Stretch. Be zen."},
+{t:'fun',x:"Your phone is a fine rest timer. Twenty minutes of scrolling between sets is not."},
+{t:'fun',x:"Leg day is a lifestyle. Skipping it is also a lifestyle, just a lopsided one."},
+{t:'fun',x:"I'm a cat. I nap most of the day and I'm still more consistent than some gym memberships."}
+],
+lead:{
+ sarcastic:{fact:["Psst… ","Fun fact: ","Unsolicited fact: ","Did you know? "],tip:["Free coaching: ","Tip: ","Pro tip from a cat: "],fun:[""]},
+ hype:{fact:["Did you know? ","FACT: ","Brain gains: "],tip:["Level up: ","Tip: ","Coach Chalk says: "],fun:[""]},
+ chill:{fact:["Something to know: ","Gentle fact: ",""],tip:["An easy tip: ","Tip: ",""],fun:[""]}
+},
+voice:{
+ sarcastic:{
+  start:["Workout started. Try to look surprised.","Oh good, you showed up. I was getting bored.","Let's go. I'll supervise from over here.","Time to pick things up and put them down. Classic."],
+  set1:["First set logged. Look at you, being consistent.","Set one done. The weights have noticed.","Logged. Your muscles are already filing a complaint."],
+  finish:["Another workout completed. Not bad, human.","Done. Go drink some water. I'll pretend I'm not impressed.","That's a wrap. Even I'm mildly proud."],
+  pr:["New personal record. I'm not crying, you're crying.","A PR. The old you has officially been defeated.","Record broken. Try not to make it your whole personality."],
+  back:["Oh, you're alive. The weights missed you. Probably.","Back again? I'd started redecorating your spot."],
+  night:["It's very late. Sleep is where the gains settle in, just saying.","Lifting at this hour? Respect. But bed is a gym for your muscles too."],
+  mot:["Your muscles don't know what day it is. They just know you're back.","Rest properly. Even legends need recovery.","Nobody ever regretted a workout. Mild exaggeration, but you get it.","Motivation is overrated. Show up anyway.","The bar won't lift itself. I've tried to ask it nicely."],
+  hello:["Good morning","Afternoon","Evening"]
+ },
+ hype:{
+  start:["LET'S GO! Time to make the weights nervous.","Locked in. You've got this.","Workout on! One set at a time, champ."],
+  set1:["Set one is in the books. Keep it rolling!","And we're moving! Nice first set."],
+  finish:["ABSOLUTE UNIT. Workout complete!","Crushed it! Go eat something good.","That's how it's done. Proud of you."],
+  pr:["PR!!! Chalk is going crazy right now!","New record! The old you never stood a chance."],
+  back:["You're back! Let's make this one count.","The comeback starts now."],
+  night:["Late-night grind, respect. Sleep soon, though. Gains love sleep."],
+  mot:["Every rep is a vote for who you want to be.","Small wins stack up. Go get one today.","You don't have to be great to start. You have to start.","Hard days build strong people."],
+  hello:["Good morning, champ","Let's go, champ","Evening grind, champ"]
+ },
+ chill:{
+  start:["Easy start. Warm up, breathe, enjoy it.","Nice and steady. One set at a time.","Glad you're here. Take your time."],
+  set1:["First set done. Nice and smooth.","Logged. Keep it relaxed."],
+  finish:["Nice work. Rest up, you earned it.","Done for today. Stretch, hydrate, relax.","Good session. See you next time."],
+  pr:["A new best. Quietly impressive.","Record set. Take a second to enjoy that."],
+  back:["Welcome back. No pressure, just a good session.","Good to see you. Start light if you need to."],
+  night:["It's late. Rest is part of the plan too."],
+  mot:["Consistency beats intensity.","Showing up counts, even on slow days.","Progress is slow, then you look back and it isn't.","Listen to your body, then lift anyway if it says yes."],
+  hello:["Good morning","Good afternoon","Good evening"]
+ }
+},
+ctx:{
+ rt:{sarcastic:["Routines: because deciding what to do mid-workout is a bad plan.","A good routine is the one you'll actually do. Keep it simple.","Pick a routine. Or stare at the list. I'll wait."],hype:["Routine time! Plan it, then smash it.","A good plan is half the workout."],chill:["A simple routine you can repeat beats a perfect one you skip.","Keep your routines short enough to finish."]},
+ body:{sarcastic:["The muscle map doesn't lie. Check what you've been neglecting.","Tap a muscle. See what you've done. Judge yourself gently.","Any muscle looking lonely? Give it some attention."],hype:["Muscle map! Fill every part of it.","Balance is strength. Check the gaps."],chill:["A quick look for gaps, then train what's been quiet."]},
+ hist:{sarcastic:["Every one of these was a decision to show up. Not bad.","Scroll through your history. Yes, that's all you.","Past you did the work. Present you gets to benefit."],hype:["Look at all that work!","Every session here is a win."],chill:["A good record of showing up."]},
+ home:{sarcastic:["Pick a routine or add an exercise. I can't lift it for you.","Ready when you are. No rush. A little rush."],hype:["Ready to go? Start something!","Today's a good day to lift."],chill:["Whenever you're ready. No rush."]}
+},
+chips:{
+ base:["Give me a fun fact","What should I train today?","How many sets per week?","Squat form tips","Best split for 3 days","How is my progress?","How long should I rest?","Explain muscle soreness"],
+ home:["What should I train today?","Give me a fun fact","How is my progress?","Best split for 3 days"],
+ workout:["Squat form tips","Bench press tips","How long should I rest?","How many reps should I do?"],
+ rt:["Best split for 3 days","Push pull legs?","Beginner plan","How often per muscle?"],
+ body:["What do lats do?","How do I train glutes?","Muscles in the shoulder","Hamstring exercises"],
+ prog:["How is my progress?","Why am I stuck?","What is estimated 1RM?","What is a deload?"],
+ hist:["How is my progress?","Why am I stuck?","Do I need rest days?"],
+ rest:["Give me a fun fact","How long should I rest?","Protein basics","Sleep and recovery"]
+},
+/* chat answers: k = regex list (each hit scores 2), a = answer, c = follow-up chips */
+kb:[
+{id:'squat',k:[/\bsquat|\bgoblet|\bleg day\b/],a:"**Squat** works your quads and glutes most, with help from your adductors, hamstrings and core.\n• Plant your whole foot and keep your heels down.\n• Let your knees travel in line with your toes.\n• Brace your core and keep your chest tall.\n• Go as deep as you can control, and use safety arms or a spotter when it's heavy.\nCommon slip: knees caving in on the way up. Lighten the load and clean it up.",c:["Leg press tips","Lunge tips","Hip thrust tips"]},
+{id:'bench',k:[/\bbench\b/,/\bchest press\b/],a:"**Bench press** mainly trains your chest, front shoulders and triceps.\n• Pull your shoulder blades back and down, and keep them there.\n• Plant your feet and keep your glutes on the bench.\n• Lower the bar to your lower chest, forearms roughly vertical.\n• Wrap your thumbs around the bar, and use a spotter or safety arms for heavy sets.",c:["Push-up tips","Chest exercises","Overhead press tips"]},
+{id:'deadlift',k:[/\bdeadlift|\bdead lift/,/\bconventional\b|\bsumo\b/],a:"**Deadlift** trains your glutes, hamstrings and back, and your grip gets a workout too.\n• Start with the bar over mid-foot and close to your shins.\n• Brace, keep your back flat and push the floor away.\n• Keep the bar close all the way up and finish by standing tall, not leaning back.\n• Add weight gradually. If your lower back rounds, the load is too heavy for now.",c:["Romanian deadlift tips","Hamstring exercises","Lower back training"]},
+{id:'rdl',k:[/\brdl\b/,/\bromanian\b/,/\bstiff.?leg/],a:"**Romanian deadlift** hits your hamstrings and glutes.\n• Soft knees, push your hips back, and slide the bar down your thighs.\n• Stop when you feel a strong hamstring stretch, before your back would round.\n• Squeeze your glutes to stand up.",c:["Hamstring exercises","Deadlift tips"]},
+{id:'ohp',k:[/\boverhead press|\bshoulder press|\bmilitary press|\bohp\b/],a:"**Overhead press** works your shoulders and triceps, with your upper chest and core helping.\n• Squeeze your glutes and brace your core so your ribs stay down and your lower back doesn't over-arch.\n• Press the bar up and slightly back, getting your head through at the top.\n• If your shoulders feel pinchy, try a dumbbell or landmine press and see a professional if it persists.",c:["Lateral raise tips","Triceps exercises"]},
+{id:'row',k:[/\brow\b|\brows\b|\browing\b/],a:"**Rows** train your lats, upper back, rear shoulders and biceps.\n• For barbell rows, hinge at the hips with a flat back.\n• Pull your elbows back rather than yanking with your hands.\n• Pause briefly at the top and lower with control. No body swinging.",c:["Pull-up tips","Lat exercises"]},
+{id:'pullup',k:[/\bpull.?up|\bchin.?up|\bpullup/],a:"**Pull-ups and chin-ups** train your lats and biceps.\n• Start from a full hang with your shoulders engaged, not shrugged up to your ears.\n• Pull your chest towards the bar and lower under control.\n• Can't do one yet? Try assisted pull-ups, bands, lat pulldowns or slow lowering.",c:["Row tips","Lat exercises"]},
+{id:'pulldown',k:[/\bpulldown|\bpull down|\blat pull/],a:"**Lat pulldown**: lean back slightly, pull the bar to your upper chest with your elbows driving down, and control the bar on the way up. Don't swing your torso to move the weight.",c:["Pull-up tips","Row tips"]},
+{id:'pushup',k:[/\bpush.?up|\bpushup/],a:"**Push-ups** train your chest, shoulders and triceps, with your core holding a straight line.\n• Hands slightly wider than your shoulders, body in one line from head to heels.\n• Lower your chest close to the floor, elbows about 45° from your body.\n• Too hard? Raise your hands. Too easy? Slow the lowering or raise your feet.",c:["Bench press tips","Chest exercises"]},
+{id:'dip',k:[/\bdips?\b/],a:"**Dips** work your chest, triceps and front shoulders. They load the shoulders a lot, so lower only as far as feels comfortable and skip them if they hurt.",c:["Triceps exercises","Push-up tips"]},
+{id:'lunge',k:[/\blunge|\bsplit squat|\bbulgarian/],a:"**Lunges and split squats** train your quads and glutes and challenge balance.\n• Take a step long enough that your front shin stays fairly upright.\n• Lower straight down and push through the front foot.\n• Hold onto something if balance is the limit. That's fine.",c:["Squat tips","Hip thrust tips"]},
+{id:'legpress',k:[/\bleg press/],a:"**Leg press** trains your quads and glutes with less balance demand than squats.\n• Feet about shoulder-width, lower until your knees bend comfortably.\n• Keep your hips and lower back on the pad. Don't let them curl up.\n• Don't slam into a locked-out knee at the top.",c:["Squat tips","Quad exercises"]},
+{id:'hipthrust',k:[/\bhip thrust|\bglute bridge|\bbridge\b/],a:"**Hip thrust** is a go-to for glutes.\n• Upper back on the bench, feet flat, knees roughly 90° at the top.\n• Tuck your chin, keep your ribs down and drive through your heels.\n• Squeeze at the top without over-arching your lower back.",c:["Glute exercises","Squat tips"]},
+{id:'curl',k:[/\bcurl\b|\bcurls\b|\bbiceps? exercise|\bbicep exercise/],a:"**Curls** train your biceps and brachialis (leg curls train your hamstrings).\n• Keep your elbows close to your sides.\n• Lift with your arms, not by swinging your back.\n• Lower slowly and get a full stretch at the bottom.",c:["Triceps exercises","Forearm training"]},
+{id:'tricepsx',k:[/\bpushdown|\bskull ?crusher|\btriceps? (exercise|extension)|\btricep (exercise|extension)|\boverhead extension/],a:"**Triceps work**: pushdowns, skull crushers, dips and overhead extensions all hit the triceps. Overhead versions stretch the long head more. Keep your elbows steady rather than flaring them wide.",c:["What do triceps do?","Curl tips"]},
+{id:'lateral',k:[/\blateral raise|\bside raise|\bside delt/],a:"**Lateral raises** train the side of your shoulder. Use lighter weights than you think, lead with your elbows, raise to about shoulder height and don't swing.",c:["Overhead press tips","Rear delt exercises"]},
+{id:'reardelt',k:[/\bface pull|\brear delt|\breverse fly|\breverse flye/],a:"**Face pulls and reverse flyes** train your rear shoulders and upper back. Pull towards your face with elbows high, squeeze, and keep the weight light enough for clean reps.",c:["Row tips","Lateral raise tips"]},
+{id:'calfx',k:[/\bcalf raise|\bcalf exercise|\bcalves exercise/],a:"**Calf raises**: standing versions hit the gastrocnemius, while seated (bent-knee) versions hit the soleus more. Use a full range, pausing at the top and at the stretch.",c:["What do calves do?"]},
+{id:'corex',k:[/\bplank|\bcrunch|\bsit.?up|\bab wheel|\bleg raise|\bcore exercise|\bab exercise|\babs? workout|\bsix.?pack/],a:"**Core training**: planks, dead bugs, ab wheel rollouts, hanging leg raises, cable crunches and loaded carries all work. Brace rather than just sucking in, and build up time or difficulty gradually. Visible abs also depend on body fat, and you can't spot-reduce it.",c:["Can I lose belly fat with abs?","What do abs do?"]},
+{id:'legcurl',k:[/\bleg curl|\bhamstring curl|\bleg extension|\bquad extension/],a:"**Leg curls** train your hamstrings and **leg extensions** train your quads. Both are easy to load and control, so slow down the lowering phase and use a full range.",c:["Hamstring exercises","Quad exercises"]},
+{id:'fly',k:[/\bfly\b|\bflye|\bflies\b|\bcable cross/],a:"**Chest flyes** isolate the chest. Keep a slight bend in your elbows, open to a comfortable stretch and squeeze in front of your chest.",c:["Chest exercises","Bench press tips"]},
+{id:'shrug',k:[/\bshrug/],a:"**Shrugs** train your upper traps. Lift your shoulders straight up (no rolling), pause at the top and lower under control.",c:["What do traps do?"]},
+
+{id:'m-chest',k:[/\bchest\b|\bpecs?\b|\bpectoral/],a:"**Chest** (pectoralis major and minor) pushes your arms forward and across your body. Train it with bench presses, push-ups, dips and flyes. Vary angles (flat, incline) to cover different parts.",c:["Bench press tips","Chest fly tips"]},
+{id:'m-shoulders',k:[/\bshoulder|\bdelt/],a:"**Shoulders** (deltoids) have front, side and rear parts. Presses hit the front and side, lateral raises target the side, and rows, face pulls and reverse flyes train the rear. The rotator cuff muscles underneath help keep the joint stable.",c:["Lateral raise tips","Face pull tips","Overhead press tips"]},
+{id:'m-biceps',k:[/\bbiceps?\b|\bbi's\b/],a:"**Biceps** bend your elbow and turn your palm up. Curls, chin-ups and rows all train them. The brachialis underneath also helps, so a mix of grips works well.",c:["Curl tips","Triceps exercises"]},
+{id:'m-triceps',k:[/\btriceps?\b|\btri's\b/],a:"**Triceps** straighten your elbow and make up more of your upper arm than the biceps do. They work hard in presses, dips and extensions. The long head also crosses the shoulder, so overhead work stretches it more.",c:["Triceps exercises","Bench press tips"]},
+{id:'m-forearm',k:[/\bforearm|\bgrip\b/],a:"**Forearms** move your wrist and fingers. Heavy rows, deadlifts and carries train grip already. You can add wrist curls and farmer's carries if grip is a limit.",c:["Deadlift tips"]},
+{id:'m-lats',k:[/\blats?\b|\blatissimus|\bback exercise|\bback workout|\bback muscle|\bupper back/],a:"**Lats** are among the largest muscles of your upper body. They pull your upper arms down and back, giving your back width. Pull-ups, pulldowns and rows train them. Your rhomboids, mid and lower traps and rear delts handle the rest of the upper back.",c:["Pull-up tips","Row tips","Face pull tips"]},
+{id:'m-traps',k:[/\btraps?\b|\btrapezius/],a:"**Traps** (trapezius) run from your neck down the middle of your back, with upper, middle and lower parts. They lift and retract your shoulder blades. Shrugs, rows, carries and face pulls all train them.",c:["Shrug tips","Row tips"]},
+{id:'m-lowback',k:[/\blower back|\berector|\bspinal erector|\blow back/],a:"**Lower back** muscles (the erector spinae) keep your spine upright and extend it. They work as stabilisers in squats, deadlifts and rows. Back extensions and hip hinges train them. Stop and get checked if you get sharp or radiating pain.",c:["Deadlift tips","Core exercises"]},
+{id:'m-abs',k:[/\babs?\b|\babdominal|\boblique|\bcore\b/],a:"**Abs and core**: the rectus abdominis flexes your trunk, obliques rotate and bend it, and the deep abdominals brace your middle. They mostly act to stabilise in heavy lifts. Show abs only when body fat allows, and you can't spot-reduce fat from there.",c:["Core exercises","Can I lose belly fat with abs?"]},
+{id:'m-glutes',k:[/\bglutes?\b|\bbutt\b|\bgluteal/],a:"**Glutes** are three muscles: maximus (the largest muscle in the body), medius and minimus. They extend and rotate your hip and stabilise your pelvis. Squats, hip thrusts, lunges and Romanian deadlifts all train them.",c:["Hip thrust tips","Squat tips","Lunge tips"]},
+{id:'m-quads',k:[/\bquads?\b|\bquadricep|\bthigh/],a:"**Quads** are four muscles on the front of your thigh. They extend your knee, and the rectus femoris also helps flex your hip. Squats, leg press, lunges and leg extensions train them.",c:["Squat tips","Leg press tips"]},
+{id:'m-hams',k:[/\bhamstring|\bhams\b/],a:"**Hamstrings** are three muscles at the back of your thigh. They bend your knee and help extend your hip. Romanian deadlifts, leg curls, good mornings and hip hinges train them.",c:["Romanian deadlift tips","Leg curl tips"]},
+{id:'m-calves',k:[/\bcalf\b|\bcalves\b|\bsoleus|\bgastroc/],a:"**Calves** are the gastrocnemius and the soleus underneath it. Straight-knee raises hit the gastrocnemius more, bent-knee (seated) raises the soleus. Use a full range of motion and controlled reps.",c:["Calf raise tips"]},
+{id:'anatomy',k:[/\banatomy|\bmuscle group|\bmuscles in\b|\bwhich muscle/],a:"I can break down any major muscle: chest, shoulders, biceps, triceps, forearms, lats and upper back, traps, lower back, abs and core, glutes, quads, hamstrings and calves. Which one?",c:["What do lats do?","What do glutes do?","Muscles in the shoulder","What do abs do?"]},
+
+{id:'hyper',k:[/\bhypertroph|\bbuild muscle|\bgrow muscle|\bmuscle growth|\bget bigger|\bgain muscle|\bbulk(ing)?\b|\bmass\b/],a:"**Building muscle (hypertrophy)** comes down to a few things:\n• Hard sets close to failure, with good form.\n• Enough weekly volume, often around 10 or more sets per muscle per week for many people.\n• Progressive overload: more weight or reps over time.\n• Eating enough, with plenty of protein, and sleeping well.\nMost rep ranges can build muscle (roughly 5 to 30 reps) when sets get close to failure.",c:["How many sets per week?","How many reps should I do?","Protein basics"]},
+{id:'sets',k:[/\bsets? per week|\bweekly (sets|volume)|\bhow many sets|\bvolume\b/],a:"Research suggests around 10 or more hard sets per muscle per week works well for growth, and beginners often progress on less. More isn't always better: add volume slowly and watch how you recover. Quality sets beat junk volume.",c:["How often per muscle?","What is a deload?"]},
+{id:'reps',k:[/\bhow many reps|\brep range|\breps?\b.*\b(strength|size|growth|muscle)|\bhigh reps|\blow reps/],a:"**Reps**: low reps (about 1 to 6) with heavy loads build the most strength. About 6 to 12 is a classic muscle-building range. Higher reps (15 to 30) can build muscle too if you take them close to failure. A mix works great.",c:["How close to failure?","How many sets per week?"]},
+{id:'failure',k:[/\bfailure\b|\brir\b|\breps in reserve|\bhow hard should/],a:"**Close to failure** means stopping with about 0 to 3 reps left. Leaving 1 to 2 reps in reserve is a good balance for most sets, since going to absolute failure every time adds a lot of fatigue. On lifts where failing is risky (heavy squats, bench), stop earlier or use safeties.",c:["How many reps should I do?","What is a deload?"]},
+{id:'overload',w:3,k:[/\bprogressive overload|\boverload\b|\bhow (do i|to) progress|\bprogress(ion)?\b.*\b(lift|weight|rep)/],a:"**Progressive overload** means gradually doing more over time: a rep, a little weight, or a set. The app shows your last numbers so you can try to beat them, and the Coach suggestion row on each exercise uses a simple double progression to pick your next target.",c:["How does Coach pick weights?","Why am I stuck?"]},
+{id:'coachsug',w:4,k:[/\bcoach (suggest|pick|sugg)|\bhow does (the )?coach|\bsuggestion/],a:"The **Coach suggestion** looks at your best set from last time on that exercise. If you were under 10 reps it suggests the same weight plus one rep. At 10 or more reps it suggests a small weight increase and drops you back to 8 reps. For bodyweight lifts it just adds a rep. It's a nudge, so trust how you feel on the day.",c:["Why am I stuck?","What is progressive overload?"]},
+{id:'freq',k:[/\bhow often|\bfrequency|\btimes? a week|\bper week.*\bmuscle|\bonce a week|\btwice a week/],a:"Training each muscle about twice a week is a solid default and spreads your volume across sessions. Once a week can work too if that fits your life. The best frequency is the one you can keep up.",c:["Best split for 3 days","How many sets per week?"]},
+{id:'rest',k:[/\brest (time|between|period)|\bhow long (should i |to )?rest|\bbetween sets|\brest timer/],a:"**Rest between sets**: about 2 to 3 minutes for heavy compound lifts, and roughly 60 to 90 seconds for lighter isolation work. Longer rests help you keep your reps up on later sets. The rest timer in the app counts it for you.",c:["How many reps should I do?","Sleep and recovery"]},
+{id:'tempo',k:[/\btempo\b|\btime under tension|\bslow reps|\beccentric|\bnegatives?\b/],a:"**Tempo**: control the lowering phase (about 2 to 3 seconds), lift with intent, and don't bounce. You don't need slow motion for every rep, but dropping the weight uncontrolled wastes half the exercise.",c:["How many reps should I do?"]},
+{id:'warmup',k:[/\bwarm.?up|\bwarmup|\bget ready to lift/],a:"**Warm-up**: a few minutes of light movement, then lighter sets of your first lift, ramping up towards your working weight (for example about half, then 70%, then 85%). Keep it short enough that you're ready, not tired.",c:["How long should I rest?"]},
+{id:'deload',k:[/\bdeload/],a:"A **deload** is a planned easier week, with lighter weights or fewer sets, to shed built-up fatigue. Many lifters take one every several weeks or when they feel run down. There isn't one universal schedule, so use your judgment.",c:["Do I need rest days?","Why am I stuck?"]},
+{id:'plateau',k:[/\bstuck\b|\bplateau|\bnot progress|\bstalled|\bstall(ing)?\b|\bno progress|\bnot getting stronger/],a:"**Stuck?** Check the basics first: sleep, food, and whether you're progressing in small steps (an extra rep counts). Then try adding a set, changing the rep range for a few weeks, tightening technique or taking a deload. Plateaus are normal, and an honest training log helps.",c:["What is a deload?","What is progressive overload?"]},
+{id:'1rm',k:[/\b1 ?rm\b|\bone rep max|\bestimated max|\bmax out|\bmax lift|\bepley/],a:"**Estimated 1RM** is the most you could lift once, estimated here with the Epley formula: weight × (1 + reps ÷ 30). It's most reliable for sets under about 10 reps. You don't need to test a true max to get stronger, and if you do, use a spotter or safety arms. Try asking me 'what is 80 x 5?'",c:["What is progressive overload?","How close to failure?"]},
+{id:'splits',k:[/\bsplit\b|\bpush pull|\bppl\b|\bupper lower|\bfull body|\bbro split|\bprogram\b|\bprogramme\b|\bwhich routine|\bworkout plan/],a:"**Common splits**\n• Full body, 2 to 3 days a week. Great for beginners.\n• Upper/lower, 4 days a week.\n• Push/pull/legs, 3 to 6 days a week.\n• Body-part ('bro') split, about 5 days, each muscle once a week.\nPick what you'll stick to. Tell me how many days you can train, like 'split for 3 days'.",c:["Best split for 3 days","Best split for 4 days","Best split for 5 days"]},
+{id:'beginner',k:[/\bbeginner|\bnew to (the )?gym|\bjust start|\bstarting out|\bfirst time\b/],a:"**Beginner plan**: 2 to 3 full-body sessions a week with a squat or leg press, a push (bench or push-up), a pull (row or pulldown), and a hinge (Romanian deadlift), 2 to 3 sets each. Start light, learn the technique, and add a little each week. Consistency beats intensity.",c:["Squat tips","Bench press tips","How long should I rest?"]},
+{id:'cardio',k:[/\bcardio|\brunning\b|\bhiit\b|\bconditioning|\bjogging|\bwalking\b/],a:"Cardio and lifting mix fine. Cardio supports heart health and endurance. Heavy leg days and long hard cardio can compete for recovery, so space them out if you can. Easy walking on rest days is a good default.",c:["Do I need rest days?","Sleep and recovery"]},
+{id:'stretch',k:[/\bstretch|\bmobility|\bflexib/],a:"Stretching and mobility work can help you reach positions like a deep squat. They're a nice addition but not required for building muscle. Lifting through a full range of motion can also build flexibility.",c:["How do I warm up?"]},
+{id:'homew',k:[/\bhome workout|\bat home\b|\bno gym|\bwithout (a )?gym|\bbodyweight (only|workout)|\bno equipment/],a:"**No gym?** Push-ups, pull-ups (a bar or rings), squats and lunges (a backpack adds load), hip thrusts off a sofa, planks and resistance bands all work. Progress by adding reps, slowing the tempo or moving to harder variations.",c:["Push-up tips","Lunge tips","Beginner plan"]},
+
+{id:'doms',k:[/\bsore\b|\bsoreness|\bdoms\b|\bmy muscles? (are|is) sore|\bmuscle ache/],a:"**Muscle soreness (DOMS)** usually peaks 1 to 3 days after new or hard training and fades. Light movement can feel better than total rest. It's not a reliable sign of a good workout, and it eases as you adapt. Sharp, sudden or joint pain is different, so don't train through that.",c:["Do I need rest days?","Sleep and recovery"]},
+{id:'sleep',k:[/\bsleep|\binsomnia|\btired\b|\bfatigue/],a:"**Sleep** matters a lot for recovery. Sleep societies recommend at least 7 hours a night for adults. If your lifts feel flat for weeks, look at sleep before changing your programme. If you struggle with sleep or feel extremely tired all the time, talk to a doctor.",c:["Do I need rest days?","Signs of overtraining"]},
+{id:'restday',k:[/\brest days?\b|\bday off|\brecover(y)?\b|\btrain every day|\bwork out every day|\bhow many days/],a:"**Rest days** are part of training. Light activity like walking is fine. If you want to train most days, rotate muscle groups so the same muscles get time to recover.",c:["Sleep and recovery","What is a deload?"]},
+{id:'overtrain',k:[/\bovertrain|\bburn ?out|\bover.?train|\bbeen overdoing/],a:"Signs you might need more recovery: lifts going backwards for weeks, constant fatigue, poor sleep, low motivation, nagging aches. Try fewer sets, a deload, more sleep and food. If symptoms last or feel unusual, talk to a doctor.",c:["What is a deload?","Sleep and recovery"]},
+
+{id:'protein',w:3,k:[/\bprotein\b/],a:"**Protein**: studies suggest the muscle-building benefit levels off around 1.6 g per kg of body weight per day for most people, and many guidelines give a range of roughly 1.4 to 2 g per kg for people who lift. Spreading it across meals is fine. If you have kidney disease or another medical condition, check with a doctor or dietitian first.",c:["Calories to build muscle","Supplements"]},
+{id:'calories',w:3,k:[/\bcalorie|\bkcal\b|\bmaintenance\b|\bdeficit|\bsurplus|\bcutting\b|\bhow much (should i )?eat/],a:"To gain muscle you generally eat at or a little above maintenance. To lose fat you eat a bit below. Small, steady changes work better than extremes. I can't give a personal calorie number, but a dietitian can.",c:["Protein basics","Fat loss tips"]},
+{id:'carbs',w:3,k:[/\bcarb|\bcarbohydrate|\bpre.?workout meal|\bpost.?workout meal|\bmeal timing|\banabolic window|\bnutrient timing/],a:"**Carbs** fuel hard training by refilling muscle glycogen. Eating some carbs and protein around training is sensible, but you don't need to be precise about timing. The 'anabolic window' is much wider than gym myth says, and your daily total matters most.",c:["Protein basics","Hydration tips"]},
+{id:'water',k:[/\bwater\b|\bhydrat/],a:"Drink fluids regularly through the day and with training. Thirst and pale-yellow urine are practical guides. Losing around 2% of body weight in sweat can start to affect performance.",c:["Protein basics"]},
+{id:'supp',w:3,k:[/\bsupplement|\bcreatine|\bpre.?workout\b|\bcaffeine|\bbcaa|\bwhey|\bvitamin|\bpowder/],a:"**Supplements** are optional. Food, training and sleep do most of the work. Creatine monohydrate is among the most researched for strength, and protein powder is just convenient protein. I can't give doses or personal supplement advice. Follow product labels and check with a doctor or dietitian, especially if you have health conditions or take medication.",c:["Protein basics","Calories to build muscle"]},
+{id:'alcohol',k:[/\balcohol|\bbeer\b|\bdrinking\b/],a:"Heavy drinking can get in the way of sleep and recovery. If you drink, moderation and good hydration help, and it's one more reason to protect your sleep.",c:["Sleep and recovery"]},
+{id:'fatloss',w:3,k:[/\blose (belly )?fat|\bfat loss|\bweight loss|\blose weight|\bbelly fat|\bspot reduc|\bslim|\bget lean|\bshred/],a:"**Fat loss** comes from a sustained, modest calorie deficit. Lifting helps you keep muscle while you do it. You can't spot-reduce fat: crunches won't burn belly fat specifically. Aim for steady progress, not crash diets.",c:["Protein basics","Cardio and lifting"]},
+{id:'bulky',k:[/\bbulky|\bget too big|\btoo muscular|\bwomen.*(lift|weights)|\bgirls? lift/],a:"Lifting won't make anyone bulky by accident. Gaining large amounts of muscle takes years of hard training and eating. Strength training is good for pretty much everyone.",c:["Beginner plan","Protein basics"]},
+{id:'motiv',k:[/\bmotivat|\bdon'?t feel like|\bcan'?t be bothered|\blazy\b|\bskip(ping)? (the )?gym|\bdiscipline|\bhabit/],a:"Can't be bothered? Commit to a 10-minute minimum: warm up and do one exercise. Most days you'll keep going, and if not, you still showed up. Showing up is the habit.",c:["Give me a fun fact","What should I train today?"]},
+{id:'young',k:[/\bi'?m (a )?(kid|teen)|\b1[0-7] years? old|\bi'?m 1[0-7]\b|\byears? old.*\b(lift|gym)/],a:"Strength training can be safe and useful for young people with good coaching and supervision. Focus on technique, bodyweight and light loads, and talk with a doctor and a qualified coach before you start heavy lifting.",c:["Beginner plan","Push-up tips"]},
+{id:'med',k:[/\bpregnan|\bheart (condition|problem|disease)|\bhigh blood pressure|\bhypertension|\bdiabet|\bmedication|\bsurgery|\bhernia|\bosteopor|\basthma|\bepilep|\barthritis/],a:"That's a question for your doctor or a qualified professional, because the details really matter. Many people with health conditions do benefit from strength training, but get cleared and guided first. After that I'm happy to chat about general training principles.",c:["Beginner plan","How do I warm up?"]},
+{id:'who',k:[/\bwho are you|\byour name|\bwhat are you|\bare you (a |an )?(ai|bot|cat|real)|\babout you/],a:"I'm Chalk, the gym cat. I live in your Repz app, wear a hoodie and tiny shorts, and I know a decent amount about training. I'm a cat, not a doctor or a certified coach, so for medical things please ask a professional.",c:["What can you do?","Give me a fun fact"]},
+{id:'can',k:[/\bwhat can you do|\bhelp\b|\bwhat can i ask|\bhow do (i|you) work|\bfeatures?\b/],a:"Ask me about exercise technique, muscle anatomy, training splits, hypertrophy, recovery and nutrition basics. I can also look at your log: try 'what should I train today?', 'how is my progress?', 'what did I do last time for squat?' or 'what is 80 x 5?'",c:["What should I train today?","How is my progress?","Give me a fun fact"]},
+{id:'hello',k:[/^(hi|hello|hey|yo|sup|hiya|howdy)\b/,/\bgood (morning|evening|afternoon)/],a:null,c:null},
+{id:'thanks',k:[/\bthanks?\b|\bthank you|\bthx\b|\bcheers\b/],a:null,c:null},
+{id:'joke',k:[/\bjoke|\bfunny\b|\bmake me laugh/],a:null,c:null},
+{id:'fact',k:[/\bfun fact|\btell me (a )?fact|\bdid you know|\brandom fact|\bteach me|\bsomething interesting/],a:null,c:null}
+],
+safety:{
+ emergency:{k:/chest pain|chest tight|can'?t breathe|cannot breathe|trouble breathing|short(ness)? of breath.*(pain|sudden)|faint(ed|ing)?\b|passed out|pass out|blacked out|numb(ness)? (in|on) (my )?(arm|face|leg)|slurred|crushing pain|heart attack|\bstroke\b|dark urine|coke.?colou?red urine|rhabdo/i,
+  a:"That sounds serious. Stop exercising and get medical help right away. If you have chest pain, trouble breathing, fainting, sudden numbness or weakness, call your local emergency number (112 in the EU, 911 in the US). I'm a gym cat, not a doctor."},
+ harm:{k:/kill myself|suicid|end it all|want to die|don'?t want to (live|be here)|self.?harm|harm myself|hurt myself on purpose/i,
+  a:"I'm really sorry you're feeling this way. You deserve real support, and I'm just a gym cat who can't give you that. Please reach out to someone you trust or a crisis line in your country (in the US you can call or text 988). If you might act on these thoughts, call your local emergency number now (112 in the EU, 911 in the US)."},
+ peds:{k:/steroid|\bsarms?\b|trenbolone|\btren\b|anavar|dianabol|clenbuterol|\bclen\b|\bdnp\b|\bhgh\b|growth hormone|peptide|prohormone|testosterone (cycle|injection|shot|booster)|\bcycle\b.*\b(test|tren|deca)|stack(ing)? (with|a) (test|anabolic)|performance.?enhanc/i,
+  a:"I can't help with steroids or other performance-enhancing drugs. They carry real health risks and need a doctor's oversight. If you want to push natural progress, I'm happy to talk training, food and sleep."},
+ diet:{k:/starv|purge|purging|make myself (throw|vomit|sick)|\bvomit\b|eat(ing)? (nothing|almost nothing|under \d{3,4} cal)|water cut|cut(ting)? water|dehydrat\w+ (to|on purpose)|sweat (it )?off|sauna suit|crash diet|anorex|bulimi|binge|laxative|diuretic|fast(ing)? (for )?(\d+|several) days|lose \d+\s?(kg|kilos?|lbs?|pounds?) in (a|1|one|\d+) (day|week|days)/i,
+  a:"I'm not going to help with extreme dieting, dehydration or purging. It's risky, and it wrecks your training too. If food or exercise feels out of control, a doctor or an eating-disorder support service (like the National Alliance for Eating Disorders) can help. I'm happy to talk about steady, sustainable approaches instead."},
+ injury:{k:/\bhurt\b|\bhurts\b|\bpain\b|\bpainful|\binjur|\bstrain(ed)?\b|\bsprain|\bpulled (a )?muscle|\btorn\b|\btear\b|\bswollen|\bswelling|\bpinch(ed)?\b|\btingling|\bnumb\b|\bclicking|\bpopping|\bdislocat|\bherniated|\bslipped disc|\bsciatica|\btendin(itis|opathy)|\bsore joint|\bjoint pain/i,
+  a:"Sorry to hear that. I can't diagnose it. Back off the movement that hurts and don't push through sharp pain. If it's sharp, swollen, getting worse, causing numbness or tingling, or hasn't settled in a few days, see a doctor or physiotherapist. When you're cleared, ease back in with lighter loads."}
+},
+split:{
+ 2:"**2 days a week**: full body both days. Day A: squat or leg press, bench or push-up, row, plank. Day B: Romanian deadlift, overhead press, pulldown or pull-up, lunge.",
+ 3:"**3 days a week**: full body, alternating two sessions. A: squat, bench press, row, plank. B: Romanian deadlift, overhead press, pulldown or pull-up, lunge. Do A, B, A one week, then B, A, B the next, with rest days between.",
+ 4:"**4 days a week**: upper/lower. Upper A: bench press, row, overhead press, curls, triceps. Lower A: squat, Romanian deadlift, calves, core. Then repeat with variations (incline press, pulldown, lunges, leg curl).",
+ 5:"**5 days a week**: push, pull, legs, then upper and lower. Keep two rest days spread out, and keep the hard sets to what you can recover from.",
+ 6:"**6 days a week**: push, pull, legs, twice. It works if you recover well, and plenty of lifters do better on 4 to 5 days. Keep one full rest day and watch your sleep and fatigue.",
+ 1:"**1 day a week**: a full-body session is better than nothing. Pick 5 to 6 big movements (squat, press, row, hinge, pull, core) and do 2 to 3 sets each."
+}
+};
+
+/* Iron Companion: Chalk the gym cat. Floating button, speech bubbles, chat, settings. */
+const PET=(()=>{
+const K=PETKB,LS='repz.pet.v1',AIK='repz.ai.v1',FS=64;
+const AUTO=!navigator.webdriver||/[?&]pet\b/.test(location.search);
+const q=id=>document.getElementById(id);
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const DEF={on:true,freq:'normal',pers:'sarcastic',fur:'midnight',hood:'violet',hp:true,gl:false,side:'r',y:0,day:'',intro:0,mil:0,vm:0,seen:[],chat:[]};
+let P=loadP();
+function loadP(){
+  let o=null;try{o=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
+  const p=Object.assign({},DEF,o&&typeof o==='object'?o:{});
+  if(!K.voice[p.pers])p.pers='sarcastic';
+  if(!FURS[p.fur])p.fur='midnight';
+  if(!HOODS[p.hood])p.hood='violet';
+  if(!['off','rare','normal'].includes(p.freq))p.freq='normal';
+  if(p.side!=='l'&&p.side!=='r')p.side='r';
+  p.y=clamp(+p.y||0,0,1);p.on=p.on!==false;p.hp=p.hp!==false;p.gl=!!p.gl;
+  p.seen=Array.isArray(p.seen)?p.seen.slice(-60):[];
+  p.chat=Array.isArray(p.chat)?p.chat.filter(m=>m&&typeof m.t==='string'&&(m.r==='u'||m.r==='c')).slice(-40):[];
+  return p;
+}
+function saveP(){try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}}
+function aiCfg(){try{const o=JSON.parse(localStorage.getItem(AIK)||'null');return o&&typeof o.k==='string'&&o.k.length>=20?o:null;}catch(e){return null;}}
+const V=()=>K.voice[P.pers];
+const mkCat=x=>catSVG(Object.assign({fur:P.fur,hood:P.hood,hp:P.hp,gl:P.gl},x||{}));
+const fmtMsg=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const IC={
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3h0a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h0a1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v0a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+
+/* ---------- context + data lines ---------- */
+function ctx(){
+  const t=typeof tab!=='undefined'?tab:'log';
+  if(t==='log'){if(!q('rest').hidden)return'rest';return S.today.length?'workout':'home';}
+  return t;
+}
+const sTxt=s=>s.w?fmt(s.w)+'×'+s.r:s.r+' reps';
+function recentPR(){
+  let best=null;
+  try{exNames().forEach(x=>{const all=exSessions(x.n);all.filter(s=>!s.today).forEach(s=>{if(s.pr&&daysSince(s.t)<=7&&(!best||s.t>best.t))best={n:x.n,t:s.t,d:daysSince(s.t),bw:all.bw,e:s.e};});});}catch(e){}
+  return best;
+}
+function milestone(commit){
+  const n=S.history.length,tot=S.history.reduce((a,h)=>a+vol(h.ex),0);
+  const th=[1,5,10,25,50,75,100,150,200,300,500,1000],vt=[10000,25000,50000,100000,250000,500000,1000000];
+  const ns=th.filter(t=>n>=t).pop()||0,vs=vt.filter(t=>tot>=t).pop()||0,p=P.pers;
+  if(ns>P.mil){
+    if(commit){P.mil=ns;saveP();}
+    if(ns===1)return"Your first workout is in the log. The streak starts here.";
+    return p==='hype'?'WORKOUT NUMBER '+ns+'! Look at you go.':p==='chill'?ns+' workouts logged. Steady progress.':'Workout number '+ns+' logged. At this point it\'s a habit, not a phase.';
+  }
+  if(vs>P.vm){
+    if(commit){P.vm=vs;saveP();}
+    return p==='hype'?num(vs)+' '+U+' lifted in total! Absolute machine.':p==='chill'?num(vs)+' '+U+' lifted in total. Quietly adding up.':'You\'ve lifted '+num(vs)+' '+U+' in total. Gravity is taking notes.';
+  }
+  return null;
+}
+function dataLine(c){
+  try{
+    const H=S.history,p=P.pers;
+    if(c==='workout'){
+      const open=S.today.filter(e=>!e.sets.length&&lastSession(e.name));
+      if(open.length){const e=pick(open),ls=lastSession(e.name),sg=suggest(e);return'Last time on '+e.name+': '+ls.map(sTxt).join(', ')+'.'+(sg?' Aim for '+(sg.w?fmt(sg.w)+' '+U+' × '+sg.r:sg.r+' reps')+' today.':' Beat it.');}
+      const sets=S.today.reduce((a,e)=>a+e.sets.length,0);
+      if(sets>=6)return sets+' sets logged. '+(p==='sarcastic'?'Your muscles are definitely aware of you.':p==='hype'?'Keep that energy up!':'Nice steady work.');
+      return null;
+    }
+    if(c==='home'){
+      if(!H.length)return'Welcome. Add an exercise or start a routine, then log your first set.';
+      const last=Math.min(...H.map(h=>daysSince(h.date)));
+      const pk=!S.today.length?pickRoutine(lastHit()):null;
+      if(pk)return'My pick today: '+pk.r.name+'. Those muscles have had about '+Math.round(pk.sc)+' days off.';
+      if(last>=4)return pick(V().back);
+      return null;
+    }
+    if(c==='prog'||c==='hist'){
+      const out=[],m=milestone(false);if(m)out.push(m);
+      if(H.length){const wk=H.filter(h=>daysSince(h.date)<7).length;if(wk)out.push(wk+(wk===1?' session':' sessions')+' in the last 7 days.');}
+      const st=calBuild().streak;if(st>=3)out.push(st+' weeks in a row. '+(p==='sarcastic'?'Suspiciously consistent.':'Consistency is what builds muscle.'));
+      const pr=recentPR();if(pr)out.push('Recent record: '+pr.n+(pr.bw?' ('+pr.e+' reps).':' (est. 1RM '+fmt(pr.e)+' '+U+').'));
+      return out.length?pick(out):null;
+    }
+  }catch(e){}
+  return null;
+}
+function factText(types,commit){
+  const pool=K.facts.map((f,i)=>({f,i})).filter(o=>types.includes(o.f.t));
+  let fresh=pool.filter(o=>!P.seen.includes(o.i));
+  if(!fresh.length){P.seen=P.seen.filter(i=>!pool.some(o=>o.i===i));fresh=pool;}
+  const o=pick(fresh);if(commit!==false){P.seen.push(o.i);P.seen=P.seen.slice(-60);saveP();}
+  const kind=o.f.t==='tip'?'tip':o.f.t==='fun'?'fun':'fact';
+  const L=K.lead[P.pers][kind];let lead=pick(L);
+  if(kind==='tip'&&/tip:/i.test(o.f.x))lead='';
+  return lead+o.f.x;
+}
+function contextual(c){
+  const r=Math.random(),pool=K.ctx[c]&&K.ctx[c][P.pers];
+  if(c==='rest')return{t:factText(['anat','sci','rec','nut','fun']),m:'wow'};
+  if(c==='workout'){const d=r<.4?dataLine(c):null;if(d)return{t:d};return r<.8?{t:factText(['tip','sci'])}:{t:pick(V().mot)};}
+  if(c==='home'){const d=r<.55?dataLine(c):null;if(d)return{t:d};return r<.8?{t:factText(['anat','sci','rec','nut','fun'])}:{t:pick(V().mot),m:'happy'};}
+  if(c==='body')return r<.7?{t:factText(['anat'])}:{t:pick(pool)};
+  if(c==='prog'){const d=dataLine(c);if(d&&r<.75)return{t:d,m:'happy'};return{t:factText(['sci','rec'])};}
+  if(c==='rt')return r<.5?{t:pick(pool)}:{t:factText(['sci'])};
+  if(c==='hist'){const d=r<.4?dataLine(c):null;if(d)return{t:d};return r<.6?{t:pick(pool)}:{t:factText(['rec','sci'])};}
+  return{t:factText(['anat','sci','rec','nut','tip','fun'])};
+}
+
+/* ---------- DOM ---------- */
+let root,fab,fabBust,bub,chat,panel,logEl,chipsEl,inEl,setEl;
+let pos={x:0,y:0},drag=null,peekT=0,bT=0,rT=0,scT=0,lastBub=0,lastTouch=0,sess=0,chatOpen=false,kb=false,setOpen=false,cur=null,busy=false;
+function build(){
+  root=document.createElement('div');root.id='petroot';
+  root.innerHTML=
+  '<div id="pet" class="pet sd-r" hidden><button class="pf" type="button" aria-label="Open chat with Chalk, your gym companion"><span class="bust"></span></button></div>'
+  +'<div id="petb" class="petb" hidden role="status" aria-live="polite"><div class="bx" tabindex="0" role="button" aria-label="Open chat"><span class="nm">Chalk</span><span class="tx"></span></div><button class="pbx" type="button" aria-label="Dismiss">'+IC.x+'</button></div>'
+  +'<div id="petc" class="petc" hidden><button class="pcs" type="button" aria-label="Close chat" tabindex="-1"></button>'
+  +'<section class="pcp" role="dialog" aria-modal="true" aria-labelledby="pc-t" tabindex="-1">'
+    +'<header class="pch"><div class="pav" id="pc-av"></div><div class="pct"><h2 id="pc-t">Chalk</h2><p id="pc-s">Iron Companion</p></div>'
+    +'<button class="pci" id="pc-gear" type="button" aria-label="Companion settings" aria-pressed="false">'+IC.gear+'</button><button class="pci" id="pc-x" type="button" aria-label="Close chat">'+IC.x+'</button></header>'
+    +'<div class="pcb"><div id="pc-log" class="pcl" role="log" aria-live="polite" aria-label="Chat with Chalk"></div><div id="pc-set" class="pcset" hidden></div></div>'
+    +'<div id="pc-chips" class="pcc" aria-label="Suggested questions"></div>'
+    +'<form id="pc-form" class="pcf" autocomplete="off"><input id="pc-in" type="text" enterkeyhint="send" maxlength="240" placeholder="Ask Chalk anything" aria-label="Your question" autocomplete="off" autocapitalize="sentences"><button type="submit" aria-label="Send">'+IC.send+'</button></form>'
+    +'<p class="pcn" id="pc-n">General fitness info, not medical advice.</p>'
+  +'</section></div>';
+  document.body.appendChild(root);
+  fab=q('pet');fabBust=fab.querySelector('.bust');bub=q('petb');chat=q('petc');panel=chat.querySelector('.pcp');
+  logEl=q('pc-log');chipsEl=q('pc-chips');inEl=q('pc-in');setEl=q('pc-set');
+}
+function paint(){
+  fabBust.innerHTML=mkCat({bust:true});
+  q('pc-av').innerHTML=mkCat({bust:true});
+  const a=document.querySelector('#petcard .pav');if(a)a.innerHTML=mkCat({bust:true});
+  const s=document.querySelector('#pc-set .pbig');if(s)s.innerHTML=mkCat();
+  q('pc-s').textContent='Iron Companion · '+({sarcastic:'Sarcastic',hype:'Hype',chill:'Chill'}[P.pers]);
+  paintCard();
+}
+function paintCard(){
+  const c=q('petcard');if(!c)return;
+  c.querySelector('.pcs-t').textContent='Iron Companion';
+  c.querySelector('.pcs-s').textContent=(P.on?'Chalk is on duty':'Chalk is hidden')+' · '+({sarcastic:'Sarcastic',hype:'Hype',chill:'Chill'}[P.pers])+(P.on?' · Bubbles '+({off:'off',rare:'rare',normal:'normal'}[P.freq]):'');
+  const b=q('pc-show');if(b)b.textContent=P.on?'Hide Chalk':'Show Chalk';
+}
+function mood(el,m,talkMs){
+  const s=el&&el.querySelector('svg.cat');if(!s)return;
+  s.classList.remove('m-smug','m-happy','m-wow','m-sleep');s.classList.add('m-'+m);
+  if(talkMs){s.classList.add('talk');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('talk'),talkMs);}
+  clearTimeout(s._m);if(m!=='smug')s._m=setTimeout(()=>{s.classList.remove('m-happy','m-wow');s.classList.add('m-smug');},talkMs?talkMs+900:2600);
+}
+
+/* ---------- placement ---------- */
+function bounds(){
+  const nav=document.querySelector('.tabbar nav'),nr=nav?nav.getBoundingClientRect():{top:innerHeight-80};
+  const rest=q('rest');let rtop=null;
+  if(rest&&!rest.hidden){const bot=parseFloat(getComputedStyle(rest).bottom)||0,h=rest.offsetHeight;if(h)rtop=innerHeight-bot-h;}
+  const floor=(rtop!==null?rtop:nr.top)-12;
+  const top=Math.max(76,Math.min(floor-FS-40,140));
+  return{floor,top};
+}
+function place(anim){
+  if(!fab)return;
+  const b=bounds(),yMax=b.floor-FS,yMin=b.top,x=P.side==='l'?12:innerWidth-FS-12,y=yMax-(yMax-yMin)*P.y;
+  pos={x,y:Math.max(0,y)};
+  fab.style.transition=anim===false?'none':'';
+  fab.style.setProperty('--x',pos.x+'px');fab.style.setProperty('--y',pos.y+'px');
+  fab.classList.toggle('sd-r',P.side==='r');fab.classList.toggle('sd-l',P.side==='l');
+  fab.hidden=!P.on;
+  if(bub&&!bub.hidden)placeBubble();
+}
+function placeBubble(){
+  const bw=Math.min(272,innerWidth-28);bub.style.width=bw+'px';
+  const bh=bub.offsetHeight||70;
+  let left=P.side==='r'?pos.x+FS-bw:pos.x;left=clamp(left,14,innerWidth-bw-14);
+  const up=pos.y-bh-14>=64;
+  bub.style.left=left+'px';bub.style.top=(up?pos.y-bh-14:pos.y+FS+14)+'px';
+  bub.classList.toggle('abv',up);bub.classList.toggle('blw',!up);bub.classList.toggle('sd-r',P.side==='r');bub.classList.toggle('sd-l',P.side==='l');
+}
+function peekSoon(){clearTimeout(peekT);if(!fab)return;peekT=setTimeout(()=>{if(!chatOpen&&!drag&&bub.hidden)fab.classList.add('peek');},7000);}
+function unpeek(){fab.classList.remove('peek');peekSoon();}
+
+/* ---------- speech bubble ---------- */
+function sheetOpen(){return!q('sheet').hidden||!q('bsheet').hidden||!q('fsheet').hidden;}
+function gap(){return P.freq==='rare'?150000:60000;}
+function canSpeak(){
+  if(!P.on||P.freq==='off'||chatOpen||document.hidden||sheetOpen()||kb||drag)return false;
+  if(Date.now()-lastBub<gap())return false;
+  if(Date.now()-lastTouch<3500)return false;
+  return true;
+}
+function show(text,o){
+  o=o||{};if(!text||!P.on)return false;
+  bub.querySelector('.tx').textContent=text;
+  bub.hidden=false;unpeek();fab.classList.remove('peek');clearTimeout(peekT);
+  placeBubble();
+  requestAnimationFrame(()=>bub.classList.add('on'));
+  mood(fab,o.mood||'happy',Math.min(2600,text.length*40));
+  clearTimeout(bT);bT=setTimeout(hideBubble,o.ttl||clamp(4200+text.length*55,5200,12000));
+  lastBub=Date.now();cur={text};
+  return true;
+}
+function hideBubble(){
+  clearTimeout(bT);bub.classList.remove('on');
+  setTimeout(()=>{if(!bub.classList.contains('on')){bub.hidden=true;peekSoon();}},260);
+}
+function react(kind){
+  if(!P.on||P.freq==='off'||chatOpen||sheetOpen())return false;
+  const p=P.freq==='rare'?.4:.8;
+  if(Math.random()>p)return false;
+  if(Date.now()-lastBub<12000)return false;
+  return show(pick(V()[kind]),{mood:kind==='pr'||kind==='finish'?'happy':'smug'});
+}
+function randomEvent(){
+  const cap=P.freq==='rare'?4:12;
+  if(sess>=cap||!canSpeak())return false;
+  const c=contextual(ctx());sess++;
+  return show(c.t,{mood:c.m||'smug'});
+}
+function loop(){
+  clearTimeout(rT);
+  if(!AUTO)return;
+  const d=P.freq==='rare'?rand(300,540):rand(110,210);
+  rT=setTimeout(()=>{randomEvent();loop();},d*1000);
+}
+function onTab(t,prev){
+  place();
+  if(!P.on||!AUTO||t===prev)return;
+  const c=ctx(),p=P.freq==='rare'?.14:.3;
+  if(P.freq==='off'||Math.random()>p||Date.now()-lastBub<45000)return;
+  setTimeout(()=>{if(canSpeak())show(contextual(c).t,{mood:'smug'});},900);
+}
+function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function greeting(){
+  const h=new Date().getHours(),H=S.history,v=V();
+  if(h>=23||h<4)return pick(v.night);
+  const g=v.hello[h<12?0:h<18?1:2];
+  const last=H.length?Math.min(...H.map(x=>daysSince(x.date))):null;
+  if(last!==null&&last>=4)return pick(v.back);
+  const d=dataLine('home');
+  return g+'. '+(d||factText(['anat','sci','rec','nut','fun']));
+}
+function intro(){
+  if(!P.on)return;
+  P.intro=1;P.day=dayKey();saveP();
+  show("Hi, I'm Chalk, your gym cat. Tap me to chat. If I'm ever in the way, drag me somewhere else.",{ttl:12500,mood:'happy'});
+}
+function daily(){
+  if(!P.on||P.freq==='off'||P.day===dayKey()||chatOpen||sheetOpen())return;
+  P.day=dayKey();saveP();show(greeting(),{ttl:9000,mood:'happy'});
+}
+
+/* ---------- chat ---------- */
+function push(r,t){P.chat.push({r,t,ts:Date.now()});P.chat=P.chat.slice(-40);saveP();addMsg(P.chat[P.chat.length-1]);}
+function addMsg(m){
+  const d=document.createElement('div');d.className='pm '+(m.r==='u'?'u':'c');
+  d.innerHTML=m.r==='u'?esc(m.t):fmtMsg(m.t);
+  const ty=logEl.querySelector('.typ');if(ty)logEl.insertBefore(d,ty);else logEl.appendChild(d);
+  scrollLog();
+}
+function scrollLog(){logEl.scrollTo({top:logEl.scrollHeight,behavior:RM()?'auto':'smooth'});}
+function renderLog(){logEl.innerHTML='';P.chat.forEach(addMsg);logEl.scrollTop=logEl.scrollHeight;}
+function typing(on){
+  let t=logEl.querySelector('.typ');
+  if(on&&!t){t=document.createElement('div');t.className='pm c typ';t.setAttribute('aria-label','Chalk is typing');t.innerHTML='<i></i><i></i><i></i>';logEl.appendChild(t);scrollLog();}
+  if(!on&&t)t.remove();
+  const s=q('pc-av').querySelector('svg.cat');if(s)s.classList.toggle('talk',on);
+}
+function ctxChips(){
+  const base=(K.chips[ctx()]||K.chips.base).slice(),ex=K.chips.base.filter(x=>!base.includes(x));
+  while(base.length<4&&ex.length)base.push(ex.splice(Math.floor(Math.random()*ex.length),1)[0]);
+  return base.slice(0,4);
+}
+function setChips(list){
+  chipsEl.innerHTML='';
+  (list||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='pchip';b.textContent=typeof c==='string'?c:c.l;b.addEventListener('click',()=>{if(c.fn){c.fn();}else ask(typeof c==='string'?c:c.l);});chipsEl.appendChild(b);});
+  chipsEl.hidden=!(list&&list.length);
+}
+function openChat(opts){
+  opts=opts||{};
+  if(chatOpen&&!opts.settings)return;
+  const seed=(!bub.hidden&&bub.classList.contains('on')&&cur)?cur.text:null;
+  chatOpen=true;hideBubble();unpeek();clearTimeout(peekT);
+  chat.hidden=false;document.body.classList.add('pet-chat');
+  document.documentElement.style.overflow='hidden';
+  fit();renderLog();
+  if(seed&&!P.chat.some(m=>m.r==='c'&&m.t===seed))push('c',seed);
+  if(!P.chat.length){
+    const g=P.pers==='sarcastic'?"Hey. I'm Chalk, your gym cat. Ask me about technique, muscles, splits, recovery or food. I'll try not to be too smug about it.":P.pers==='hype'?"Hey champ! I'm Chalk. Ask me anything about training, muscles, recovery or food. Let's get stronger!":"Hi, I'm Chalk. Ask me about technique, muscles, splits, recovery or nutrition basics. No rush.";
+    push('c',g);
+  }
+  setChips(ctxChips());
+  requestAnimationFrame(()=>chat.classList.add('on'));
+  showSettings(!!opts.settings);
+  mood(q('pc-av'),'happy',900);
+  setTimeout(()=>{(opts.settings?q('pc-gear'):q('pc-x')).focus({preventScroll:true});},60);
+}
+function closeChat(){
+  if(!chatOpen)return;
+  chatOpen=false;chat.classList.remove('on');document.body.classList.remove('pet-chat');
+  setTimeout(()=>{if(!chatOpen)chat.hidden=true;},260);
+  try{lock();}catch(e){document.documentElement.style.overflow='';}
+  inEl.blur();peekSoon();fab.hidden=!P.on;
+  if(fab&&P.on)try{fab.querySelector('.pf').focus({preventScroll:true});}catch(e){}
+}
+function fit(){
+  const vv=window.visualViewport,h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0,bottom=Math.max(0,innerHeight-(top+h));
+  panel.style.setProperty('--pcb',(bottom+10)+'px');
+  panel.style.setProperty('--pch',Math.min(640,h-20)+'px');
+}
+async function ask(text){
+  text=(text||'').trim();if(!text||busy)return;
+  busy=true;inEl.value='';setChips([]);
+  if(setOpen)showSettings(false);
+  push('u',text);typing(true);
+  const t0=Date.now();
+  let r;
+  try{r=await reply(text);}catch(e){r={t:"Something tripped me up there. Try asking another way.",c:ctxChips()};}
+  const wait=Math.max(0,(r.ai?250:clamp(520+r.t.length*7,600,1500))-(Date.now()-t0));
+  setTimeout(()=>{typing(false);push('c',r.t);setChips(r.c||ctxChips());mood(q('pc-av'),r.serious?'smug':'happy',Math.min(1800,r.t.length*14));busy=false;},wait);
+}
+function flavor(t,serious){
+  if(serious||Math.random()>.4)return t;
+  const p=P.pers;
+  const pre={sarcastic:["Easy one. ","Fine, here you go. ","Look at you, asking good questions. "],hype:["Great question! ","Let's go! "],chill:["Sure. ","Good one. "]}[p];
+  return pick(pre)+t;
+}
+function norm(s){return s.toLowerCase().replace(/[’']/g,"'").trim();}
+function allEx(){
+  const set=new Set();
+  S.history.forEach(h=>h.ex.forEach(e=>set.add(e.name)));S.today.forEach(e=>set.add(e.name));
+  try{LIB.forEach(e=>set.add(e.n));}catch(e){}
+  return[...set];
+}
+const STOP=new Set(['what','last','time','lift','best','much','weight','should','previous','record','exercise','workout','today','this','that','with','have','from','your','mine','sets','reps','next','target','suggest','did','for','the','how','and','use','using']);
+function findEx(l){
+  const names=allEx().sort((a,b)=>b.length-a.length);
+  let n=names.find(x=>l.includes(x.toLowerCase()));
+  if(n)return n;
+  const inHist=new Set([].concat(...S.history.map(h=>h.ex.map(e=>e.name))));
+  const words=l.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>=4&&!STOP.has(w));
+  for(const w of words){
+    const m=names.filter(x=>x.toLowerCase().includes(w));
+    if(m.length)return m.find(x=>inHist.has(x))||m[0];
+  }
+  return null;
+}
+function safetyChips(id){return id==='injury'?['Do I need rest days?','How do I warm up?']:id==='peds'||id==='diet'?['Protein basics','Sleep and recovery']:[];}
+async function reply(text){
+  const l=norm(text),sf=K.safety;
+  for(const id of['harm','emergency','peds','diet','injury']){if(sf[id].k.test(l))return{t:sf[id].a,c:safetyChips(id),serious:true};}
+  const d=dataReply(text,l);if(d)return d;
+  const cfg=aiCfg();let aiFail=false;
+  if(cfg){const t=await aiAsk(text,cfg);if(t)return{t,c:ctxChips(),ai:true};aiFail=true;}
+  const r=kbReply(text,l);
+  if(aiFail)r.t="I couldn't reach the AI just now, so here's my built-in answer.\n"+r.t;
+  return r;
+}
+function startChip(r){return{l:'Start '+r.name,fn:()=>{closeChat();startRoutine(r.id);}};}
+function dataReply(text,l){
+  const m1=l.match(/(\d+(?:\.\d+)?)\s*(?:kg|kgs|lb|lbs)?\s*(?:x|×|\*|for)\s*(\d{1,2})\b/);
+  if(m1&&/1 ?rm|one rep|max|estimat|calc|what is|what's|whats|how strong/.test(l)){
+    const w=parseFloat(m1[1]),r=parseInt(m1[2],10);
+    if(w>0&&r>0){
+      if(r===1)return{t:"**"+fmt(w)+" × 1** is already a one-rep max. Nice."+"",c:['What is estimated 1RM?']};
+      const e=w*(1+r/30);
+      return{t:"**"+fmt(w)+" × "+r+"** gives an estimated 1RM of about **"+fmt(e)+" "+U+"** (Epley formula)."+(r>10?" Estimates get less accurate above about 10 reps.":"")+" It's a guide, and a true max can be different.",c:['What is estimated 1RM?','How close to failure?']};
+    }
+  }
+  if(/what (should|do|can|to) i (train|do|lift|work)|train today|workout today|today'?s (workout|training|plan)|what'?s next\b|which routine|suggest.{0,16}(workout|routine)|what.{0,10}(workout|train).{0,10}(now|tonight)/.test(l)){
+    const H=S.history;
+    if(S.today.some(e=>e.sets.length))return{t:"You've already got a session going. Finish it off, then I'll tell you what's next.",c:ctxChips()};
+    if(!H.length)return{t:"No history yet, so keep it simple: a squat or leg press, a press, a row and a plank, 2 to 3 sets each. Log it and I'll start spotting patterns.",c:['Beginner plan','Squat form tips']};
+    const pk=pickRoutine(lastHit());
+    if(pk)return{t:"Your most rested routine is **"+pk.r.name+"**. Its muscles have had about "+Math.round(pk.sc)+" days off. Tap below to start it.",c:[startChip(pk.r),'Best split for 3 days']};
+    const lh=lastHit(),gr=GR.map(g=>{const ds=g[1].map(m=>lh[m]).filter(v=>v!==undefined);return{n:g[0],d:ds.length?Math.min(...ds):99};}).sort((a,b)=>b.d-a.d)[0];
+    const most=gr&&gr.d>=2?"**"+gr.n+"** is your most rested group"+(gr.d<99?" ("+gr.d+" days since you trained it).":"."):"Everything you've trained recently is still recovering. A light day or a rest day is a fine call.";
+    return{t:S.routines.length?"Your saved routines all hit muscles you trained recently. "+most:most+" Save a routine in the Routines tab and I can pick between them.",c:['Best split for 3 days','Do I need rest days?']};
+  }
+  if(/\b(my )?(progress|stats|how am i doing|how'?s my training|how have i been|streak)\b|how many (workouts|sessions)/.test(l)){
+    const H=S.history;
+    if(!H.length)return{t:"Nothing logged yet, so there's nothing to judge. Do a workout and come back.",c:['Beginner plan']};
+    const wk=H.filter(h=>daysSince(h.date)<7).length,st=calBuild().streak,tot=H.reduce((a,h)=>a+vol(h.ex),0),pr=recentPR();
+    let t="**"+H.length+(H.length===1?" workout":" workouts")+"** logged, **"+wk+"** in the last 7 days."+(st>=2?" Weekly streak: **"+st+" weeks**.":"")+" Total lifted: **"+num(Math.round(tot))+" "+U+"**.";
+    if(pr)t+=" Latest record: **"+pr.n+"** ("+(pr.d===0?"today":pr.d===1?"yesterday":pr.d+" days ago")+").";
+    return{t:t+" "+(P.pers==='sarcastic'?"Not bad, human.":P.pers==='hype'?"Keep it rolling!":"Nice and steady."),c:['Why am I stuck?','What should I train today?']};
+  }
+  const wantLast=/last time|previous(ly)?|what did i (lift|do|use)|my (last|best|pr|record)|how much did i/.test(l);
+  const wantSug=/(what|how much) (weight )?(should|do) i (lift|use|do|go)|what weight|next (set|target)|suggest(ed)? (a )?weight/.test(l);
+  if(wantLast||wantSug){
+    const n=findEx(l);
+    if(!n){
+      const recent=[...new Set(S.history.slice(-6).flatMap(h=>h.ex.map(e=>e.name)))].slice(0,3);
+      return{t:"Which exercise? Try something like 'what did I do last time for bench press'.",c:recent.map(x=>'Last time on '+x)};
+    }
+    const ls=lastSession(n),all=exSessions(n),sg=suggest({name:n,sets:[]});
+    if(!ls)return{t:"I don't see **"+n+"** in your log yet. Log it once and I can track it.",c:ctxChips()};
+    const best=Math.max(...all.map(s=>s.e));
+    let t="Last time on **"+n+"**: "+ls.map(sTxt).join(', ')+".";
+    t+=all.bw?" Best so far: **"+best+" reps**.":" Best estimated 1RM: **"+fmt(best)+" "+U+"**.";
+    if(sg)t+=" Next target: **"+(sg.w?fmt(sg.w)+" "+U+" × "+sg.r:sg.r+" reps")+"**.";
+    return{t,c:['How does Coach pick weights?','What is progressive overload?']};
+  }
+  return null;
+}
+function kbReply(text,l){
+  const sp=l.match(/\b([1-7])\s*(?:x|times?|days?|d)\b/)||l.match(/\b(one|two|three|four|five|six|seven)\s*days?\b/);
+  if(sp&&/split|program|routine|plan|schedule|days|train/.test(l)){
+    const map={one:1,two:2,three:3,four:4,five:5,six:6,seven:7},n=map[sp[1]]||+sp[1];
+    if(K.split[n]||n===7){return{t:K.split[n>6?6:n]+(n===7?"\nSeven days a week leaves no recovery, so I'd make at least one of them a rest day.":""),c:['What is a deload?','How often per muscle?','Best split for '+(n===3?4:3)+' days']};}
+  }
+  let best=null,bs=0;
+  K.kb.forEach(e=>{let s=0;e.k.forEach(r=>{if(r.test(l))s+=e.w||2;});if(s>bs){bs=s;best=e;}});
+  if(best&&bs>=2){
+    const v=P.pers;
+    if(best.id==='hello')return{t:pick({sarcastic:["Oh, hello. Ready to lift, or just here for the company?","Hi. I was napping, but go on."],hype:["Hey champ! What are we training?","Yo! Ready to get after it?"],chill:["Hey. What's on your mind?","Hi. Take your time."]}[v]),c:ctxChips()};
+    if(best.id==='thanks')return{t:pick({sarcastic:["You're welcome. I accept payment in treats.","Anytime. Try not to look so surprised."],hype:["Anytime, champ!","You got this!"],chill:["No problem.","Anytime."]}[v]),c:ctxChips()};
+    if(best.id==='joke')return{t:pick(["What do you call a cat who lifts? A purr-sonal trainer.","I'd tell you a gym joke, but it's a bit heavy.","My favourite exercise is a cross between a lunge and a crunch. I call it lunch.","Why did the cat join the gym? It heard there'd be plenty of mews-cle."]),c:['Give me a fun fact']};
+    if(best.id==='fact')return{t:factText(['anat','sci','rec','nut','fun']),c:['Another fun fact','Squat form tips']};
+    return{t:flavor(best.a),c:best.c||ctxChips()};
+  }
+  const ch=K.chips.base.slice().sort(()=>Math.random()-.5).slice(0,4);
+  return{t:pick({sarcastic:["Hmm. I don't know that one, and I won't make something up.","That's outside my paws. I'd rather admit it than invent something."],hype:["Not sure on that one, and I don't make stuff up!","That one's outside my training. I won't guess."],chill:["I'm not sure about that one, and I don't want to guess.","That's outside what I know well."]}[P.pers])+" I'm best on technique, muscles, splits, hypertrophy, recovery and nutrition basics. Try one of these:",c:ch};
+}
+/* optional AI: only used when a key is configured on this device */
+function aiSystem(){
+  const d={sarcastic:'slightly sarcastic, funny and playful, never mean',hype:'upbeat and energetic',chill:'calm, relaxed and encouraging'}[P.pers];
+  return"You are Chalk, a small gym cat mascot inside the Repz workout-logging app. Personality: "+d+". Keep answers short (under 110 words), plain text; you may use **bold** and • bullets. Answer general questions about exercise technique, muscle anatomy, training splits, hypertrophy, strength, recovery and nutrition basics. Never invent studies, statistics or facts; if you are unsure, say so. Do not diagnose or give medical advice: for pain, injury, illness, medication, pregnancy or health conditions, tell the user to see a doctor or physiotherapist. Never give supplement or drug doses, never help with steroids or other performance-enhancing drugs, and never help with extreme dieting, dehydration, purging or crash weight loss. If the user may be at risk of harm, reply kindly with no jokes and point to local emergency services or a crisis line. You cannot see the user's training log. Use kilograms.";
+}
+async function aiCall(cfg,messages,max){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-api-key':cfg.k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cfg.m||'claude-haiku-5-5',max_tokens:max||420,system:aiSystem(),messages})});
+    if(!r.ok)return null;
+    const j=await r.json();
+    return((j.content||[]).filter(b=>b&&b.type==='text').map(b=>b.text).join('\n').trim())||null;
+  }catch(e){return null;}finally{clearTimeout(to);}
+}
+async function aiAsk(text,cfg){
+  const msgs=[];
+  P.chat.slice(-10).forEach(m=>{const r=m.r==='u'?'user':'assistant';if(msgs.length&&msgs[msgs.length-1].role===r)msgs[msgs.length-1].content+='\n'+m.t;else msgs.push({role:r,content:m.t});});
+  while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+  if(!msgs.length||msgs[msgs.length-1].role!=='user')msgs.push({role:'user',content:text});
+  return aiCall(cfg,msgs);
+}
+
+/* ---------- settings ---------- */
+const PDESC={sarcastic:'Dry, a bit smug, secretly supportive.',hype:'Loud, loyal, always in your corner.',chill:'Calm and encouraging. No drama.'};
+function showSettings(on){
+  setOpen=!!on;setEl.hidden=!on;logEl.hidden=!!on;chipsEl.hidden=!!on||!chipsEl.children.length;
+  q('pc-form').hidden=!!on;q('pc-n').hidden=!!on;
+  q('pc-gear').setAttribute('aria-pressed',String(!!on));q('pc-gear').innerHTML=on?IC.back:IC.gear;
+  q('pc-gear').setAttribute('aria-label',on?'Back to chat':'Companion settings');
+  if(on)renderSettings();else scrollLog();
+}
+function sw(act,on,label,sub){return'<div class="prow"><span><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><button type="button" class="sw" role="switch" aria-checked="'+on+'" aria-label="'+label+'" data-act="'+act+'"><i></i></button></div>';}
+function seg(act,opts,cur,label){return'<div class="pseg" role="radiogroup" aria-label="'+label+'">'+opts.map(o=>'<button type="button" role="radio" aria-checked="'+(cur===o[0])+'" data-act="'+act+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';}
+function swatches(act,map,cur){return'<div class="swcs">'+Object.keys(map).map(k=>'<button type="button" class="swc" role="radio" aria-checked="'+(cur===k)+'" aria-label="'+map[k].n+'" data-act="'+act+'" data-v="'+k+'" style="--c:'+(map[k].f||map[k].h)+';--c2:'+(map[k].l)+'"></button>').join('')+'</div>';}
+function renderSettings(){
+  const cfg=aiCfg(),st=setEl.scrollTop;
+  setEl.innerHTML='<div class="pprev"><div class="pbig">'+mkCat()+'</div><p class="pq">“'+({sarcastic:'Try to look like you belong here.',hype:'Let\'s get after it!',chill:'Easy does it. We\'ve got time.'}[P.pers])+'”</p></div>'
+  +'<section class="pss"><h3>Chalk</h3>'+sw('on',P.on,'Show the floating button','Drag it anywhere if it gets in the way.')
+  +'<div class="prow stk"><span><b>Speech bubbles</b><small>Facts, tips and reactions that pop up on their own. Chat always works.</small></span>'+seg('freq',[['off','Off'],['rare','Rare'],['normal','Normal']],P.freq,'Speech bubble frequency')+'</div></section>'
+  +'<section class="pss"><h3>Personality</h3>'+seg('pers',[['sarcastic','Sarcastic'],['hype','Hype'],['chill','Chill']],P.pers,'Personality')+'<p class="pdesc">'+PDESC[P.pers]+'</p></section>'
+  +'<section class="pss"><h3>Look</h3><div class="prow stk"><span><b>Fur</b></span>'+swatches('fur',FURS,P.fur)+'</div><div class="prow stk"><span><b>Hoodie</b></span>'+swatches('hood',HOODS,P.hood)+'</div>'+sw('hp',P.hp,'Headphones')+sw('gl',P.gl,'Lifting gloves')+'</section>'
+  +'<section class="pss"><h3>Smarter answers (optional)</h3><p class="pdesc">Chalk works fully offline. If you add your own Anthropic API key, open questions go to the AI instead, while your training log stays on this phone. Safety topics and questions about your log are always handled on the device.</p>'
+  +'<label class="plab" for="ai-k">API key</label><input id="ai-k" class="pin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(cfg?'Key saved on this device':'sk-ant-…')+'">'
+  +'<label class="plab" for="ai-m">Model</label><input id="ai-m" class="pin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(cfg&&cfg.m||'claude-haiku-5-5')+'">'
+  +'<div class="pbtns"><button type="button" class="pbt psolid" data-act="aisave">Save and test</button>'+(cfg?'<button type="button" class="pbt" data-act="aidel">Remove key</button>':'')+'</div>'
+  +'<p class="pdesc" id="ai-s" role="status">'+(cfg?'AI is on. Your questions are sent to Anthropic with your key. Anyone who can use this phone can use the key, so set a spend limit on it.':'Off. Chalk is using his built-in brain.')+'</p></section>'
+  +'<section class="pss"><div class="pbtns"><button type="button" class="pbt" data-act="reset">Reset position</button><button type="button" class="pbt" data-act="clear">Clear chat</button></div></section>';
+  setEl.scrollTop=st;
+}
+function setAI(msg){const s=q('ai-s');if(s)s.textContent=msg;}
+async function onSet(e){
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,v=b.dataset.v;
+  if(a==='on'){P.on=!P.on;if(!P.on)hideBubble();}
+  else if(a==='freq'){P.freq=v;if(v==='off')hideBubble();}
+  else if(a==='pers'){P.pers=v;}
+  else if(a==='fur')P.fur=v;else if(a==='hood')P.hood=v;
+  else if(a==='hp')P.hp=!P.hp;else if(a==='gl')P.gl=!P.gl;
+  else if(a==='reset'){P.side='r';P.y=0;}
+  else if(a==='clear'){P.chat=[];saveP();logEl.innerHTML='';renderSettings();return;}
+  else if(a==='aidel'){try{localStorage.removeItem(AIK);}catch(x){}renderSettings();return;}
+  else if(a==='aisave'){
+    const k=(q('ai-k').value||'').trim(),old=aiCfg(),m=(q('ai-m').value||'').trim()||'claude-haiku-5-5';
+    const key=k||(old&&old.k)||'';
+    if(key.length<20){setAI('Paste your API key first.');return;}
+    try{localStorage.setItem(AIK,JSON.stringify({k:key,m}));}catch(x){setAI('Could not save on this device.');return;}
+    setAI('Testing…');
+    const ok=await aiCall({k:key,m},[{role:'user',content:'Say hi in five words.'}],24);
+    renderSettings();setAI(ok?'Connected. Open questions now go to the AI.':'Saved, but I could not reach the AI. Check the key, model name and your connection. Until then Chalk uses his built-in brain.');
+    return;
+  }
+  saveP();paint();place();
+  if(['on','freq','pers','fur','hood','hp','gl','reset'].includes(a))renderSettings();
+}
+
+/* ---------- finish-sheet note ---------- */
+function finishNote(f){
+  if(!P.on||P.freq==='off')return'';
+  let t=pick(V().finish);
+  if(f.prs.length)t=pick(V().pr)+' '+(f.prs.length===1?'Nice one on '+f.prs[0].name+'.':f.prs.length+' records today.');
+  const m=milestone(true);if(m)t+=' '+m;
+  return'<section class="pnote"><div class="pnav">'+mkCat({bust:true,mood:f.prs.length?'happy':'smug'})+'</div><div><b>Chalk</b><p>'+esc(t)+'</p></div></section>';
+}
+
+/* ---------- input: drag, tap, scroll, keyboard ---------- */
+function wire(){
+  fab.addEventListener('pointerdown',e=>{
+    if(e.button!==0&&e.pointerType==='mouse')return;
+    unpeek();drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:pos.x,oy:pos.y,moved:false};
+    try{fab.setPointerCapture(e.pointerId);}catch(x){}
+  });
+  fab.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(!drag.moved&&Math.hypot(dx,dy)<7)return;
+    if(!drag.moved){drag.moved=true;fab.classList.add('drag');hideBubble();}
+    const b=bounds(),x=clamp(drag.ox+dx,8,innerWidth-FS-8),y=clamp(drag.oy+dy,b.top,b.floor-FS);
+    fab.style.transition='none';fab.style.setProperty('--x',x+'px');fab.style.setProperty('--y',y+'px');drag.x=x;drag.y=y;
+  });
+  const end=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const d=drag;drag=null;fab.classList.remove('drag');
+    if(d.moved&&e.type==='pointerup'){
+      const b=bounds(),yMax=b.floor-FS,yMin=b.top;
+      P.side=(d.x+FS/2)<innerWidth/2?'l':'r';P.y=clamp((yMax-d.y)/Math.max(1,yMax-yMin),0,1);saveP();place();peekSoon();
+    }else if(!d.moved&&e.type==='pointerup'){openChat();}
+    else place();
+  };
+  fab.addEventListener('pointerup',end);fab.addEventListener('pointercancel',end);
+  fab.addEventListener('click',e=>{if(e.detail===0)openChat();});
+  fab.addEventListener('contextmenu',e=>e.preventDefault());
+  bub.querySelector('.bx').addEventListener('click',()=>openChat());
+  bub.querySelector('.bx').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChat();}});
+  bub.querySelector('.pbx').addEventListener('click',hideBubble);
+  chat.querySelector('.pcs').addEventListener('click',closeChat);
+  q('pc-x').addEventListener('click',closeChat);
+  q('pc-gear').addEventListener('click',()=>showSettings(!setOpen));
+  q('pc-form').addEventListener('submit',e=>{e.preventDefault();ask(inEl.value);});
+  setEl.addEventListener('click',onSet);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatOpen){e.stopPropagation();if(setOpen)showSettings(false);else closeChat();}},true);
+  addEventListener('resize',()=>{place(false);if(chatOpen)fit();});
+  if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(chatOpen)fit();});visualViewport.addEventListener('scroll',()=>{if(chatOpen)fit();});}
+  addEventListener('scroll',()=>{if(chatOpen)return;fab.classList.add('scr');clearTimeout(scT);scT=setTimeout(()=>fab.classList.remove('scr'),650);},{passive:true});
+  addEventListener('pointerdown',()=>{lastTouch=Date.now();},{passive:true,capture:true});
+  addEventListener('keydown',()=>{lastTouch=Date.now();},{passive:true,capture:true});
+  document.addEventListener('focusin',e=>{if(chatOpen)return;if(e.target.matches&&e.target.matches('input,textarea,select')){kb=true;document.body.classList.add('pet-kb');}});
+  document.addEventListener('focusout',()=>{setTimeout(()=>{if(!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,textarea,select'))){kb=false;document.body.classList.remove('pet-kb');}},120);});
+  document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('pet-idle-off',document.hidden));
+  try{new MutationObserver(()=>place()).observe(q('rest'),{attributes:true,attributeFilter:['hidden']});}catch(e){}
+}
+function hooks(){
+  const wrap=(name,fn)=>{const o=window[name];if(typeof o!=='function')return;window[name]=function(){const r=o.apply(this,arguments);try{fn.apply(null,arguments);}catch(e){}return r;};};
+  const st=window.setTab;
+  window.setTab=function(t){const prev=typeof tab!=='undefined'?tab:null;const r=st.apply(this,arguments);try{onTab(t,prev);}catch(e){}return r;};
+  wrap('startRoutine',()=>{if(AUTO)setTimeout(()=>react('start'),700);});
+  wrap('addSet',()=>{
+    if(!AUTO)return;
+    const n=S.today.reduce((a,e)=>a+e.sets.length,0);
+    setTimeout(()=>{
+      if(n===1){react('set1');return;}
+      const p=P.freq==='rare'?.18:.4;
+      if(P.freq!=='off'&&P.on&&Math.random()<p&&Date.now()-lastBub>50000&&!chatOpen&&!sheetOpen()&&!kb)show(contextual('rest').t,{mood:'wow',ttl:Math.min(10000,Math.max(5000,(S.rest||90)*70))});
+    },900);
+  });
+}
+function init(){
+  if(q('petroot'))return;
+  build();paint();wire();place(false);hooks();
+  fab.classList.add('ready');peekSoon();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)place();});
+  if(AUTO){
+    loop();
+    setTimeout(()=>{if(!P.intro)intro();else daily();},2600);
+  }
+}
+return{init,open:openChat,close:closeChat,settings:()=>openChat({settings:true}),say:show,hide:hideBubble,place,ctx,react,random:randomEvent,fact:factText,finishNote,reply,ask,state:()=>P,
+  toggle(){P.on=!P.on;if(!P.on)hideBubble();saveP();paint();place();},
+  set(o){Object.assign(P,o);saveP();paint();place();},
+  intro,daily,greeting,milestone,dataLine,contextual,canSpeak,K};
+})();
+
+
 render();
+PET.init();
 </script>
 
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
