@@ -1,0 +1,36 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the files
+        run: |
+          test -f index.html
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8'))"
+          node --check sw.js
+
+      - name: Package the site
+        run: |
+          mkdir -p dist
+          cp index.html manifest.webmanifest sw.js icon-*.png dist/
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
