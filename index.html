@@ -473,6 +473,9 @@ section[id^="p-"]:not([hidden]){animation:fade .22s ease-out}
 .cat.no-hp .hp,.cat.no-hp .cups{display:none}
 .cat:not(.gl-on) .glv{display:none}
 .cat.hurry .all{animation:none}
+/* a hop when poked */
+.cat.hop{transform-origin:50% 100%;animation:c-hop .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes c-hop{0%{transform:none}28%{transform:translateY(-9px) scale(.96,1.06)}52%{transform:translateY(0) scale(1.06,.94)}74%{transform:translateY(-3px) scale(1)}100%{transform:none}}
 @keyframes c-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes c-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.03)}}
 @keyframes c-nod{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
@@ -484,7 +487,7 @@ section[id^="p-"]:not([hidden]){animation:fade .22s ease-out}
 @keyframes c-wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-34deg)}}
 @keyframes c-talk{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .pet-idle-off .cat *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.cat *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.cat *,.cat.hop{animation:none!important}}
 
 /* ---- Iron Companion ---- */
 .pet{position:fixed;left:0;top:0;z-index:18;width:64px;height:64px;opacity:0;transform:translate3d(var(--x,0px),var(--y,0px),0);transition:transform .4s var(--ease),opacity .3s;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -523,6 +526,8 @@ body.pet-chat .pet,body.pet-kb .pet{opacity:0;pointer-events:none}
 .pch{display:flex;align-items:center;gap:12px;padding:14px 12px 12px 16px;border-bottom:1px solid var(--hair)}
 .pav{position:relative;flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(160,124,255,.6);background:radial-gradient(circle at 50% 26%,#33246B,#120D28)}
 .pav svg{position:absolute;left:-6px;bottom:0;width:60px;height:60px;clip-path:inset(-24px 6px 0 6px round 0 0 24px 24px)}
+button.pav{padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.pav:active svg{transform:scale(.97)}
 .pct{flex:1;min-width:0}
 .pct h2{font:800 19px/1.1 var(--disp);font-stretch:112%;letter-spacing:-.01em}
 .pct p{margin:3px 0 0;font:500 12.5px var(--text);color:var(--mute)}
@@ -544,6 +549,12 @@ body.pet-chat .pet,body.pet-kb .pet{opacity:0;pointer-events:none}
 .pcc::-webkit-scrollbar{display:none}
 .pchip{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(160,124,255,.4);background:var(--v-wash);color:var(--v-hi);font:550 13.5px var(--text);white-space:nowrap}
 .pchip:active{background:rgba(139,92,255,.3)}
+.pchip.ptop{background:transparent;border-style:dashed;color:var(--ink-2)}
+.pchip.qa{min-width:96px;background:var(--v-grad);border-color:transparent;color:#fff}
+.pcc.wrap{flex-wrap:wrap;gap:6px 8px;overflow-x:hidden;overflow-y:auto;max-height:186px;overscroll-behavior:contain}
+.pcc.wrap .pchip{height:34px;padding:0 13px;font-size:13px}
+.pcc.wrap.ov{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+.pm .src{display:block;margin-top:7px;font:400 12px/1.35 var(--text);color:var(--mute)}
 .pcf{display:flex;gap:8px;padding:4px 12px 8px}
 .pcf input{flex:1;min-width:0;height:46px;padding:0 17px;border-radius:23px;border:1px solid var(--hair-2);background:#0A0816;color:var(--ink);font:400 16px var(--text)}
 .pcf input::placeholder{color:var(--mute)}
@@ -553,7 +564,7 @@ body.pet-chat .pet,body.pet-kb .pet{opacity:0;pointer-events:none}
 .pcn{margin:0;padding:0 16px 12px;text-align:center;font:400 11.5px var(--text);color:var(--mute)}
 .pcset{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 18px}
 .pprev{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:0 4px}
-.pbig{flex:none;width:96px;height:112px}
+.pbig{flex:none;width:96px;height:112px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pq{margin:0;font:italic 500 15px/1.4 var(--text);color:var(--ink-2)}
 .pss{margin:0 0 12px;padding:14px;border-radius:20px;border:1px solid var(--hair);background:rgba(255,255,255,.025)}
 .pss h3{margin:0 0 6px;font:650 13px var(--text);color:var(--v-hi)}
@@ -738,7 +749,7 @@ body.pet-chat .pet,body.pet-kb .pet{opacity:0;pointer-events:none}
     <section id="petcard" class="pcard" aria-label="Iron Companion">
       <div class="pav" aria-hidden="true"></div>
       <div class="pcb2"><b class="pcs-t">Chalk is on duty</b><small class="pcs-s"></small>
-        <div class="pcbt"><button type="button" class="pgo" onclick="PET.open()">Chat</button><button type="button" onclick="PET.settings()">Settings</button><button type="button" id="pc-show" onclick="PET.toggle()">Hide Chalk</button></div>
+        <div class="pcbt"><button type="button" class="pgo" onclick="PET.open()">Chat</button><button type="button" onclick="PET.tip()">Health tip</button><button type="button" onclick="PET.quiz()">Quiz</button><button type="button" onclick="PET.settings()">Settings</button><button type="button" id="pc-show" onclick="PET.toggle()">Hide Chalk</button></div>
       </div>
     </section>
     <details id="bk" class="bk">
@@ -1740,7 +1751,7 @@ function catSVG(o){
   +'</g></svg>';
 }
 
-/* Iron Companion knowledge: every line is general, widely accepted fitness info. No invented studies, no doses. */
+/* Iron Companion knowledge: general, widely accepted fitness info. No invented studies. Supplement and health answers live in kbh.js and cite official sources. */
 const PETKB={
 /* t: anat | sci | rec | nut | tip | fun */
 facts:[
@@ -1933,19 +1944,17 @@ kb:[
 {id:'restday',k:[/\brest days?\b|\bday off|\brecover(y)?\b|\btrain every day|\bwork out every day|\bhow many days/],a:"**Rest days** are part of training. Light activity like walking is fine. If you want to train most days, rotate muscle groups so the same muscles get time to recover.",c:["Sleep and recovery","What is a deload?"]},
 {id:'overtrain',k:[/\bovertrain|\bburn ?out|\bover.?train|\bbeen overdoing/],a:"Signs you might need more recovery: lifts going backwards for weeks, constant fatigue, poor sleep, low motivation, nagging aches. Try fewer sets, a deload, more sleep and food. If symptoms last or feel unusual, talk to a doctor.",c:["What is a deload?","Sleep and recovery"]},
 
-{id:'protein',w:3,k:[/\bprotein\b/],a:"**Protein**: studies suggest the muscle-building benefit levels off around 1.6 g per kg of body weight per day for most people, and many guidelines give a range of roughly 1.4 to 2 g per kg for people who lift. Spreading it across meals is fine. If you have kidney disease or another medical condition, check with a doctor or dietitian first.",c:["Calories to build muscle","Supplements"]},
+{id:'protein',w:3,k:[/\bprotein\b/],a:"**Protein**: studies suggest the muscle-building benefit levels off around 1.6 g per kg of body weight per day for most people, and many guidelines give a range of roughly 1.4 to 2 g per kg for people who lift. Spreading it across meals is fine. NIH reports no safety concerns for healthy people at intakes up to about 2 g per kg. If you have kidney disease or another medical condition, check with a doctor or dietitian first.",c:["Protein powder","Calories to build muscle","Is creatine worth it?"]},
 {id:'calories',w:3,k:[/\bcalorie|\bkcal\b|\bmaintenance\b|\bdeficit|\bsurplus|\bcutting\b|\bhow much (should i )?eat/],a:"To gain muscle you generally eat at or a little above maintenance. To lose fat you eat a bit below. Small, steady changes work better than extremes. I can't give a personal calorie number, but a dietitian can.",c:["Protein basics","Fat loss tips"]},
 {id:'carbs',w:3,k:[/\bcarb|\bcarbohydrate|\bpre.?workout meal|\bpost.?workout meal|\bmeal timing|\banabolic window|\bnutrient timing/],a:"**Carbs** fuel hard training by refilling muscle glycogen. Eating some carbs and protein around training is sensible, but you don't need to be precise about timing. The 'anabolic window' is much wider than gym myth says, and your daily total matters most.",c:["Protein basics","Hydration tips"]},
-{id:'water',k:[/\bwater\b|\bhydrat/],a:"Drink fluids regularly through the day and with training. Thirst and pale-yellow urine are practical guides. Losing around 2% of body weight in sweat can start to affect performance.",c:["Protein basics"]},
-{id:'supp',w:3,k:[/\bsupplement|\bcreatine|\bpre.?workout\b|\bcaffeine|\bbcaa|\bwhey|\bvitamin|\bpowder/],a:"**Supplements** are optional. Food, training and sleep do most of the work. Creatine monohydrate is among the most researched for strength, and protein powder is just convenient protein. I can't give doses or personal supplement advice. Follow product labels and check with a doctor or dietitian, especially if you have health conditions or take medication.",c:["Protein basics","Calories to build muscle"]},
 {id:'alcohol',k:[/\balcohol|\bbeer\b|\bdrinking\b/],a:"Heavy drinking can get in the way of sleep and recovery. If you drink, moderation and good hydration help, and it's one more reason to protect your sleep.",c:["Sleep and recovery"]},
 {id:'fatloss',w:3,k:[/\blose (belly )?fat|\bfat loss|\bweight loss|\blose weight|\bbelly fat|\bspot reduc|\bslim|\bget lean|\bshred/],a:"**Fat loss** comes from a sustained, modest calorie deficit. Lifting helps you keep muscle while you do it. You can't spot-reduce fat: crunches won't burn belly fat specifically. Aim for steady progress, not crash diets.",c:["Protein basics","Cardio and lifting"]},
 {id:'bulky',k:[/\bbulky|\bget too big|\btoo muscular|\bwomen.*(lift|weights)|\bgirls? lift/],a:"Lifting won't make anyone bulky by accident. Gaining large amounts of muscle takes years of hard training and eating. Strength training is good for pretty much everyone.",c:["Beginner plan","Protein basics"]},
 {id:'motiv',k:[/\bmotivat|\bdon'?t feel like|\bcan'?t be bothered|\blazy\b|\bskip(ping)? (the )?gym|\bdiscipline|\bhabit/],a:"Can't be bothered? Commit to a 10-minute minimum: warm up and do one exercise. Most days you'll keep going, and if not, you still showed up. Showing up is the habit.",c:["Give me a fun fact","What should I train today?"]},
 {id:'young',k:[/\bi'?m (a )?(kid|teen)|\b1[0-7] years? old|\bi'?m 1[0-7]\b|\byears? old.*\b(lift|gym)/],a:"Strength training can be safe and useful for young people with good coaching and supervision. Focus on technique, bodyweight and light loads, and talk with a doctor and a qualified coach before you start heavy lifting.",c:["Beginner plan","Push-up tips"]},
 {id:'med',k:[/\bpregnan|\bheart (condition|problem|disease)|\bhigh blood pressure|\bhypertension|\bdiabet|\bmedication|\bsurgery|\bhernia|\bosteopor|\basthma|\bepilep|\barthritis/],a:"That's a question for your doctor or a qualified professional, because the details really matter. Many people with health conditions do benefit from strength training, but get cleared and guided first. After that I'm happy to chat about general training principles.",c:["Beginner plan","How do I warm up?"]},
-{id:'who',k:[/\bwho are you|\byour name|\bwhat are you|\bare you (a |an )?(ai|bot|cat|real)|\babout you/],a:"I'm Chalk, the gym cat. I live in your Repz app, wear a hoodie and tiny shorts, and I know a decent amount about training. I'm a cat, not a doctor or a certified coach, so for medical things please ask a professional.",c:["What can you do?","Give me a fun fact"]},
-{id:'can',k:[/\bwhat can you do|\bhelp\b|\bwhat can i ask|\bhow do (i|you) work|\bfeatures?\b/],a:"Ask me about exercise technique, muscle anatomy, training splits, hypertrophy, recovery and nutrition basics. I can also look at your log: try 'what should I train today?', 'how is my progress?', 'what did I do last time for squat?' or 'what is 80 x 5?'",c:["What should I train today?","How is my progress?","Give me a fun fact"]},
+{id:'who',k:[/\bwho are you|\byour name|\bwhat are you|\bare you (a |an )?(ai|bot|cat|real)|\babout you/],a:"I'm Chalk, the gym cat. I live in your Repz app, wear a hoodie and tiny shorts, and I know a decent amount about training, nutrition basics, supplements and everyday health. I'm a cat, not a doctor or a certified coach, so for medical things please ask a professional.",c:["What can you do?","Give me a fun fact"]},
+{id:'can',k:[/\bwhat can you do|\bhelp\b|\bwhat can i ask|\bhow do (i|you) work|\bfeatures?\b/],a:"Ask me about exercise technique, muscle anatomy, training splits, hypertrophy, recovery, nutrition, **supplements, vitamins and minerals**, sleep and everyday health habits. I can also look at your log: try 'what should I train today?', 'how is my progress?', 'what did I do last time for squat?' or 'what is 80 x 5?'. Want something fun? Ask for a health tip or a quiz.",c:["Topics","Health tip","Quiz me","What should I train today?"]},
 {id:'hello',k:[/^(hi|hello|hey|yo|sup|hiya|howdy)\b/,/\bgood (morning|evening|afternoon)/],a:null,c:null},
 {id:'thanks',k:[/\bthanks?\b|\bthank you|\bthx\b|\bcheers\b/],a:null,c:null},
 {id:'joke',k:[/\bjoke|\bfunny\b|\bmake me laugh/],a:null,c:null},
@@ -1973,6 +1982,311 @@ split:{
 }
 };
 
+/* Iron Companion: health, supplements and vitamins knowledge. Numbers come from NIH Office of Dietary Supplements (ODS),
+   NCCIH, FDA, WHO and AASM pages. Nothing here is personal medical advice, and Chalk never tailors a dose. */
+(function(K){
+const S_ODS='NIH Office of Dietary Supplements';
+const S_NOTE='General info, not personal advice.';
+const sup=(o)=>Object.assign({sup:true,w:7},o);
+
+/* ---------- chat answers: supplements, vitamins, minerals ---------- */
+K.kb.push(
+sup({id:'supp',w:4,k:[/^\s*(supplements?|supps|vitamins? and supplements)\s*\??\s*$/,/\b(which|what|best|good|top|recommended?|useful)\s+(gym |sports? |workout |bodybuilding )?supplements?\b/,/\bshould i (take|use|buy) (any )?(supplements?|supps)\b/,/\bsupplements? (for|to) (muscle|gym|lifting|building|strength|gains|training|beginners?)\b/,/\bsupps\b/,/\bwhat should i take\b/],
+ a:"**Supplements** add to a good diet, they don't replace it. The best-supported ones for lifters are **creatine**, **caffeine** and enough **protein** (powder is just convenient protein). **Vitamins and minerals** only help if you're actually short of something. Many other products have weak or mixed evidence.\nAsk me about any of them, or how to pick a safe product. "+S_NOTE,
+ c:["Is creatine worth it?","How much caffeine is too much?","Do I need vitamin D?","Are supplements safe?"]}),
+sup({id:'creatine',w:6,k:[/\bcreatine\b/],
+ a:"**Creatine monohydrate** is the most studied form, and fancier versions haven't been shown to work better. It helps short, hard efforts like lifting and sprinting, and does little for endurance.\n• Studies commonly use 3 to 5 g a day.\n• Expect 1 to 2 kg of extra water weight in the first month. It isn't fat.\n• Few safety concerns at typical amounts. If you have kidney problems or take regular medication, ask a doctor first.\nI can't tailor a dose to you.",
+ s:S_ODS,c:["How much creatine per day?","Is creatine safe?","Creatine and hair loss"]}),
+sup({id:'creatine-dose',w:9,k:[/\bcreatine\b.*\b(load|loading|cycle|cycling|timing|when to|when should|before or after|empty stomach|how much|how many|dose|dosage|grams)|\b(load|loading|cycle|cycling|when to take|how much|how many|dose|dosage)\b.*\bcreatine\b/],
+ a:"**Creatine amounts used in studies**: about 3 to 5 g a day of monohydrate. Some protocols start with about 20 g a day for 5 to 7 days (in four portions) to fill up faster, but it's optional. Another approach is 3 to 6 g a day for 3 to 4 weeks with no loading, which just takes a bit longer.\nTiming doesn't look like a big deal, so taking it every day matters more. I haven't seen good evidence that you need to cycle off it. This is what studies used, not a personal dose. Ask a doctor or dietitian if you have health conditions.",
+ s:S_ODS,c:["Is creatine safe?","Creatine and hair loss","Are supplements safe?"]}),
+sup({id:'creatine-safe',w:9,k:[/\bcreatine\b.*\b(kidney|renal|liver|safe|harm|dangerous|bad for|side effects?|bloat\w*|water|cramp\w*)|\b(kidney|renal|liver)\b.*\bcreatine\b/],
+ a:"**Is creatine safe?** At typical amounts there are few safety concerns for healthy people, and studies haven't found kidney harm in them. The main effect is 1 to 2 kg of water weight. Some people report nausea, diarrhea, cramps or feeling hot, and staying hydrated may help.\nCreatine can raise creatinine on blood tests, which can look like a kidney problem, so tell your doctor you take it. If you already have kidney or liver problems, or take regular medication, ask a doctor before starting.",
+ s:S_ODS,c:["How much creatine per day?","Creatine and hair loss","Are supplements safe?"]}),
+sup({id:'creatine-hair',w:10,k:[/\bcreatine\b.*\b(hair|bald\w*|dht)|\b(hair|bald\w*|dht)\b.*\bcreatine\b/],
+ a:"A small 2009 study in college rugby players found creatine raised DHT, a hormone linked to hair loss in people who are already prone to it. But no study has shown that creatine itself causes hair loss, so the link is unproven. If you're worried about thinning hair, a doctor or dermatologist can help.",
+ s:'Clinical Journal of Sport Medicine, 2009',c:["Is creatine safe?","How much creatine per day?"]}),
+sup({id:'caffeine',w:6,k:[/\bcaffeine|\bcoffee\b|\benergy drinks?\b|\bred bull\b|\bmonster energy\b/],
+ a:"**Caffeine** can help performance. Studies use about 2 to 6 mg per kg of body weight, taken 15 to 60 minutes before training, and the effect varies a lot between people.\n• The FDA cites up to 400 mg a day as not generally linked to harm in healthy adults. That's a few cups of coffee, depending on cup size and brew.\n• 500 mg or more a day can hurt sleep and performance.\n• Late doses can cost you sleep, which costs you more than caffeine gives.\n• Pure caffeine powder is dangerous. Less than half a teaspoon can be toxic.\nTeens, pregnant people and anyone with a heart condition should ask a doctor first.",
+ s:S_ODS+' and FDA',c:["Pre-workout supplements","Sleep tips","Are supplements safe?"]}),
+sup({id:'preworkout',w:7,k:[/\bpre.?workouts?\b(?!\s*(meal|food|snack|nutrition|eating))/],
+ a:"**Pre-workout** mixes are mostly caffeine, often with beta-alanine (the tingles), citrulline and other extras. Many use 'proprietary blends' that hide how much of each ingredient is inside, and research on combinations is limited.\nCheck the total caffeine on the label, count the coffee or energy drinks you've also had, and skip it late in the day. If you compete in a drug-tested sport, product quality matters even more, because some supplements contain things that aren't on the label.",
+ s:S_ODS,c:["How much caffeine is too much?","What does beta-alanine do?","Are supplements safe?"]}),
+sup({id:'whey',w:7,k:[/\bwhey|\bcasein\b|\bprotein (powder|shake|supplement|bar|drink)s?\b|\b(plant|vegan|pea|soy) protein\b/],
+ a:"**Protein powder** is just convenient protein. Whey, casein, soy, pea and blends can all work when your total daily protein is enough. If dairy upsets your stomach, try a whey isolate or a plant blend. If food already gets you to your protein target, you don't need powder.\nHave kidney disease or another medical condition? Check with a doctor or dietitian first.",
+ c:["How much protein?","Is creatine worth it?","Are supplements safe?"]}),
+sup({id:'bcaa',w:6,k:[/\bbcaas?\b|\bbranched.?chain|\bessential amino|\bamino acids?\b|\bleucine\b|\beaas?\b/],
+ a:"**BCAAs** are three amino acids (leucine, isoleucine and valine) that are already in complete proteins like whey, meat, eggs and dairy. Research on BCAA pills is inconsistent, and if you already eat enough protein they add little. Your money is usually better spent on food or plain protein powder.",
+ s:S_ODS,c:["Protein powder","Is creatine worth it?","Are supplements safe?"]}),
+sup({id:'betaalanine',w:8,k:[/\bbeta.?alanine|\bparesthesia/],
+ a:"**Beta-alanine** may help hard efforts lasting about 1 to 10 minutes and does little for longer ones, and the evidence is mixed. It commonly causes a temporary tingling on the skin that lasts up to an hour or two, and smaller split doses reduce it.\nStudies typically use about 4 to 6 g a day in doses of 2 g or less. There are no safety data beyond a year.",
+ s:S_ODS,c:["Pre-workout supplements","Citrulline","Are supplements safe?"]}),
+sup({id:'citrulline',w:8,k:[/\bcitrulline|\bnitric oxide/],
+ a:"**Citrulline** has limited and conflicting evidence. One study of citrulline malate before bench presses found more reps and less soreness, while another found worse treadmill performance than placebo. Long-term safety hasn't been studied well, and some people get stomach upset. It's optional at best.",
+ s:S_ODS,c:["Pre-workout supplements","Beetroot juice","Are supplements safe?"]}),
+sup({id:'beet',w:8,k:[/\bbeet(root)?\b|\bnitrates?\b/],
+ a:"**Beetroot juice** (rich in nitrate) can improve time-trial and time-to-exhaustion performance in runners, cyclists, rowers and swimmers, with bigger effects in recreational athletes than elite ones. Studies often use about 500 ml (2 cups) a day, taken 2.5 to 3 hours before exercise. Your urine may turn pink or red, which is harmless. Most of the research is on endurance.",
+ s:S_ODS,c:["Citrulline","Caffeine","Are supplements safe?"]}),
+sup({id:'electro',w:6,k:[/\belectrolytes?\b|\bsports? drinks?\b|\bgatorade|\bpowerade|\bsodium\b|\bsalt\b/],
+ a:"**Electrolytes**: water is enough for most gym sessions. Extra carbs, fluids and electrolytes can make sense for endurance sessions over an hour or in extreme heat. Supplements should add to a good diet, not replace it. Drink to thirst, and pale-yellow urine is a good sign.",
+ s:S_ODS,c:["Hydration tips","Muscle cramps","Is creatine worth it?"]}),
+sup({id:'cramps',w:5,k:[/\bcramps?\b|\bcramping\b/],
+ a:"**Muscle cramps** have several possible causes and there isn't one proven fix. Gentle stretching and easing off the effort often help in the moment. Staying hydrated is sensible. If cramps are frequent, severe, or come with weakness or swelling, mention it to a doctor.",
+ c:["Hydration tips","Magnesium","Electrolytes"]}),
+sup({id:'vitamins',w:4,k:[/\bvitamins?\b|\bminerals?\b|\bmicronutrients?\b/],
+ a:"**Vitamins and minerals** matter, but pills only help when you're actually short of something. A varied diet with fruit, vegetables, whole grains, dairy or fortified alternatives, fish and some meat covers most people.\nCommon gaps: **vitamin D** (little sun), **B12** (vegans, older adults), **iron** (heavy periods, no meat) and **calcium**. A blood test is the only way to know. More is not better: every nutrient has an upper limit, and fortified foods count toward it.",
+ s:S_ODS,c:["Do I need vitamin D?","Iron basics","B12 for vegans","Multivitamins"]}),
+sup({id:'multivit',w:8,k:[/\bmulti.?vit(amin)?s?\b|\bdaily vitamin|\bone.a.day/],
+ a:"A **multivitamin** can fill small gaps, but it doesn't replace food and isn't a performance booster. If you take one, stick to the labeled amount and remember that fortified foods and other supplements add to your total, so it's possible to overshoot some nutrients (too much vitamin A or iron can cause harm). If you're pregnant or take medication, check with a doctor first.",
+ s:S_ODS,c:["Are supplements safe?","Do I need vitamin D?","Iron basics"]}),
+sup({id:'vitd',w:8,k:[/\bvit(amin)?\.?\s?d3?\b|\bd3\b|\bsunshine vitamin|\b25.?(oh|hydroxy)/],
+ a:"**Vitamin D** helps your body absorb calcium and keeps bones healthy. Your skin makes it from sunlight, but that depends on season, time of day, clouds, skin tone and sunscreen, and UVB doesn't pass through window glass. Food sources: fatty fish, egg yolks and fortified milk or cereals.\n• Adults need 15 mcg (600 IU) a day, and 20 mcg (800 IU) over age 70.\n• The upper limit is 100 mcg (4,000 IU) a day. Too much from pills can raise blood calcium and make you ill.\nOnly a blood test (25(OH)D) shows your level, and routine testing isn't recommended for healthy people. Ask a doctor before taking high doses.",
+ s:S_ODS,c:["Calcium","Are supplements safe?","Sunscreen"]}),
+sup({id:'magnesium',w:8,k:[/\bmagnesium|\bzma\b/],
+ a:"**Magnesium** helps muscles and nerves work. Adults need about 310 to 320 mg a day (women) or 400 to 420 mg (men), and nuts, seeds, beans, leafy greens and whole grains provide plenty.\n• The upper limit for supplements is 350 mg a day. That limit doesn't count food. More than that often causes diarrhea and cramping.\n• Very high doses can be dangerous, especially with kidney problems.\n• I don't have solid evidence that it fixes cramps or sleep if you're not low.\nCheck with a doctor if you have kidney problems or take medication.",
+ s:S_ODS,c:["Muscle cramps","Sleep tips","Zinc"]}),
+sup({id:'zinc',w:8,k:[/\bzinc\b/],
+ a:"**Zinc** supports your immune system. Adults need 11 mg a day (men) or 8 mg (women), mostly from meat, shellfish, dairy, eggs, beans and nuts.\n• The upper limit is 40 mg a day. 50 mg or more over several weeks can interfere with copper and cause problems.\n• Lozenges or syrup started early in a cold may shorten it by about 2 days, but that evidence is low certainty. Zinc does little to prevent colds.",
+ s:S_ODS,c:["Vitamin C","Immune system","Magnesium"]}),
+sup({id:'iron',w:8,k:[/\biron\b(?!\s*(companion|man|maiden|gym|will))|\bferritin|\ban(a)?emi|\bhaemoglobin|\bhemoglobin/],
+ a:"**Iron** carries oxygen in your blood. Adults need 8 mg a day, and women aged 19 to 50 need 18 mg. Red meat, poultry, fish, beans, lentils and fortified cereals provide it.\n• The upper limit is 45 mg a day from all sources. Too much causes stomach problems, and very high doses can be life-threatening. Iron overdose is a leading cause of fatal poisoning in young children, so keep pills away from kids.\n• People with hereditary hemochromatosis should avoid iron supplements.\nTired a lot or have heavy periods? Get a blood test before taking iron. Guessing can do harm.",
+ s:S_ODS,c:["Vegan and vegetarian","Do I need vitamin D?","Multivitamins"]}),
+sup({id:'vitc',w:8,k:[/\bvit(amin)?\.?\s?c\b|\bascorbic/],
+ a:"**Vitamin C** is in citrus, peppers, kiwi, broccoli and strawberries. Adults need 90 mg (men) or 75 mg (women) a day, which food usually covers. The upper limit is 2,000 mg a day. More causes diarrhea, nausea and stomach cramps.\n• It doesn't stop most people catching colds. Regular users may get slightly shorter or milder ones.\n• Large doses of antioxidants like vitamins C and E may blunt some training adaptations, so mega-doses aren't a smart gym move.\nIf you have hemochromatosis, avoid high-dose vitamin C.",
+ s:S_ODS,c:["Immune system","Zinc","Are supplements safe?"]}),
+sup({id:'immune',w:6,k:[/\bimmune|\bimmunity|\bcommon cold|\bcatch(ing)? (a )?cold|\bboost.{0,12}immun/],
+ a:"**Immune system**: no supplement reliably prevents colds. Vitamin C pills don't cut your chance of catching one for most people, and zinc lozenges started early may shorten a cold by about 2 days (low certainty). The basics do more: enough sleep, a varied diet, regular movement, washing your hands and any vaccines your doctor recommends.",
+ s:S_ODS,c:["Vitamin C","Zinc","Sleep tips","Training when sick"]}),
+sup({id:'b12',w:8,k:[/\bb.?12\b|\bcobalamin|\bvit(amin)?\.?\s?b\b/],
+ a:"**Vitamin B12** helps make red blood cells and keeps your nerves healthy. Adults need 2.4 mcg a day. It's found in fish, meat, eggs and dairy, and in plant foods only when they're fortified.\n• Vegans (and many vegetarians) need fortified foods or a supplement.\n• Adults over 50 and people taking metformin absorb less.\n• No upper limit has been set, and B12 hasn't been shown to cause harm even at high doses.\nIt won't boost energy if you aren't low, and a blood test can check.",
+ s:S_ODS,c:["Vegan and vegetarian","Iron basics","Multivitamins"]}),
+sup({id:'vegan',w:6,k:[/\bvegan|\bvegetarian|\bplant.?based/],
+ a:"**Vegan or vegetarian lifters** can build muscle fine. Aim for plenty of protein from beans, lentils, tofu, tempeh, soy, seitan, nuts and grains, spread across the day.\nNutrients to plan for: **B12** (plant foods have none unless fortified, so you need fortified foods or a supplement), **iron** and **zinc** (plant sources are less well absorbed), and **calcium** (choose fortified milks or tofu set with calcium). A dietitian or a blood test can show if you're missing anything.",
+ s:S_ODS,c:["B12 for vegans","Iron basics","Protein powder"]}),
+sup({id:'omega3',w:8,k:[/\bomega.?3|\bfish oil|\bepa\b|\bdha\b|\bkrill|\bcod liver/],
+ a:"**Omega-3s** (EPA and DHA) come mainly from oily fish like salmon, sardines, mackerel and herring.\n• Fish is the best-supported source. For healthy people the evidence for fish oil pills is mixed, and the American Heart Association doesn't recommend supplements for heart health unless you're at high risk.\n• The FDA considers up to 5 g a day of EPA plus DHA from supplements safe, but says labels shouldn't recommend more than 2 g a day.\n• High doses can lengthen bleeding time, so tell your doctor if you take blood thinners.\nCommon side effects are fishy burps and an upset stomach.",
+ s:S_ODS,c:["Are supplements safe?","Multivitamins","Vitamin D"]}),
+sup({id:'calcium',w:8,k:[/\bcalcium|\bbone (health|density)/],
+ a:"**Calcium** builds and maintains bones. Adults need 1,000 mg a day (1,200 mg for women over 50 and everyone over 70). Dairy, fortified plant milks, tofu set with calcium and canned fish with bones provide it. Spinach is a poor source, since only about 5% is absorbed.\n• The upper limit is 2,500 mg a day for ages 19 to 50, and 2,000 mg after that.\n• Food first. Supplements can cause gas, bloating and constipation, and very high intakes may cause problems.",
+ s:S_ODS,c:["Vitamin D","Magnesium","Are supplements safe?"]}),
+sup({id:'melatonin',w:8,k:[/\bmelatonin|\bsleep (aid|pill|supplement|gummy|gummies)|\bjet.?lag/],
+ a:"**Melatonin** is a hormone your body makes in the evening. As a supplement it may help with jet lag and shifting a late sleep schedule. For long-term insomnia the evidence isn't strong, and the recommended first treatment is cognitive behavioral therapy for insomnia.\n• Short-term use seems safe for most adults. Side effects are usually mild: headache, dizziness, nausea, sleepiness. Long-term safety isn't well known.\n• Labels can be wrong. In one 2023 test, 22 of 25 melatonin gummies didn't match their label.\n• Ask a doctor first if you're pregnant, breastfeeding, take blood thinners or have epilepsy. Kids should only use it on a doctor's advice.",
+ s:'NIH NCCIH',c:["Sleep tips","Magnesium","Are supplements safe?"]}),
+sup({id:'sleeptips',w:6,k:[/\bsleep (better|tips|hygiene|more|well|schedule|routine)|\bcan'?t sleep|\btrouble sleeping|\bfall(ing)? asleep|\bhow (much|many hours).{0,12}sleep|\bsleeping (badly|poorly)|\bbad sleep|\bpoor sleep/],
+ a:"**Better sleep**: sleep societies recommend at least 7 hours a night for adults, and regularly getting 6 or fewer isn't enough to stay healthy.\n• Keep a regular sleep and wake time, even on weekends.\n• Get daylight in the morning.\n• Keep your room dark, cool and quiet.\n• Have your last coffee earlier, and go easy on late alcohol, which disrupts sleep.\n• Wind down with something calm instead of screens.\nIf you struggle for weeks, talk to a doctor. Cognitive behavioral therapy for insomnia is the recommended first treatment.",
+ s:'AASM and NIH NCCIH',c:["Melatonin","Magnesium","Stress and mood"]}),
+sup({id:'ashwagandha',w:8,k:[/\bashwagandha|\badaptogens?\b|\bwithania/],
+ a:"**Ashwagandha** is an herb sold for stress and sleep. Small studies suggest modest benefits for stress and anxiety (often 500 to 600 mg a day of root extract for 6 to 8 weeks), but the evidence is limited. It seems well tolerated for up to about 3 months, and long-term safety is unknown.\n• There are rare reports of liver injury and thyroid effects.\n• Pregnant or breastfeeding people, and anyone with thyroid or liver problems, hormone-sensitive prostate cancer, or who takes thyroid, diabetes, blood pressure, immune or sedative medicines, should talk to a doctor first.",
+ s:S_ODS,c:["Stress and mood","Melatonin","Are supplements safe?"]}),
+sup({id:'tboost',w:8,k:[/\btest(osterone)? booster|\bt.?boosters?\b|\btribulus|\bdeer antler|\bdhea\b/],
+ a:"Over-the-counter **testosterone boosters** mostly don't deliver. NIH notes that tribulus showed no effect on strength, lean mass or hormones, deer antler velvet has no evidence of benefit (and tested products were often adulterated), and DHEA has no performance benefit and is banned in sport. Some products also contain undeclared ingredients.\nSleep, training, enough food and a healthy weight matter more. If you're worried about your hormone levels, see a doctor.",
+ s:S_ODS,c:["Are supplements safe?","Sleep tips","Ashwagandha"]}),
+sup({id:'fatburner',w:8,k:[/\bfat.?burners?|\bthermogenics?\b|\bweight.?loss (pill|supp\w*)s?|\bdiet pills?|\bslimming (pill|tea)|\bl.?carnitine|\bgarcinia|\bcla\b/],
+ a:"**Fat burners** are mostly caffeine plus herbs with little evidence behind them. No pill replaces a modest calorie deficit, enough protein, lifting and sleep. The FDA has warned about weight-loss and bodybuilding products that secretly contain drugs, and stimulants can raise heart rate and blood pressure. I'd skip them, and see a doctor if weight is a concern.",
+ c:["Fat loss tips","Are supplements safe?","How much caffeine is too much?"]}),
+sup({id:'quality',w:8,k:[/\bsafe supplement|\bsupplements? (safe|quality|brand|label|test\w*|certif\w*|trust\w*|legit|scam|regulat\w*)|\bare supplements (safe|regulated|bad|worth)|\bhow (do i|to|can i) (pick|choose|buy|find).{0,20}supplement|\bnsf\b|\binformed.?(sport|choice)|\bthird.?party|\bbanned substance|\banti.?doping|\bwada\b|\bdrug.?tested/],
+ a:"**Choosing supplements safely**\n• In the US, supplements don't need FDA approval before sale, so companies are responsible for safety and label claims. Rules differ elsewhere.\n• Some products contain more, less or different ingredients than the label says, and 'proprietary blends' hide amounts.\n• Independent seals (like NSF, USP or ConsumerLab) can check what's in the bottle, though they don't guarantee a product is safe or effective. In a drug-tested sport, choose products certified for sport and check with your anti-doping body.\n• 'Natural' doesn't mean safe, and more is not better.\n• Tell your doctor or pharmacist about everything you take.",
+ s:S_ODS,c:["Can supplements interact with medicine?","Creatine","Multivitamins"]}),
+sup({id:'interact',w:8,k:[/\binteract\w*|\bmix(ing)? (supplement|vitamin)|\bcombin\w+ (supplement|vitamin)/],
+ a:"**Supplements can interact with medicines.** For example, vitamin K can reduce the effect of the blood thinner warfarin, and St. John's wort affects many drugs, including some antidepressants and birth control pills. High-dose fish oil and some herbs can also affect bleeding. Taking several supplements at once adds risk.\nTell your doctor or pharmacist about everything you take, and bring the labels. That's the only way to check your own situation.",
+ s:S_ODS,c:["Are supplements safe?","Omega-3","Multivitamins"]}),
+sup({id:'gut',w:6,k:[/\bfib(er|re)\b|\bgut\b|\bprobiotics?\b|\bbloat(ed|ing)?\b|\bdigest\w*/],
+ a:"**Fiber and gut health**: a common target is about 14 g of fiber per 1,000 calories, which works out to roughly 25 g a day for women and 38 g for men, and many people fall short. Beans, oats, fruit, vegetables and whole grains help. Raise fiber gradually and drink water to avoid bloating.\n**Probiotics** work strain by strain, so results from one product don't apply to another. Ongoing stomach trouble is worth a chat with a doctor.",
+ s:'US Dietary Reference Intakes',c:["Hydration tips","Protein basics","Vegan and vegetarian"]}),
+sup({id:'hydration',w:5,k:[/\bwater\b|\bhydrat\w*|\bdehydrat\w*|\bhow much (should i )?drink|\bdrink(ing)? enough/],
+ a:"**Hydration**: drink fluids regularly through the day and with training. EFSA suggests about 2.0 L (women) and 2.5 L (men) of total water a day, which includes the water in food, and more when it's hot or you sweat a lot. Thirst and pale-yellow urine are practical guides. Losing around 2% of body weight in sweat can start to affect performance.",
+ s:'EFSA',c:["Electrolytes","Protein basics","Give me a fun fact"]}),
+sup({id:'activity',w:6,k:[/\bwho (guideline|recommend)|\bphysical activity|\bhow much (exercise|activity|cardio)|\bexercise guideline|\b150 minutes|\bdaily steps|\bhow many steps|\b10,?000 steps|\bsteps (a|per) day|\bstep count/],
+ a:"**How much activity?** WHO guidelines for adults: at least 150 to 300 minutes of moderate aerobic activity a week (or 75 to 150 vigorous), plus muscle-strengthening on 2 or more days. Lifting covers the second part.\nOn steps, a 2022 analysis of 15 studies found more daily steps go with a lower risk of dying early, with the benefit levelling off around 6,000 to 8,000 steps for adults 60 and over and 8,000 to 10,000 for younger adults. Doing more than you do now already helps.",
+ s:'WHO and Lancet Public Health, 2022',c:["Cardio and lifting","Sitting too much","Sleep tips"]}),
+sup({id:'stress',w:6,ser:true,k:[/\bstress(ed|ful)?\b|\banxi(ety|ous)\b|\bmental health|\bmood\b|\bdepress\w*|\bfeel(ing)? (down|low|sad|hopeless|overwhelmed)|\bcalm down|\boverwhelm\w*/],
+ a:"Stress and mood affect sleep, appetite and recovery, and the reverse is true too. Regular exercise, enough sleep, daylight, time with people and slow breathing help many people. None of that replaces support when you need it. If you've felt low or anxious for more than a couple of weeks, talk to a doctor or mental health professional. If you ever feel unsafe, contact your local emergency number or a crisis line (in the US you can call or text 988).",
+ c:["Sleep tips","Health tip","Ashwagandha"]}),
+sup({id:'sun',w:6,k:[/\bsunscreen|\bsun ?burn|\bsun protection|\btanning|\bspf\b/],
+ a:"**Sun protection**: use broad-spectrum SPF 30 or higher on exposed skin, reapply about every 2 hours and after sweating or swimming, and seek shade around midday. Sunlight does make vitamin D, but sun exposure also carries skin cancer risk. If a mole changes shape, color or size, get it checked.",
+ c:["Do I need vitamin D?","Health tip","Hydration tips"]}),
+sup({id:'sitting',w:6,k:[/\bposture|\bsitting\b|\bsedentary|\bdesk job|\bsit (all|too)/],
+ a:"**Sitting a lot**: long unbroken sitting isn't great, so stand up, walk or stretch every so often. Rows, face pulls and other upper-back work can help your posture, and so can varying your position through the day. There's no single perfect posture, and the next one is usually the best. If pain sticks around, see a physiotherapist.",
+ c:["How much activity should I do?","Health tip","Row tips"]}),
+sup({id:'smoking',w:6,k:[/\bsmok(e|ing|er|ers)\b|\bvap(e|ing|es)\b|\bnicotine|\bcigarettes?\b|\bquit smoking/],
+ a:"Smoking and vaping harm your lungs and heart and hurt endurance and recovery. Quitting is one of the best things you can do for your health. It's hard, and support from a doctor, a pharmacist or a quit line makes it easier. Lifting and walking are good allies while you do it.",
+ c:["Health tip","Sleep tips","Stress and mood"]}),
+sup({id:'sickday',w:8,k:[/\b(sick|ill|fever|flu|covid|cough|sore throat|runny nose|stuffy|congest\w*|under the weather)\b.*\b(train|workout|work out|gym|lift|exercise)|\b(train|workout|work out|gym|lift|exercise)\w*\b.*\b(sick|ill|fever|flu|covid|cough|sore throat|runny nose|stuffy|congest\w*|under the weather|a cold)\b/],
+ a:"**Training when sick**: a common rule of thumb is that symptoms only above the neck (a mild stuffy nose, say) may be fine for a lighter session if you feel up to it. With a fever, chest symptoms, body aches or real fatigue, rest instead. Ease back in with lighter weights, and see a doctor if symptoms last or get worse.",
+ c:["Immune system","Sleep tips","Do I need rest days?"]}),
+sup({id:'pet',w:9,k:[/\bpet (you|chalk|the cat)\b|\bpurr\b|\bscratch (your|his|the)|\bgood (cat|kitty|boy)\b|\bpspsps|\bkitty\b|\bgive (you|chalk) (a )?(treat|cuddle|hug)|\bhug\b|\bcuddle/],a:null,c:null}),
+sup({id:'quiz',w:9,k:[/\bquiz|\btrivia|\btest me|\bmyth or fact|\bmyths?\b|\btrue or false|\bchallenge me/],a:null,c:null}),
+sup({id:'htip',w:9,k:[/\bhealth\w* (tip|hint|advice|habit|fact)s?|\bwellness (tip|advice)|\brandom tip|\bgive me a tip|\btip of the day|\bdaily tip|\banother (health )?tip|\bany tips\b|\bhealth tips?\b/],a:null,c:null}),
+sup({id:'topics',w:9,k:[/^topics?$|\btopics\b|\bmenu\b|\bbrowse\b|\bwhat (else )?can i ask|\bshow me (what|some) topics/],a:null,c:null}),
+sup({id:'ironc',w:10,k:[/\biron companion/],a:"**Iron Companion** is the name of the feature, and I'm Chalk, the gym cat who lives in it. I share facts and tips, answer training and health-basics questions, and react to your workouts. Tap me, drag me out of the way, or change my look and personality from the gear icon in this chat.",c:["What can you do?","Topics","Quiz me"]})
+);
+
+/* ---------- random health tips (bubbles, chat, finish note) ---------- */
+/* t: sleep | move | eat | mind | body | supp */
+K.health=[
+{t:'sleep',x:"Adults should aim for at least 7 hours of sleep a night. Six or fewer isn't enough to stay healthy."},
+{t:'sleep',x:"A regular sleep and wake time, even on weekends, makes sleep easier."},
+{t:'sleep',x:"A dark, cool, quiet bedroom helps most people sleep better."},
+{t:'sleep',x:"Caffeine can linger for hours. If your sleep is off, try moving your last coffee earlier."},
+{t:'sleep',x:"Morning daylight helps set your body clock. A short walk outside counts."},
+{t:'sleep',x:"Alcohol can make you drowsy but it disrupts sleep. Go easy, especially close to bedtime."},
+{t:'sleep',x:"Wind down before bed with something calm. A bright screen right up to lights-out makes that harder."},
+{t:'move',x:"WHO suggests adults get at least 150 to 300 minutes of moderate activity a week, plus strength work on 2 or more days. You're already on the second part."},
+{t:'move',x:"Break up long sitting with a minute or two of moving around. Small breaks add up."},
+{t:'move',x:"Walking is underrated. In large studies, more daily steps go with a lower risk of dying early."},
+{t:'move',x:"Take the stairs, walk while you're on the phone. Small bits of movement add up."},
+{t:'move',x:"A light walk on a rest day keeps you moving without hammering your muscles."},
+{t:'eat',x:"Fruit and vegetables bring fiber, vitamins and minerals. Variety matters more than any one 'superfood'."},
+{t:'eat',x:"Many adults eat less fiber than recommended, about 25 g a day for women and 38 g for men. Beans, oats, fruit, veg and whole grains help."},
+{t:'eat',x:"Drink water through the day. Thirst and pale-yellow urine are good guides."},
+{t:'eat',x:"Oily fish like salmon, sardines and mackerel are good sources of omega-3s."},
+{t:'eat',x:"Hit your daily protein total first. The exact timing matters much less."},
+{t:'eat',x:"Food first: most people get what they need from a varied diet. Pills fill gaps, they don't replace meals."},
+{t:'eat',x:"Calcium comes from more than milk: yogurt, cheese, fortified plant milks, tofu set with calcium and canned fish with bones."},
+{t:'eat',x:"Iron from plants is easier to absorb when you eat it with vitamin C, like peppers or citrus."},
+{t:'eat',x:"Check the caffeine in your pre-workout, coffee and energy drinks. It adds up fast. The FDA cites 400 mg a day as an upper limit for most healthy adults."},
+{t:'mind',x:"Stress shows up in your sleep and recovery. A short walk or a few slow breaths can take the edge off."},
+{t:'mind',x:"Feeling low or anxious for weeks is worth mentioning to a doctor. Asking for help is a strong move."},
+{t:'mind',x:"A day off is part of the plan. Recovery is where you adapt."},
+{t:'body',x:"Wear sunscreen, SPF 30 or higher and broad spectrum, when you train outdoors."},
+{t:'body',x:"Brush twice a day with fluoride toothpaste. Yes, even on leg day."},
+{t:'body',x:"Wash your hands after the gym and wipe down shared equipment."},
+{t:'body',x:"Keep your headphone volume low enough that you could still hear someone talking next to you."},
+{t:'body',x:"Shoes that fit and dry socks save you from blisters."},
+{t:'body',x:"Dull muscle burn is normal. Sharp or joint pain is not, so don't push through it."},
+{t:'body',x:"If you feel dizzy, faint or get chest pain while exercising, stop and get medical help."},
+{t:'body',x:"If you have a fever or feel properly ill, rest. A mild stuffy nose is your call."},
+{t:'body',x:"New to exercise, or have a health condition? A quick check-in with your doctor before ramping up is smart."},
+{t:'supp',x:"Supplements can interact with medicines. Tell your doctor or pharmacist about everything you take."},
+{t:'supp',x:"'Natural' doesn't mean safe. Some herbal products can harm the liver."},
+{t:'supp',x:"More isn't better with vitamins. Each has an upper limit, and fortified foods count toward it."},
+{t:'supp',x:"In the US, supplements aren't approved by the FDA before sale, so choosing tested products matters."},
+{t:'supp',x:"Creatine monohydrate is among the most researched sports supplements. Plain and cheap beats fancy."},
+{t:'supp',x:"Vitamin D needs vary. Only a blood test shows if you're low, and the adult upper limit is 100 mcg (4,000 IU) a day."},
+{t:'supp',x:"Melatonin gummies often don't match their label. One test found 22 of 25 were off."},
+{t:'supp',x:"B12 isn't found naturally in plant foods, so vegans need fortified foods or a supplement."},
+{t:'supp',x:"Don't give supplements to children unless a doctor recommends them."},
+{t:'supp',x:"Don't take iron 'just in case'. Too much is harmful, and a blood test shows if you need it."},
+{t:'supp',x:"Magnesium supplements above 350 mg a day can cause diarrhea. Magnesium from food doesn't count toward that limit."},
+{t:'supp',x:"A third-party seal like NSF or USP on a supplement isn't a guarantee, but it's a good start."}
+];
+['sarcastic','hype','chill'].forEach((p,i)=>{
+  K.lead[p].health=[["Free health advice: ","Unsolicited health tip: ","Your body asked me to pass this on: ","Health tip: "],["Health boost! ","Look after the machine: ","Health tip: "],["A gentle health tip: ","Health reminder: ","Something for your body: "]][i];
+});
+
+/* ---------- personality voice for the new interactions ---------- */
+const V={
+ sarcastic:{
+  poke:["Hey. Personal space.","I'm working. Mostly napping, but working.","Poke me again and I start billing you.","Yes, I'm real. Yes, I'm judging your form.","That tickles. Stop. Actually, don't.","I'll allow it. Once."],
+  poke8:"Okay, that's a lot of poking. Ask me something, or I'm going back to sleep.",
+  pet:["Purr. Fine. This is acceptable. Don't tell anyone.","*purrs aggressively* You didn't see that.","Mm. Higher. A little left. There.","Allowed. Treats are also accepted."],
+  qok:["Correct. Don't let it go to your head.","Right. I'm almost impressed.","Yes. Look at you, knowing things."],
+  qno:["Nope.","Close, but no.","Wrong, but I admire the confidence."],
+  qend:["Zero out of five would be a bold strategy. Try again, I believe in you, sort of.","A decent start. The cat is neither impressed nor disappointed.","Solid. I'd let you in the gym.","Perfect score. I'm being nice and not saying I'm proud."],
+  quizIntro:"Myth or fact. Five questions, and no pressure. I'm only judging a little."
+ },
+ hype:{
+  poke:["Boop! Let's go!","You poked the champ!","Energy up! Hit me with a question!","High five!","I'm ready! Are you?"],
+  poke8:"That's a lot of boops, champ! Now ask me something!",
+  pet:["Purr purr! Best day ever!","You're the best, champ!","Yes! More scratches, then more reps!","Purrrr! Let's go get a workout in!"],
+  qok:["YES! Nailed it!","Correct! Big brain energy!","Boom! Right answer!"],
+  qno:["Not quite, champ! Now you know.","So close! Next one's yours!","Missed that one, but learning counts!"],
+  qend:["Every champ starts somewhere. Run it back!","Nice effort! Keep going!","Great round, champ! Almost perfect!","FIVE OUT OF FIVE! Absolute legend!"],
+  quizIntro:"Quiz time, champ! Five myth-or-fact questions. Let's go!"
+ },
+ chill:{
+  poke:["Hey. Nice to see you.","Mm. A gentle poke. Appreciated.","Purr.","No rush. I'm here.","Hello again."],
+  poke8:"That's plenty of poking. Want to ask me something?",
+  pet:["Purr. That's nice.","Mm. Thank you. I needed that.","Purrrr. Easy does it.","That's lovely."],
+  qok:["Right.","Good one.","Yes, that's correct."],
+  qno:["Not quite.","Close. Here's the story.","Not that one, but it's a good one to learn."],
+  qend:["Good start. We can try again whenever.","Nice work. You know some things.","Really good round.","A perfect score. Quietly impressive."],
+  quizIntro:"Myth or fact. Five questions, whenever you're ready."
+ }
+};
+['sarcastic','hype','chill'].forEach(p=>Object.assign(K.voice[p],V[p]));
+
+/* ---------- myth or fact quiz ---------- */
+K.quiz=[
+{q:"Vitamin B12 is found naturally in most plant foods.",a:false,e:"B12 comes from animal foods. Plant foods only have it when they're fortified, which is why vegans need fortified foods or a supplement.",s:S_ODS},
+{q:"Creatine monohydrate is the most studied form of creatine.",a:true,e:"Fancier forms haven't been shown to beat plain monohydrate.",s:S_ODS},
+{q:"Vitamin C pills stop most people from catching colds.",a:false,e:"For most people they don't reduce the chance of catching a cold. Regular users may get slightly shorter or milder ones.",s:S_ODS},
+{q:"In the US, supplements need FDA approval before they go on sale.",a:false,e:"Companies are responsible for safety and label claims. The FDA acts after a product is already on the market.",s:S_ODS},
+{q:"Adults should aim for at least 7 hours of sleep a night.",a:true,e:"Sleep societies say seven or more hours, and six or fewer isn't enough to stay healthy.",s:'AASM and Sleep Research Society'},
+{q:"UVB sunlight, which your skin uses to make vitamin D, passes through window glass.",a:false,e:"UVB doesn't pass through glass, so sitting by a sunny window won't make vitamin D.",s:S_ODS},
+{q:"Taking more of a vitamin is always better.",a:false,e:"Every nutrient has an upper limit, fortified foods count toward your total, and high doses cause side effects.",s:S_ODS},
+{q:"A kitchen spoon is a safe way to measure pure caffeine powder.",a:false,e:"Less than half a teaspoon of pure powder can reach toxic levels. It's very easy to overdose.",s:'FDA'},
+{q:"Beta-alanine can cause a temporary tingling feeling on your skin.",a:true,e:"It's a common side effect, and smaller split doses reduce it.",s:S_ODS},
+{q:"Beetroot juice can turn your urine pink or red.",a:true,e:"It looks alarming, but it's harmless.",s:S_ODS},
+{q:"Iron supplements are a good idea for everyone.",a:false,e:"Too much iron is harmful, and people with hemochromatosis should avoid it. A blood test shows who actually needs it.",s:S_ODS},
+{q:"Muscles can push as well as pull.",a:false,e:"Muscles only pull. Every push is muscles pulling on bones around a joint.",s:''},
+{q:"You can burn belly fat by doing lots of crunches.",a:false,e:"You can't choose where you lose fat. Crunches build the muscle underneath, but fat comes off across the whole body.",s:''},
+{q:"The gluteus maximus is the largest muscle in the human body.",a:true,e:"Your glutes are three muscles, and the maximus is the biggest.",s:''},
+{q:"The 'anabolic window' closes about 30 minutes after you train.",a:false,e:"The window is much wider than gym myth says. Your total protein across the day matters more than the exact minute.",s:''},
+{q:"Muscle soreness is a reliable sign of a good workout.",a:false,e:"Soreness fades as you adapt, and you can grow without being sore.",s:''},
+{q:"Higher reps (15 to 30) can build muscle if sets get close to failure.",a:true,e:"Muscle growth works across a wide rep range when sets are taken close to failure.",s:''},
+{q:"WHO guidelines say adults should do muscle-strengthening on 2 or more days a week.",a:true,e:"They also suggest 150 to 300 minutes of moderate aerobic activity a week.",s:'WHO'},
+{q:"Every melatonin supplement contains exactly what the label says.",a:false,e:"In one 2023 test, 22 of 25 melatonin gummies were inaccurately labeled, and one had none at all.",s:'NIH NCCIH'},
+{q:"Magnesium from food counts toward the 350 mg upper limit for supplements.",a:false,e:"That limit covers magnesium from supplements and medicines only, not food.",s:S_ODS},
+{q:"Tendons connect muscle to bone.",a:true,e:"Ligaments are the ones that connect bone to bone.",s:''},
+{q:"Spinach is an excellent source of absorbable calcium.",a:false,e:"Spinach has calcium, but only about 5% is absorbed because of oxalic acid. Dairy, fortified plant milks and tofu set with calcium do better.",s:S_ODS},
+{q:"Taking zinc above the upper limit for weeks can cause low copper.",a:true,e:"50 mg or more for several weeks can interfere with copper absorption. The adult upper limit is 40 mg a day.",s:S_ODS},
+{q:"Alcohol helps you recover after training.",a:false,e:"Heavy drinking gets in the way of sleep and recovery.",s:''},
+{q:"You must stretch to build muscle.",a:false,e:"Stretching and mobility help you reach positions, but they aren't required for growth. Lifting through a full range of motion helps too.",s:''},
+{q:"Strength training will make most women bulky by accident.",a:false,e:"Gaining large amounts of muscle takes years of hard training and eating.",s:''},
+{q:"You need exactly 8 glasses of water a day.",a:false,e:"Needs vary with size, heat and activity. Thirst and pale-yellow urine are practical guides, and food counts toward your total water.",s:'EFSA'},
+{q:"Supplements can interact with prescription medicines.",a:true,e:"For example, vitamin K can weaken warfarin, and St. John's wort affects many drugs. Tell your doctor or pharmacist about everything you take.",s:S_ODS},
+{q:"Protein at typical athlete intakes (up to about 2 g per kg) is a known danger to healthy kidneys.",a:false,e:"NIH reports no safety concerns for healthy people at those intakes. If you have kidney disease, check with a doctor first.",s:S_ODS},
+{q:"The adult upper limit for vitamin D is 100 mcg (4,000 IU) a day.",a:true,e:"Too much from supplements can raise blood calcium and make you ill.",s:S_ODS},
+{q:"Your hamstrings are a single muscle.",a:false,e:"They're a group of three muscles at the back of your thigh.",s:''},
+{q:"Your biceps only bend your elbow.",a:false,e:"They also turn your palm to face up.",s:''}
+];
+
+/* ---------- topic menu ---------- */
+K.topics=[
+ {id:'supp',l:'Supplements',items:["Creatine","Caffeine","Pre-workout supplements","Protein powder","BCAAs","Beta-alanine","Fat burners","Are supplements safe?"]},
+ {id:'vit',l:'Vitamins and minerals',items:["Vitamin D","Vitamin C","B12 for vegans","Iron basics","Magnesium","Zinc","Calcium","Omega-3","Multivitamins"]},
+ {id:'sleep',l:'Sleep and stress',items:["Sleep tips","Melatonin","Ashwagandha","Stress and mood","Alcohol and recovery"]},
+ {id:'food',l:'Nutrition',items:["Protein basics","Calories to build muscle","Carbs","Hydration tips","Fiber and gut health","Electrolytes","Fat loss tips","Vegan and vegetarian"]},
+ {id:'health',l:'Health habits',items:["Health tip","How much activity should I do?","Sunscreen","Sitting too much","Training when sick","Quitting smoking","Immune system"]},
+ {id:'train',l:'Training',items:["Squat form tips","Bench press tips","How many sets per week?","Best split for 3 days","What is a deload?","Why am I stuck?"]},
+ {id:'anat',l:'Muscles',items:["What do lats do?","What do glutes do?","Muscles in the shoulder","Hamstring exercises"]},
+ {id:'play',l:'Just for fun',items:["Quiz me","Give me a fun fact","Tell me a joke","Pet Chalk"]}
+];
+
+/* ---------- safety additions ---------- */
+const SUPPW=/\b(supplements?|vitamins?|creatine|caffeine|pre.?workout|magnesium|zinc|iron|melatonin|ashwagandha|omega.?3|fish oil|whey|protein (powder|shake)|bcaas?|st\.? john|fat burners?|energy drinks?|calcium|b12|multivit\w*|herbal|herbs?)\b/i;
+const PREG=/\b(pregnan\w*|breastfe\w*|nursing|lactat\w*|trying to conceive|expecting a baby)\b/i;
+const COND=/\b(medication|medicine|meds|prescri\w*|blood thinners?|warfarin|statins?|antidepress\w*|ssri|insulin|metformin|thyroid|kidney|liver|diabet\w*|blood pressure|hypertens\w*|epilep\w*|seizures?|cancer|chemo\w*|transplant|anticoag\w*|heart (condition|problem|disease)|eating disorder)\b/i;
+const PERS=/\b(i have|i've (got|been)|i take|taking|i'?m on|i am on|my (kidneys?|liver|heart|thyroid|doctor|blood|medications?|meds|diabetes|condition)|prescribed|diagnos\w*|history of|i was told)\b/i;
+const MINOR=/\b((i'?m|i am|im)\s*(1[0-7]|[89])\b|\b1[0-7]\s*(yo|y\/o|years?[- ]old)\b|teen\w*|under 18|underage|minor|my (kid|son|daughter|child|children|boy|girl|toddler|baby)|toddlers?|infants?|newborns?|preteens?|tweens?|kids|children|high school|middle school)\b/i;
+Object.assign(K.safety,{
+ overdose:{k:/overdos\w*|took too (much|many)|swallowed (a lot|too|the whole|a whole)|poison(ed|ing)\b|accidentally (took|swallowed|ate)/i,
+  a:"If someone has taken too much of a medicine or supplement, call your local emergency number or poison control right away, and don't wait for symptoms (112 in the EU, 911 in the US; in the US you can also call Poison Help at 1-800-222-1222). Have the product label handy."},
+ kidsupp:{k:{test:l=>MINOR.test(l)&&SUPPW.test(l)},
+  a:"For anyone under 18, supplements should only be used if a doctor, pharmacist or dietitian recommends them, because dosing and safety are different for growing bodies. Energy drinks and caffeine are best avoided, and the American Academy of Pediatrics advises against energy drinks for children and teens. At this age, food, sleep and good technique do most of the work, and I'm happy to talk about those."},
+ suppmed:{k:{test:l=>SUPPW.test(l)&&(PREG.test(l)||(COND.test(l)&&PERS.test(l)))},
+  a:"That's one for your doctor or pharmacist, because the details really matter. Supplements can interact with medicines (for example, vitamin K can weaken warfarin, and St. John's wort affects many drugs), and pregnancy, breastfeeding, and kidney, liver, heart or thyroid conditions change what's safe. Bring the product label and tell them everything you take."},
+ dx:{k:{test:l=>/\b(do i have|could i have|could i be|am i (low|deficient|lacking|missing)|do i lack)\b.{0,40}\b(deficien\w*|an(a)?emi\w*|low|vitamin|iron|b12|thyroid|hormone|magnesium|zinc)/.test(l)||/\b(deficien\w*|an(a)?emi\w*)\b.{0,30}\b(test|check|do i have)|\b(always|constantly|all the time) (tired|exhausted)\b.{0,40}\b(vitamin|iron|deficien\w*|b12|thyroid)|\b(hair loss|hair fall|brittle nails)\b.{0,40}\b(vitamin|iron|deficien\w*)/.test(l)},
+  a:"I can't tell whether you're low in something, and guessing can lead you to take things you don't need. Tiredness, hair changes and cramps all have lots of possible causes. A doctor can order a blood test and look at the whole picture. It helps to note your symptoms, your diet and anything you take before you go."}
+});
+K.safety.peds.k=/steroid|\bsarms?\b|trenbolone|\btren\b|anavar|dianabol|clenbuterol|\bclen\b|\bdnp\b|\bhgh\b|growth hormone|peptide|prohormone|ephedr\w*|\btrt\b|testosterone (cycle|injection|shot)|\bcycle\b.*\b(test|tren|deca)|stack(ing)? (with|a) (test|anabolic)|performance.?enhanc/i;
+K.safety.peds.a="I can't help with steroids, SARMs, DNP, ephedra or other performance-enhancing or dangerous drugs. They carry real health risks and need a doctor's oversight. If you want to push natural progress, I'm happy to talk training, food, sleep and the supplements that are actually well studied.";
+K.safetyOrder=['harm','overdose','emergency','peds','diet','kidsupp','suppmed','dx','injury'];
+
+/* ---------- chips ---------- */
+Object.assign(K.chips,{
+ base:["Give me a fun fact","Health tip","Quiz me","What should I train today?","Is creatine worth it?","How many sets per week?","Do I need vitamin D?","Squat form tips","Best split for 3 days","How is my progress?","How long should I rest?","Sleep tips"],
+ home:["What should I train today?","Health tip","Quiz me","Give me a fun fact"],
+ workout:["Squat form tips","Bench press tips","How long should I rest?","Is creatine worth it?"],
+ rt:["Best split for 3 days","Push pull legs?","Beginner plan","Health tip"],
+ body:["What do lats do?","How do I train glutes?","Muscles in the shoulder","Quiz me"],
+ prog:["How is my progress?","Why am I stuck?","Sleep tips","Health tip"],
+ hist:["How is my progress?","Why am I stuck?","Do I need rest days?","Health tip"],
+ rest:["Give me a fun fact","Health tip","Protein basics","Quiz me"]
+});
+})(PETKB);
+
 /* Iron Companion: Chalk the gym cat. Floating button, speech bubbles, chat, settings. */
 const PET=(()=>{
 const K=PETKB,LS='repz.pet.v1',AIK='repz.ai.v1',FS=64;
@@ -1981,7 +2295,7 @@ const q=id=>document.getElementById(id);
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const DEF={on:true,freq:'normal',pers:'sarcastic',fur:'midnight',hood:'violet',hp:true,gl:false,side:'r',y:0,day:'',intro:0,mil:0,vm:0,seen:[],chat:[]};
+const DEF={on:true,freq:'normal',pers:'sarcastic',fur:'midnight',hood:'violet',hp:true,gl:false,side:'r',y:0,day:'',intro:0,mil:0,vm:0,seen:[],chat:[],ht:true,qs:[],qb:0};
 let P=loadP();
 function loadP(){
   let o=null;try{o=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
@@ -1992,7 +2306,8 @@ function loadP(){
   if(!['off','rare','normal'].includes(p.freq))p.freq='normal';
   if(p.side!=='l'&&p.side!=='r')p.side='r';
   p.y=clamp(+p.y||0,0,1);p.on=p.on!==false;p.hp=p.hp!==false;p.gl=!!p.gl;
-  p.seen=Array.isArray(p.seen)?p.seen.slice(-60):[];
+  p.seen=Array.isArray(p.seen)?p.seen.slice(-80):[];
+  p.ht=p.ht!==false;p.qs=Array.isArray(p.qs)?p.qs.filter(n=>Number.isInteger(n)).slice(-40):[];p.qb=clamp(Math.round(+p.qb||0),0,5);
   p.chat=Array.isArray(p.chat)?p.chat.filter(m=>m&&typeof m.t==='string'&&(m.r==='u'||m.r==='c')).slice(-40):[];
   return p;
 }
@@ -2000,7 +2315,7 @@ function saveP(){try{localStorage.setItem(LS,JSON.stringify(P));}catch(e){}}
 function aiCfg(){try{const o=JSON.parse(localStorage.getItem(AIK)||'null');return o&&typeof o.k==='string'&&o.k.length>=20?o:null;}catch(e){return null;}}
 const V=()=>K.voice[P.pers];
 const mkCat=x=>catSVG(Object.assign({fur:P.fur,hood:P.hood,hp:P.hp,gl:P.gl},x||{}));
-const fmtMsg=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const fmtMsg=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^\^(.+?)\^\^/g,'<small class="src">$1</small>').replace(/\n/g,'<br>');
 const IC={
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3h0a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h0a1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v0a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
@@ -2067,13 +2382,23 @@ function factText(types,commit){
   const pool=K.facts.map((f,i)=>({f,i})).filter(o=>types.includes(o.f.t));
   let fresh=pool.filter(o=>!P.seen.includes(o.i));
   if(!fresh.length){P.seen=P.seen.filter(i=>!pool.some(o=>o.i===i));fresh=pool;}
-  const o=pick(fresh);if(commit!==false){P.seen.push(o.i);P.seen=P.seen.slice(-60);saveP();}
+  const o=pick(fresh);if(commit!==false){P.seen.push(o.i);P.seen=P.seen.slice(-80);saveP();}
   const kind=o.f.t==='tip'?'tip':o.f.t==='fun'?'fun':'fact';
   const L=K.lead[P.pers][kind];let lead=pick(L);
   if(kind==='tip'&&/tip:/i.test(o.f.x))lead='';
   return lead+o.f.x;
 }
+function healthText(types,commit,plain){
+  const pool=K.health.map((f,i)=>({f,i:'h'+i})).filter(o=>!types||types.includes(o.f.t));
+  let fresh=pool.filter(o=>!P.seen.includes(o.i));
+  if(!fresh.length){P.seen=P.seen.filter(i=>!pool.some(o=>o.i===i));fresh=pool;}
+  const o=pick(fresh);if(commit!==false){P.seen.push(o.i);P.seen=P.seen.slice(-80);saveP();}
+  return plain?o.f.x:pick(K.lead[P.pers].health)+o.f.x;
+}
+const HC={home:[.3],prog:[.3,['sleep','move','mind']],hist:[.3,['sleep','move','mind','eat']],rest:[.2,['eat','body','move']],workout:[.12,['body','eat']],rt:[.25],body:[.2,['body','move']]};
 function contextual(c){
+  const hc=HC[c]||[.25];
+  if(P.ht&&Math.random()<hc[0])return{t:healthText(hc[1]),m:'happy',kind:'health'};
   const r=Math.random(),pool=K.ctx[c]&&K.ctx[c][P.pers];
   if(c==='rest')return{t:factText(['anat','sci','rec','nut','fun']),m:'wow'};
   if(c==='workout'){const d=r<.4?dataLine(c):null;if(d)return{t:d};return r<.8?{t:factText(['tip','sci'])}:{t:pick(V().mot)};}
@@ -2095,12 +2420,12 @@ function build(){
   +'<div id="petb" class="petb" hidden role="status" aria-live="polite"><div class="bx" tabindex="0" role="button" aria-label="Open chat"><span class="nm">Chalk</span><span class="tx"></span></div><button class="pbx" type="button" aria-label="Dismiss">'+IC.x+'</button></div>'
   +'<div id="petc" class="petc" hidden><button class="pcs" type="button" aria-label="Close chat" tabindex="-1"></button>'
   +'<section class="pcp" role="dialog" aria-modal="true" aria-labelledby="pc-t" tabindex="-1">'
-    +'<header class="pch"><div class="pav" id="pc-av"></div><div class="pct"><h2 id="pc-t">Chalk</h2><p id="pc-s">Iron Companion</p></div>'
+    +'<header class="pch"><button class="pav" id="pc-av" type="button" aria-label="Poke Chalk"></button><div class="pct"><h2 id="pc-t">Chalk</h2><p id="pc-s" aria-live="polite">Iron Companion</p></div>'
     +'<button class="pci" id="pc-gear" type="button" aria-label="Companion settings" aria-pressed="false">'+IC.gear+'</button><button class="pci" id="pc-x" type="button" aria-label="Close chat">'+IC.x+'</button></header>'
     +'<div class="pcb"><div id="pc-log" class="pcl" role="log" aria-live="polite" aria-label="Chat with Chalk"></div><div id="pc-set" class="pcset" hidden></div></div>'
     +'<div id="pc-chips" class="pcc" aria-label="Suggested questions"></div>'
     +'<form id="pc-form" class="pcf" autocomplete="off"><input id="pc-in" type="text" enterkeyhint="send" maxlength="240" placeholder="Ask Chalk anything" aria-label="Your question" autocomplete="off" autocapitalize="sentences"><button type="submit" aria-label="Send">'+IC.send+'</button></form>'
-    +'<p class="pcn" id="pc-n">General fitness info, not medical advice.</p>'
+    +'<p class="pcn" id="pc-n">General health and fitness info, not medical advice.</p>'
   +'</section></div>';
   document.body.appendChild(root);
   fab=q('pet');fabBust=fab.querySelector('.bust');bub=q('petb');chat=q('petc');panel=chat.querySelector('.pcp');
@@ -2174,7 +2499,7 @@ function show(text,o){
   requestAnimationFrame(()=>bub.classList.add('on'));
   mood(fab,o.mood||'happy',Math.min(2600,text.length*40));
   clearTimeout(bT);bT=setTimeout(hideBubble,o.ttl||clamp(4200+text.length*55,5200,12000));
-  lastBub=Date.now();cur={text};
+  lastBub=Date.now();cur={text,kind:o.kind||''};
   return true;
 }
 function hideBubble(){
@@ -2192,7 +2517,7 @@ function randomEvent(){
   const cap=P.freq==='rare'?4:12;
   if(sess>=cap||!canSpeak())return false;
   const c=contextual(ctx());sess++;
-  return show(c.t,{mood:c.m||'smug'});
+  return show(c.t,{mood:c.m||'smug',kind:c.kind});
 }
 function loop(){
   clearTimeout(rT);
@@ -2205,7 +2530,7 @@ function onTab(t,prev){
   if(!P.on||!AUTO||t===prev)return;
   const c=ctx(),p=P.freq==='rare'?.14:.3;
   if(P.freq==='off'||Math.random()>p||Date.now()-lastBub<45000)return;
-  setTimeout(()=>{if(canSpeak())show(contextual(c).t,{mood:'smug'});},900);
+  setTimeout(()=>{if(canSpeak()){const x=contextual(c);show(x.t,{mood:x.m||'smug',kind:x.kind});}},900);
 }
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function greeting(){
@@ -2229,14 +2554,17 @@ function daily(){
 
 /* ---------- chat ---------- */
 function push(r,t){P.chat.push({r,t,ts:Date.now()});P.chat=P.chat.slice(-40);saveP();addMsg(P.chat[P.chat.length-1]);}
-function addMsg(m){
+function addMsg(m,still){
   const d=document.createElement('div');d.className='pm '+(m.r==='u'?'u':'c');
   d.innerHTML=m.r==='u'?esc(m.t):fmtMsg(m.t);
   const ty=logEl.querySelector('.typ');if(ty)logEl.insertBefore(d,ty);else logEl.appendChild(d);
-  scrollLog();
+  if(still)return;
+  /* a long answer scrolls to its first line, so you read it from the top */
+  if(m.r==='c'&&d.offsetHeight>logEl.clientHeight*.6)logEl.scrollTo({top:Math.max(0,d.getBoundingClientRect().top-logEl.getBoundingClientRect().top+logEl.scrollTop-10),behavior:RM()?'auto':'smooth'});
+  else scrollLog();
 }
 function scrollLog(){logEl.scrollTo({top:logEl.scrollHeight,behavior:RM()?'auto':'smooth'});}
-function renderLog(){logEl.innerHTML='';P.chat.forEach(addMsg);logEl.scrollTop=logEl.scrollHeight;}
+function renderLog(){logEl.innerHTML='';P.chat.forEach(m=>addMsg(m,true));logEl.scrollTop=logEl.scrollHeight;}
 function typing(on){
   let t=logEl.querySelector('.typ');
   if(on&&!t){t=document.createElement('div');t.className='pm c typ';t.setAttribute('aria-label','Chalk is typing');t.innerHTML='<i></i><i></i><i></i>';logEl.appendChild(t);scrollLog();}
@@ -2248,10 +2576,73 @@ function ctxChips(){
   while(base.length<4&&ex.length)base.push(ex.splice(Math.floor(Math.random()*ex.length),1)[0]);
   return base.slice(0,4);
 }
-function setChips(list){
+function setChips(list,nopin,wrap){
   chipsEl.innerHTML='';
-  (list||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='pchip';b.textContent=typeof c==='string'?c:c.l;b.addEventListener('click',()=>{if(c.fn){c.fn();}else ask(typeof c==='string'?c:c.l);});chipsEl.appendChild(b);});
-  chipsEl.hidden=!(list&&list.length);
+  const items=(list||[]).slice();
+  if(!nopin&&items.length)items.unshift({l:'Topics',fn:showTopics,cls:'ptop'});
+  items.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='pchip'+(c.cls?' '+c.cls:'');b.textContent=typeof c==='string'?c:c.l;b.addEventListener('click',()=>{if(c.fn){c.fn();}else ask(typeof c==='string'?c:c.l);});chipsEl.appendChild(b);});
+  chipsEl.classList.toggle('wrap',!!wrap);chipsEl.scrollLeft=0;chipsEl.scrollTop=0;
+  chipsEl.hidden=!items.length;
+  requestAnimationFrame(chipFade);
+}
+function chipFade(){const c=chipsEl;c.classList.toggle('ov',c.classList.contains('wrap')&&c.scrollHeight>c.clientHeight+2&&c.scrollTop+c.clientHeight<c.scrollHeight-4);}
+function topicChips(){return K.topics.map(t=>({l:t.l,fn:()=>showTopic(t.id)}));}
+function showTopics(){if(setOpen)showSettings(false);QZ=null;setChips(topicChips(),true,true);}
+function showTopic(id){
+  const t=K.topics.find(x=>x.id===id);if(!t)return;
+  setChips(t.items.concat([{l:'All topics',fn:showTopics,cls:'ptop'}]),true,true);
+}
+/* ---------- myth or fact quiz ---------- */
+let QZ=null,pokes=0;
+function qzStart(intro){
+  if(busy)return;
+  if(setOpen)showSettings(false);
+  const ids=K.quiz.map((x,i)=>i);let fresh=ids.filter(i=>!P.qs.includes(i));
+  if(fresh.length<5){P.qs=[];fresh=ids;}
+  fresh.sort(()=>Math.random()-.5);
+  QZ={ids:fresh.slice(0,5),i:0,score:0};
+  if(intro!==false)push('c',V().quizIntro);
+  qzNext();
+}
+function qzNext(){
+  if(!QZ)return;
+  const it=K.quiz[QZ.ids[QZ.i]];
+  push('c','**Question '+(QZ.i+1)+' of 5**\n'+it.q);
+  setChips([{l:'True',fn:()=>qzAnswer(true),cls:'qa'},{l:'False',fn:()=>qzAnswer(false),cls:'qa'},{l:'Stop quiz',fn:qzStop}],true);
+}
+function qzAnswer(v){
+  if(!QZ||busy)return;
+  const it=K.quiz[QZ.ids[QZ.i]],good=v===it.a;
+  busy=true;setChips([],true);push('u',v?'True':'False');typing(true);
+  if(good)QZ.score++;
+  P.qs.push(QZ.ids[QZ.i]);P.qs=P.qs.slice(-40);saveP();
+  setTimeout(()=>{
+    typing(false);
+    push('c',(good?pick(V().qok):pick(V().qno))+' '+(it.a?'True':'False')+': '+it.e+(it.s?'\n^^Source: '+it.s+'^^':''));
+    mood(q('pc-av'),good?'happy':'smug',1200);busy=false;
+    if(!QZ)return;
+    QZ.i++;
+    if(QZ.i<5)setChips([{l:'Next question',fn:qzNext,cls:'qa'},{l:'Stop quiz',fn:qzStop}],true);
+    else{busy=true;typing(true);setTimeout(()=>{typing(false);busy=false;if(QZ)qzEnd();},1100);}
+  },650);
+}
+function qzEnd(){
+  const sc=QZ.score,L=V().qend,line=sc<=1?L[0]:sc<=3?L[1]:sc===4?L[2]:L[3];
+  let t='**'+sc+' out of 5.** '+line;
+  if(sc>P.qb){if(P.qb>0&&sc>=3)t+='\nNew personal best.';P.qb=sc;saveP();}
+  else if(P.qb)t+='\nYour best so far: '+P.qb+' out of 5.';
+  QZ=null;push('c',t);
+  setChips([{l:'Quiz me again',fn:()=>qzStart(false),cls:'qa'},'Health tip','Is creatine worth it?']);
+}
+function qzStop(){if(!QZ)return;QZ=null;push('c',"Quiz stopped. Ask me anything, or say 'quiz me' when you want another round.");setChips(ctxChips());}
+/* ---------- poking Chalk ---------- */
+function hop(el){const s=el&&el.querySelector('svg.cat');if(!s)return;s.classList.remove('hop');void s.getBoundingClientRect();s.classList.add('hop');clearTimeout(s._h);s._h=setTimeout(()=>s.classList.remove('hop'),700);}
+function poke(el,tx){
+  pokes++;hop(el);mood(el,'happy',1100);
+  if(!tx)return;
+  if(tx._o===undefined)tx._o=tx.textContent;
+  tx.textContent=pokes===8?V().poke8:pick(V().poke);
+  clearTimeout(tx._p);tx._p=setTimeout(()=>{tx.textContent=tx._o;tx._o=undefined;},2800);
 }
 function openChat(opts){
   opts=opts||{};
@@ -2263,10 +2654,10 @@ function openChat(opts){
   fit();renderLog();
   if(seed&&!P.chat.some(m=>m.r==='c'&&m.t===seed))push('c',seed);
   if(!P.chat.length){
-    const g=P.pers==='sarcastic'?"Hey. I'm Chalk, your gym cat. Ask me about technique, muscles, splits, recovery or food. I'll try not to be too smug about it.":P.pers==='hype'?"Hey champ! I'm Chalk. Ask me anything about training, muscles, recovery or food. Let's get stronger!":"Hi, I'm Chalk. Ask me about technique, muscles, splits, recovery or nutrition basics. No rush.";
+    const g=P.pers==='sarcastic'?"Hey. I'm Chalk, your gym cat. Ask me about technique, muscles, splits, recovery, food, supplements or vitamins. I'll try not to be too smug about it.":P.pers==='hype'?"Hey champ! I'm Chalk. Ask me anything about training, recovery, food, supplements or vitamins. Let's get stronger!":"Hi, I'm Chalk. Ask me about technique, muscles, splits, recovery, nutrition, supplements or vitamins. No rush.";
     push('c',g);
   }
-  setChips(ctxChips());
+  setChips(seed&&cur&&cur.kind==='health'?['Another health tip','Quiz me','Sleep tips']:ctxChips());
   requestAnimationFrame(()=>chat.classList.add('on'));
   showSettings(!!opts.settings);
   mood(q('pc-av'),'happy',900);
@@ -2287,14 +2678,14 @@ function fit(){
 }
 async function ask(text){
   text=(text||'').trim();if(!text||busy)return;
-  busy=true;inEl.value='';setChips([]);
+  busy=true;inEl.value='';setChips([]);QZ=null;
   if(setOpen)showSettings(false);
   push('u',text);typing(true);
   const t0=Date.now();
   let r;
   try{r=await reply(text);}catch(e){r={t:"Something tripped me up there. Try asking another way.",c:ctxChips()};}
   const wait=Math.max(0,(r.ai?250:clamp(520+r.t.length*7,600,1500))-(Date.now()-t0));
-  setTimeout(()=>{typing(false);push('c',r.t);setChips(r.c||ctxChips());mood(q('pc-av'),r.serious?'smug':'happy',Math.min(1800,r.t.length*14));busy=false;},wait);
+  setTimeout(()=>{typing(false);push('c',r.t);setChips(r.c||ctxChips(),r.nopin,r.wrap);mood(q('pc-av'),r.serious?'smug':'happy',Math.min(1800,r.t.length*14));busy=false;},wait);
 }
 function flavor(t,serious){
   if(serious||Math.random()>.4)return t;
@@ -2322,13 +2713,14 @@ function findEx(l){
   }
   return null;
 }
-function safetyChips(id){return id==='injury'?['Do I need rest days?','How do I warm up?']:id==='peds'||id==='diet'?['Protein basics','Sleep and recovery']:[];}
+function safetyChips(id){return({injury:['Do I need rest days?','How do I warm up?'],peds:['Protein basics','Sleep and recovery'],diet:['Protein basics','Sleep and recovery'],kidsupp:['Sleep tips','Protein basics'],suppmed:['Are supplements safe?','Can supplements interact with medicine?'],dx:['Do I need vitamin D?','Sleep tips']})[id]||[];}
 async function reply(text){
   const l=norm(text),sf=K.safety;
-  for(const id of['harm','emergency','peds','diet','injury']){if(sf[id].k.test(l))return{t:sf[id].a,c:safetyChips(id),serious:true};}
+  for(const id of(K.safetyOrder||['harm','emergency','peds','diet','injury'])){if(sf[id].k.test(l))return{t:sf[id].a,c:safetyChips(id),serious:true};}
   const d=dataReply(text,l);if(d)return d;
   const cfg=aiCfg();let aiFail=false;
-  if(cfg){const t=await aiAsk(text,cfg);if(t)return{t,c:ctxChips(),ai:true};aiFail=true;}
+  const hit=kbFind(l);
+  if(cfg&&!(hit&&hit.sup)){const t=await aiAsk(text,cfg);if(t)return{t,c:ctxChips(),ai:true};aiFail=true;}
   const r=kbReply(text,l);
   if(aiFail)r.t="I couldn't reach the AI just now, so here's my built-in answer.\n"+r.t;
   return r;
@@ -2380,29 +2772,38 @@ function dataReply(text,l){
   }
   return null;
 }
+function kbFind(l){
+  let best=null,bs=0;
+  K.kb.forEach(e=>{let s=0;e.k.forEach(r=>{if(r.test(l))s+=e.w||2;});if(s>bs){bs=s;best=e;}});
+  return best&&bs>=2?best:null;
+}
 function kbReply(text,l){
   const sp=l.match(/\b([1-7])\s*(?:x|times?|days?|d)\b/)||l.match(/\b(one|two|three|four|five|six|seven)\s*days?\b/);
   if(sp&&/split|program|routine|plan|schedule|days|train/.test(l)){
     const map={one:1,two:2,three:3,four:4,five:5,six:6,seven:7},n=map[sp[1]]||+sp[1];
     if(K.split[n]||n===7){return{t:K.split[n>6?6:n]+(n===7?"\nSeven days a week leaves no recovery, so I'd make at least one of them a rest day.":""),c:['What is a deload?','How often per muscle?','Best split for '+(n===3?4:3)+' days']};}
   }
-  let best=null,bs=0;
-  K.kb.forEach(e=>{let s=0;e.k.forEach(r=>{if(r.test(l))s+=e.w||2;});if(s>bs){bs=s;best=e;}});
-  if(best&&bs>=2){
+  const best=kbFind(l);
+  if(best){
     const v=P.pers;
     if(best.id==='hello')return{t:pick({sarcastic:["Oh, hello. Ready to lift, or just here for the company?","Hi. I was napping, but go on."],hype:["Hey champ! What are we training?","Yo! Ready to get after it?"],chill:["Hey. What's on your mind?","Hi. Take your time."]}[v]),c:ctxChips()};
     if(best.id==='thanks')return{t:pick({sarcastic:["You're welcome. I accept payment in treats.","Anytime. Try not to look so surprised."],hype:["Anytime, champ!","You got this!"],chill:["No problem.","Anytime."]}[v]),c:ctxChips()};
     if(best.id==='joke')return{t:pick(["What do you call a cat who lifts? A purr-sonal trainer.","I'd tell you a gym joke, but it's a bit heavy.","My favourite exercise is a cross between a lunge and a crunch. I call it lunch.","Why did the cat join the gym? It heard there'd be plenty of mews-cle."]),c:['Give me a fun fact']};
     if(best.id==='fact')return{t:factText(['anat','sci','rec','nut','fun']),c:['Another fun fact','Squat form tips']};
-    return{t:flavor(best.a),c:best.c||ctxChips()};
+    if(best.id==='pet'){hop(q('pc-av'));mood(q('pc-av'),'happy',1600);return{t:pick(V().pet),c:['Give me a fun fact','Health tip','Quiz me']};}
+    if(best.id==='htip')return{t:healthText(),c:['Another health tip','Quiz me','Sleep tips']};
+    if(best.id==='quiz')return{t:V().quizIntro,c:[{l:"Let's go",fn:()=>qzStart(false),cls:'qa'},'Health tip'],nopin:true};
+    if(best.id==='topics')return{t:"Pick a topic and I'll show you what I know, or just type a question.",c:topicChips(),nopin:true,wrap:true};
+    return{t:(best.sup?best.a:flavor(best.a))+(best.s?'\n^^Source: '+best.s+'^^':''),c:best.c||ctxChips(),serious:!!best.ser};
   }
+  if(/\b(supplement|pill|capsule|tablet|powder|extract|herb|herbal|gumm(y|ies)|tincture|nootropic|booster)s?\b/.test(l))return{t:"I don't have notes on that one, and I won't guess about something you might swallow. A good habit with any supplement: look for human studies (the NIH Office of Dietary Supplements has free fact sheets at ods.od.nih.gov), check for third-party testing, don't start several new things at once, and tell your doctor or pharmacist, especially if you take medication, are pregnant or have a health condition.",c:['Are supplements safe?','Can supplements interact with medicine?','Is creatine worth it?']};
   const ch=K.chips.base.slice().sort(()=>Math.random()-.5).slice(0,4);
-  return{t:pick({sarcastic:["Hmm. I don't know that one, and I won't make something up.","That's outside my paws. I'd rather admit it than invent something."],hype:["Not sure on that one, and I don't make stuff up!","That one's outside my training. I won't guess."],chill:["I'm not sure about that one, and I don't want to guess.","That's outside what I know well."]}[P.pers])+" I'm best on technique, muscles, splits, hypertrophy, recovery and nutrition basics. Try one of these:",c:ch};
+  return{t:pick({sarcastic:["Hmm. I don't know that one, and I won't make something up.","That's outside my paws. I'd rather admit it than invent something."],hype:["Not sure on that one, and I don't make stuff up!","That one's outside my training. I won't guess."],chill:["I'm not sure about that one, and I don't want to guess.","That's outside what I know well."]}[P.pers])+" I'm best on technique, muscles, splits, recovery, nutrition, supplements, vitamins and everyday health. Try one of these:",c:ch};
 }
 /* optional AI: only used when a key is configured on this device */
 function aiSystem(){
   const d={sarcastic:'slightly sarcastic, funny and playful, never mean',hype:'upbeat and energetic',chill:'calm, relaxed and encouraging'}[P.pers];
-  return"You are Chalk, a small gym cat mascot inside the Repz workout-logging app. Personality: "+d+". Keep answers short (under 110 words), plain text; you may use **bold** and • bullets. Answer general questions about exercise technique, muscle anatomy, training splits, hypertrophy, strength, recovery and nutrition basics. Never invent studies, statistics or facts; if you are unsure, say so. Do not diagnose or give medical advice: for pain, injury, illness, medication, pregnancy or health conditions, tell the user to see a doctor or physiotherapist. Never give supplement or drug doses, never help with steroids or other performance-enhancing drugs, and never help with extreme dieting, dehydration, purging or crash weight loss. If the user may be at risk of harm, reply kindly with no jokes and point to local emergency services or a crisis line. You cannot see the user's training log. Use kilograms.";
+  return"You are Chalk, a small gym cat mascot inside the Repz workout-logging app. Personality: "+d+". Keep answers short (under 110 words), plain text; you may use **bold** and • bullets. Answer general questions about exercise technique, muscle anatomy, training splits, hypertrophy, strength, recovery, nutrition basics, supplements and vitamins, sleep and everyday health habits. Never invent studies, statistics or facts; if you are unsure, say so. Do not diagnose or give medical advice: for pain, injury, illness, medication, pregnancy or health conditions, tell the user to see a doctor or physiotherapist. You may explain what common supplements and vitamins do and what the evidence says, and quote official reference values (such as RDAs and upper limits) or amounts used in studies, always with a short caution. Never recommend a personal dose, never advise combining supplements with medication, never diagnose a deficiency, tell anyone who is pregnant, under 18, on medication or living with a health condition to ask a doctor or pharmacist, never help with steroids or other performance-enhancing drugs, and never help with extreme dieting, dehydration, purging or crash weight loss. If the user may be at risk of harm, reply kindly with no jokes and point to local emergency services or a crisis line. You cannot see the user's training log. Use kilograms.";
 }
 async function aiCall(cfg,messages,max){
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
@@ -2435,9 +2836,9 @@ function seg(act,opts,cur,label){return'<div class="pseg" role="radiogroup" aria
 function swatches(act,map,cur){return'<div class="swcs">'+Object.keys(map).map(k=>'<button type="button" class="swc" role="radio" aria-checked="'+(cur===k)+'" aria-label="'+map[k].n+'" data-act="'+act+'" data-v="'+k+'" style="--c:'+(map[k].f||map[k].h)+';--c2:'+(map[k].l)+'"></button>').join('')+'</div>';}
 function renderSettings(){
   const cfg=aiCfg(),st=setEl.scrollTop;
-  setEl.innerHTML='<div class="pprev"><div class="pbig">'+mkCat()+'</div><p class="pq">“'+({sarcastic:'Try to look like you belong here.',hype:'Let\'s get after it!',chill:'Easy does it. We\'ve got time.'}[P.pers])+'”</p></div>'
+  setEl.innerHTML='<div class="pprev"><div class="pbig" role="button" tabindex="0" aria-label="Poke Chalk">'+mkCat()+'</div><p class="pq">“'+({sarcastic:'Try to look like you belong here.',hype:'Let\'s get after it!',chill:'Easy does it. We\'ve got time.'}[P.pers])+'”</p></div>'
   +'<section class="pss"><h3>Chalk</h3>'+sw('on',P.on,'Show the floating button','Drag it anywhere if it gets in the way.')
-  +'<div class="prow stk"><span><b>Speech bubbles</b><small>Facts, tips and reactions that pop up on their own. Chat always works.</small></span>'+seg('freq',[['off','Off'],['rare','Rare'],['normal','Normal']],P.freq,'Speech bubble frequency')+'</div></section>'
+  +'<div class="prow stk"><span><b>Speech bubbles</b><small>Facts, tips and reactions that pop up on their own. Chat always works.</small></span>'+seg('freq',[['off','Off'],['rare','Rare'],['normal','Normal']],P.freq,'Speech bubble frequency')+'</div>'+sw('ht',P.ht,'Health tips in bubbles','Random sleep, food and habit tips mixed in with the fun facts.')+'</section>'
   +'<section class="pss"><h3>Personality</h3>'+seg('pers',[['sarcastic','Sarcastic'],['hype','Hype'],['chill','Chill']],P.pers,'Personality')+'<p class="pdesc">'+PDESC[P.pers]+'</p></section>'
   +'<section class="pss"><h3>Look</h3><div class="prow stk"><span><b>Fur</b></span>'+swatches('fur',FURS,P.fur)+'</div><div class="prow stk"><span><b>Hoodie</b></span>'+swatches('hood',HOODS,P.hood)+'</div>'+sw('hp',P.hp,'Headphones')+sw('gl',P.gl,'Lifting gloves')+'</section>'
   +'<section class="pss"><h3>Smarter answers (optional)</h3><p class="pdesc">Chalk works fully offline. If you add your own Anthropic API key, open questions go to the AI instead, while your training log stays on this phone. Safety topics and questions about your log are always handled on the device.</p>'
@@ -2450,13 +2851,14 @@ function renderSettings(){
 }
 function setAI(msg){const s=q('ai-s');if(s)s.textContent=msg;}
 async function onSet(e){
+  const pb=e.target.closest('.pbig');if(pb){poke(pb,setEl.querySelector('.pq'));return;}
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,v=b.dataset.v;
   if(a==='on'){P.on=!P.on;if(!P.on)hideBubble();}
   else if(a==='freq'){P.freq=v;if(v==='off')hideBubble();}
   else if(a==='pers'){P.pers=v;}
   else if(a==='fur')P.fur=v;else if(a==='hood')P.hood=v;
-  else if(a==='hp')P.hp=!P.hp;else if(a==='gl')P.gl=!P.gl;
+  else if(a==='hp')P.hp=!P.hp;else if(a==='gl')P.gl=!P.gl;else if(a==='ht')P.ht=!P.ht;
   else if(a==='reset'){P.side='r';P.y=0;}
   else if(a==='clear'){P.chat=[];saveP();logEl.innerHTML='';renderSettings();return;}
   else if(a==='aidel'){try{localStorage.removeItem(AIK);}catch(x){}renderSettings();return;}
@@ -2471,7 +2873,7 @@ async function onSet(e){
     return;
   }
   saveP();paint();place();
-  if(['on','freq','pers','fur','hood','hp','gl','reset'].includes(a))renderSettings();
+  if(['on','freq','pers','fur','hood','hp','gl','ht','reset'].includes(a))renderSettings();
 }
 
 /* ---------- finish-sheet note ---------- */
@@ -2480,6 +2882,7 @@ function finishNote(f){
   let t=pick(V().finish);
   if(f.prs.length)t=pick(V().pr)+' '+(f.prs.length===1?'Nice one on '+f.prs[0].name+'.':f.prs.length+' records today.');
   const m=milestone(true);if(m)t+=' '+m;
+  if(P.ht&&Math.random()<.5)t+=' Health tip: '+healthText(['sleep','eat','body','move'],true,true);
   return'<section class="pnote"><div class="pnav">'+mkCat({bust:true,mood:f.prs.length?'happy':'smug'})+'</div><div><b>Chalk</b><p>'+esc(t)+'</p></div></section>';
 }
 
@@ -2518,6 +2921,9 @@ function wire(){
   q('pc-gear').addEventListener('click',()=>showSettings(!setOpen));
   q('pc-form').addEventListener('submit',e=>{e.preventDefault();ask(inEl.value);});
   setEl.addEventListener('click',onSet);
+  setEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.pbig')){e.preventDefault();poke(e.target,setEl.querySelector('.pq'));}});
+  q('pc-av').addEventListener('click',()=>poke(q('pc-av'),q('pc-s')));
+  chipsEl.addEventListener('scroll',chipFade,{passive:true});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatOpen){e.stopPropagation();if(setOpen)showSettings(false);else closeChat();}},true);
   addEventListener('resize',()=>{place(false);if(chatOpen)fit();});
   if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(chatOpen)fit();});visualViewport.addEventListener('scroll',()=>{if(chatOpen)fit();});}
@@ -2540,7 +2946,7 @@ function hooks(){
     setTimeout(()=>{
       if(n===1){react('set1');return;}
       const p=P.freq==='rare'?.18:.4;
-      if(P.freq!=='off'&&P.on&&Math.random()<p&&Date.now()-lastBub>50000&&!chatOpen&&!sheetOpen()&&!kb)show(contextual('rest').t,{mood:'wow',ttl:Math.min(10000,Math.max(5000,(S.rest||90)*70))});
+      if(P.freq!=='off'&&P.on&&Math.random()<p&&Date.now()-lastBub>50000&&!chatOpen&&!sheetOpen()&&!kb){const x=contextual('rest');show(x.t,{mood:'wow',kind:x.kind,ttl:Math.min(10000,Math.max(5000,(S.rest||90)*70))});}
     },900);
   });
 }
@@ -2554,7 +2960,9 @@ function init(){
     setTimeout(()=>{if(!P.intro)intro();else daily();},2600);
   }
 }
-return{init,open:openChat,close:closeChat,settings:()=>openChat({settings:true}),say:show,hide:hideBubble,place,ctx,react,random:randomEvent,fact:factText,finishNote,reply,ask,state:()=>P,
+function tipNow(){openChat();if(setOpen)showSettings(false);ask('Health tip');}
+function quizNow(){openChat();qzStart(true);}
+return{init,open:openChat,close:closeChat,settings:()=>openChat({settings:true}),tip:tipNow,quiz:quizNow,health:healthText,topics:()=>{openChat();showTopics();},poke:()=>poke(q('pc-av'),q('pc-s')),say:show,hide:hideBubble,place,ctx,react,random:randomEvent,fact:factText,finishNote,reply,ask,state:()=>P,
   toggle(){P.on=!P.on;if(!P.on)hideBubble();saveP();paint();place();},
   set(o){Object.assign(P,o);saveP();paint();place();},
   intro,daily,greeting,milestone,dataLine,contextual,canSpeak,K};
